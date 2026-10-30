@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4c",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "protectedFiles": 110,
+  "priorTests": 484,
+  "parts": {
+    "linear-revenue-intersection-source-verify.mjs": "cdd93eba0f2c053a92973b43e473793b427cf43461a854e573776c957de4d1ea",
+    "linear-revenue-intersection.composition-corrected.json": "17e26e87b597ee1310f083bff1d1a340f8c47e83c746b36c22b79a135c003768",
+    "linear-revenue-intersection.skeleton": "f8a0443d2baa8bf3335d5b871b7282db4d028e52360993b68cc13ad504d45e5a",
+    "linear-revenue-intersection.original-proposal.json": "585db1e69722760ede2e276beed166bc0b2db8854af36377d4990ec37dcefcee",
+    "linear-revenue-intersection.composition-original.json": "7483e2eec80f39f29429b91eb8cc70c6882136f0175a7e989f2047e1ca0509cc"
+  },
+  "changes": "fixedscaffold+literal620solver+explicitlycorrected91composition",
+  "limits": "Source only;types/lint/behavior verification and full app pending."
+}

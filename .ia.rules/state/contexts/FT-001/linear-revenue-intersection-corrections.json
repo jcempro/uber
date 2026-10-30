@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "corrections": [
+    {
+      "from": "returnintersectionNone",
+      "to": "return intersectionNone",
+      "count": 2
+    },
+    {
+      "from": "returnsolveLinearRevenueIntersection",
+      "to": "return solveLinearRevenueIntersection",
+      "count": 1
+    },
+    {
+      "from": "returnintersectionFailure",
+      "to": "return intersectionFailure",
+      "count": 1
+    },
+    {
+      "from": "returnintersectionDependencies",
+      "to": "return intersectionDependencies",
+      "count": 1
+    },
+    {
+      "from": "&&zeroExactRationalFrozen",
+      "to": "",
+      "count": 1
+    },
+    {
+      "from": "constcmp=",
+      "to": "const zeroExactRationalFrozen:ExactRational=Object.freeze({numerator:'0',denominator:'1'});const cmp=",
+      "count": 1
+    },
+    {
+      "from": "ceiling.value.solution.upper",
+      "to": "ceiling.value.solution.maximumCreditedRevenue",
+      "count": 1
+    },
+    {
+      "from": "assess missing final brace",
+      "to": "append }",
+      "count": 1
+    },
+    {
+      "from": "exportfunctioncalculateConditionalLinearRevenueIntersection",
+      "to": "export function calculateConditionalLinearRevenueIntersection",
+      "count": 1
+    },
+    {
+      "from": "constsnapshot=",
+      "to": "const snapshot=",
+      "count": 1
+    },
+    {
+      "from": "constcaptured=",
+      "to": "const captured=",
+      "count": 1
+    },
+    {
+      "from": "constrawModel=",
+      "to": "const rawModel=",
+      "count": 1
+    },
+    {
+      "from": "constmodel=",
+      "to": "const model=",
+      "count": 1
+    },
+    {
+      "from": "constcommonInput=",
+      "to": "const commonInput=",
+      "count": 1
+    },
+    {
+      "from": "constshared=",
+      "to": "const shared=",
+      "count": 1
+    },
+    {
+      "from": "constmargin=",
+      "to": "const margin=",
+      "count": 1
+    },
+    {
+      "from": "constceiling=",
+      "to": "const ceiling=",
+      "count": 1
+    },
+    {
+      "from": "constassessment=",
+      "to": "const assessment=",
+      "count": 1
+    },
+    {
+      "from": "typeofinput",
+      "to": "typeof input",
+      "count": 1
+    },
+    {
+      "from": "typeofrawModel",
+      "to": "typeof rawModel",
+      "count": 1
+    },
+    {
+      "from": "typeofreason",
+      "to": "typeof reason",
+      "count": 1
+    },
+    {
+      "from": "returnintersectionInputFailure",
+      "to": "return intersectionInputFailure",
+      "count": 5
+    },
+    {
+      "from": "returnintersectionConditional",
+      "to": "return intersectionConditional",
+      "count": 1
+    },
+    {
+      "from": "constzeroExactRationalFrozen=zeroExactRational;",
+      "to": "const zeroExactRationalFrozen:ExactRational=Object.freeze({numerator:'0',denominator:'1'});",
+      "count": 1
+    }
+  ]
+}
