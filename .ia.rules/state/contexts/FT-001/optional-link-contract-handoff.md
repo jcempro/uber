@@ -1,5 +1,17 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Revisão44.2b.1 — aceite estrutural delimitado
+
+9dd55fb3 UMAconsulta/COMPLETEDdeterminístico/applyverify0/tiposlint0/531de531/6grupos41casos/115proteções59suítes. Pinsfonte62f444da/testea1aace74/catálogo97d55830/gatee10e882c eGitdeterminístico-live mainahead19/HEADd8d9fb2/lista iguais. Q8S10rev1 confirmado,cobertura declared-distance-link-schema-coverage-review.md/FT/master consolidados;commit imediato. Não declarar vínculo admitido/ótimo/modelogeral. Próxima44.2c.1 helpercoeficientepositivo(reusascopedresolver+compareexact,capturapolítica1x,conservamotivos/naturezadosinputs)/44.2c.2 callerlinkposterior;semreexplorarmodelo/Provenance. Leram-se APIsnumeric-parameter/numeric-input/scope-match/exact-compare/exact-budget estritamentenecessárias à composição,disponíveis emfontes. SemIDs/unidadeinferida/valoresdefault/admissãofactual.Globalpendente.
+
+## Execução44.2b.1 — testes estruturais
+
+RUNNING9dd55fb3-98ed-4426-bd19-cdb9a5919c9c/mesmochatrepo comprovados/R8Vv1max200. IDsapply_declared_link_structure_tests→verify_declared_link_structure_tests/Node24/writeexpect_changestrue/teste+gate/commit supervisor. Aplicador56e89789b4aa7dfa799d0b135c0076d29677d51bf27e3bce68d926a4a627a283/catálogo97d55830/testea1aace74/gatee10e882c/fonte62f444da/115proteções/preflightTSJS0. Próxima retomadaUMlocal_result→revisãopins/Git/531-6-115-59/typeslint0→Q8Srecibo→commit/consolidaraceiteestrutural. Semverificaçõesrepetidasapósaceite/semconfundirCOMPLETEDcomqualidade. Últimasuíte525,fontecontratoversionadod8d9fb2;semadmissãoID/unidade/positividade/escopo/factual/solver/ativação/global. Monitor http://127.0.0.1:49767/job/9dd55fb3-98ed-4426-bd19-cdb9a5919c9c e índice http://127.0.0.1:49767/;linksautenticadosnochat. Sempolling;latency443.00949sautomática. N7Cimpedidasemrota nativa/mediçãoautoritativabarata;checkpointnãoécompactação.
+
+## Preparação44.2b.1 — catálogo de estrutura
+
+Fonte62f444da/tiposlint0/32a604fbQ8S10rev1/commitd8d9fb2922eca7578ce5173a28ced9bc4697138d. Catálogo41casos6grupos97d55830 independente da execução:3escopos/ausência6campos/restauração/textostipos/kind/proveniênciacomposta/unknownkeys/raiz/immutability/preservação. Hypótese sintética/IDsnãoresolvidos estruturalmenteaceitosnãoconstituemadmissãofactual. Harnessprovenanceec83ec3a reusado com4adaptaçõesexpressas;preflightTSJS0/testea1aace749691c938ed307eed86d6d10444f48da77d92269967521c954caf9ce5/gatee10e882c214fadef8361fa2197ad3e2bb108ee879451ba3fa0c9c81d4b24d912/115proteções/59suítesbase525. Nenhumteste novo executado. Unidade declared-distance-link-schema-unit.md/aplicador declared-distance-link-core-apply.mjs. Próximocommand_sequence apply→verify/expect_changestrue/teste+gate/commit supervisor/exigir531-6-115-59/typeslint0. DepoisUMlocal_result/revisão/Q8S/commit/consolidaraceiteestrutural;44.2c semântica/verdadefísica/solver/UI/globalpendentes.
+
 ## Revisão44.2b — fonte estrutural
 
 32a604fb UMAconsulta/COMPLETED determinístico/applytypechecklint0. Fonte62f444da lida/hash/contrato/preview conferidos:6camposreadonly,kind literal,4strings não-brancas preservadas,Provenancecomposta/strictObject.114proteções/Gitdeterminístico-live mainahead18/HEADb36be67/lista iguais. Q8S10rev1 confirmado;aceite somente fonte/tiposlint,semtestesnovos/nãoatestaadmissãofactual/solver. Commitimediato;próxima44.2b.1testesestruturaisindependentes/6grupos,baseline525/59suítes. Resolversemântico44.2c/validadefísica/ledger/UI/globalpendentes.

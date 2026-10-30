@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2b.1",
+  "node": "v24.22.1",
+  "sourceCommit": "d8d9fb2922eca7578ce5173a28ced9bc4697138d",
+  "files": {
+    "src/domain/declared-distance-link-schema.ts": "62f444daed3bc46c3dd78e3c27042778753ee6ccc75b8d4e64e5e66b0e1c7e89",
+    "src/domain/declared-distance-link-schema.test.ts": "a1aace749691c938ed307eed86d6d10444f48da77d92269967521c954caf9ce5"
+  },
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-distance-link-schema-tests.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-distance-link-schema-tests.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 531,
+    "passed": 531,
+    "newSuite": 6
+  },
+  "protectedFiles": 115,
+  "rateAggregate": null,
+  "limits": "Only structural declaration/composition,preservation and rejection tests;ID/unit/positive rates/scope/factual admission/solver/full app pending."
+}

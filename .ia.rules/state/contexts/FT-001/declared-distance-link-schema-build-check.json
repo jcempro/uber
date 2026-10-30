@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2b.1",
+  "sourcePath": "src/domain/declared-distance-link-schema.ts",
+  "testPath": "src/domain/declared-distance-link-schema.test.ts",
+  "sourceSha256": "62f444daed3bc46c3dd78e3c27042778753ee6ccc75b8d4e64e5e66b0e1c7e89",
+  "testSha256": "a1aace749691c938ed307eed86d6d10444f48da77d92269967521c954caf9ce5",
+  "catalogSha256": "97d558305482ad15cf717f5f4f8d2cb502936a5adddc89ac7308d37cc3bee0d3",
+  "harnessSha256": "ec83ec3aefa296046da26429c24291263b01066ebd20775ed47de1cdcc355857",
+  "gateBeforeSha256": "ee83dcef903bf1a63a73e8eb6fb5b4c7ddd696f727f94e6e316719d2284e8427",
+  "gateAfterSha256": "e10e882c214fadef8361fa2197ad3e2bb108ee879451ba3fa0c9c81d4b24d912",
+  "protectedFiles": 115,
+  "groups": 6,
+  "cases": 41,
+  "limits": "Only structural declaration/composition,preservation and rejection tests;ID/unit/positive rates/scope/factual admission/solver/full app pending."
+}
