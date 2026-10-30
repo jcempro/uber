@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "9b99df55485f63876cfa31e9bb1fc8d830591122ae55937ef690a66d5c723f38",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests-baseline.json": "d7bedbd74db37bcad2f1b01c76ddc2af9ea12e9632c594a146570324a4c3716d",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests-unit.md": "f980da280e73b3f0ca51b678d1de5c987e58c49a6be173efe93033590766d30e",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c"
+  }
+}

@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t — testes funcionais delimitados
+
+44.3t preparada após fonte4a987b7b6c4a902000d4a45183bfa8db75e0ed3c/9662711a/828aQ10rev1. Unidade de testes nativos restrita a src/domain/declared-distance-projection.test.ts,8grupos/oráculos literais contratoRCF8.4;prepare antes de escrita→verify tiposlintsuíte;semalterarprodução/Git/rede. Baseline547/121pins62suítes d7bedbd7/gateperfil novo9b99df55/control3736206d;preflightleitura0/proteções121/testeausente/parseJS0. Normas antesdeefeitos pelo prepare;requiredreads não serão usados como prova isolada de ordem. Leitura alvo22KiB+unit/normas+teste180–240linhas estimados com margem<32K;semcatálogosantigosmassivos. Exigir>=555/8novos/pending0/121proteções/62anteriores. Retorno deve demonstrar teste real/relatório;supervisor revisa oráculos/Q8S ecommita. Semcomparaçãoartificial/fontefactual/solver/JSON/UI/global. Últimofuncional547;latency431.7756sautomática.
+
 ## Revisão44.3b — fonte aceita
 
 44.3b828a0202 UMAconsulta/COMPLETEDdeterminístico/applytypechecklint0/fonte+skeleton9662711a/120proteções. Fonte/14reparos/fluxo/diagnósticos eGitdeterminístico-live mainahead26/HEAD68f1c68/listaiguais conferidos;Q8S10rev1confirmado. Aceite somentefonte/tiposlint,últimofuncional547. Commit supervisor imediato;próxima44.3t testes independentes do forward (frações/zero/negativo/invalidbudget/scope/partial/produtosindependentes/imutabilidade),semalterarfonte jáaceita. Não reconsultar828a/a611/nãorerodarcheckssemnovoteste. Contratocondicionalmantém nãoadmissãofísica-financeira/semA(K)/ótimos;globalpendente.

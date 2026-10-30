@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "beforeSha256": "b4eed3542acfbbd0dd51622bf2debadf559c81a91412740e5e48d4fef560ea14",
+  "afterSha256": "9b99df55485f63876cfa31e9bb1fc8d830591122ae55937ef690a66d5c723f38",
+  "patches": [
+    {
+      "before": "'declared-distance-link-resolution'].includes(profile)",
+      "after": "'declared-distance-link-resolution','declared-distance-projection'].includes(profile)",
+      "count": 1
+    },
+    {
+      "before": "prefix=profile==='declared-distance-link-resolution'",
+      "after": "prefix=profile==='declared-distance-projection'?'declared-distance-projection-tests':profile==='declared-distance-link-resolution'",
+      "count": 1
+    },
+    {
+      "before": "unit=profile==='declared-distance-link-resolution'",
+      "after": "unit=profile==='declared-distance-projection'?'FT-003.44.3t':profile==='declared-distance-link-resolution'",
+      "count": 1
+    },
+    {
+      "before": "requiredNew=profile==='declared-distance-link-resolution'",
+      "after": "requiredNew=profile==='declared-distance-projection'?8:profile==='declared-distance-link-resolution'",
+      "count": 1
+    },
+    {
+      "before": "const generated=positiveCoefficientCorrection?",
+      "after": "if(profile==='declared-distance-projection'&&(snapshot.priorTests!==547||Object.keys(snapshot.files).length!==121||Object.keys(snapshot.testCounts).length!==62||snapshot.sourceCommit!=='4a987b7b6c4a902000d4a45183bfa8db75e0ed3c'))throw Error('projection baseline');\nconst generated=positiveCoefficientCorrection?",
+      "count": 1
+    },
+    {
+      "before": "if(profile==='rates'&&generated.sourceSha256",
+      "after": "if(profile==='declared-distance-projection'&&(generated.sourcePath!=='src/domain/declared-distance-projection.ts'||generated.testPath!=='src/domain/declared-distance-projection.test.ts'||generated.sourceSha256!=='9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a'||fs.readFileSync(generated.testPath,'utf8')!==fs.readFileSync(base+'declared-distance-projection-tests.generated.test.skeleton','utf8')))throw Error('projection source/test snapshot');\nif(profile==='rates'&&generated.sourceSha256",
+      "count": 1
+    }
+  ]
+}
