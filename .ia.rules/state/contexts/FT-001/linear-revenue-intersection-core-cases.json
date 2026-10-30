@@ -1,0 +1,716 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4d",
+  "source": "RCF.md:164/166/168/170",
+  "rcfSha256": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+  "basis": "A=F+V+E+Tfix; p=q+tau; H=1-p-L/100; HB>=A e A+pB<=TK;B>0,K>0; sem importar/consultar implementação para expectativas.",
+  "cases": [
+    {
+      "name": "intervalo positivo com incidências completas",
+      "input": {},
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "bounded",
+          "lower": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "minimumAttained": true
+          },
+          "maximumCreditedRevenue": {
+            "numerator": "3200",
+            "denominator": "3"
+          },
+          "maximumAttained": true
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "minimumAttained": true
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "3200",
+              "denominator": "3"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "A340;H7/20;A/H6800/7;D160;p3/20;D/p3200/3."
+    },
+    {
+      "name": "igualdade positiva produz ponto fechado",
+      "input": {
+        "requiredMarginPercent": {
+          "numerator": "51",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "49",
+          "denominator": "10"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "bounded",
+          "lower": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "1000",
+              "denominator": "1"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "1000",
+              "denominator": "1"
+            },
+            "minimumAttained": true
+          },
+          "maximumCreditedRevenue": {
+            "numerator": "1000",
+            "denominator": "1"
+          },
+          "maximumAttained": true
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "1000",
+              "denominator": "1"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "1000",
+              "denominator": "1"
+            },
+            "minimumAttained": true
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "1000",
+              "denominator": "1"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "H17/50;min1000;D150;p3/20;max1000."
+    },
+    {
+      "name": "mínimo acima do máximo produz vazio",
+      "input": {
+        "requiredMarginPercent": {
+          "numerator": "52",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "49",
+          "denominator": "10"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "none",
+          "lower": null,
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "34000",
+              "denominator": "33"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "34000",
+              "denominator": "33"
+            },
+            "minimumAttained": true
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "1000",
+              "denominator": "1"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "H33/100;34000/33>1000."
+    },
+    {
+      "name": "zero é ínfimo aberto com máximo positivo",
+      "input": {
+        "fixedCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "usageCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "3",
+          "denominator": "5"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "bounded",
+          "lower": {
+            "case": "all-positive",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "minimumAttained": false
+          },
+          "maximumCreditedRevenue": {
+            "numerator": "400",
+            "denominator": "1"
+          },
+          "maximumAttained": true
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "all-positive",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "minimumAttained": false
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "400",
+              "denominator": "1"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "A0;H7/20;B>0;D60;p3/20;max400."
+    },
+    {
+      "name": "máximo zero não pertence ao domínio positivo",
+      "input": {
+        "fixedCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "usageCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "none",
+          "lower": null,
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "all-positive",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "minimumAttained": false
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "A0;H7/20;B>0 e B<=0 incompatíveis."
+    },
+    {
+      "name": "teto independente da receita conserva mínimo",
+      "input": {
+        "titheRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "unbounded",
+          "lower": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "680",
+              "denominator": "1"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "680",
+              "denominator": "1"
+            },
+            "minimumAttained": true
+          },
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "680",
+              "denominator": "1"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "680",
+              "denominator": "1"
+            },
+            "minimumAttained": true
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "all-nonnegative",
+            "maximumCreditedRevenue": null,
+            "maximumAttained": false
+          }
+        }
+      },
+      "derivation": "p0;H1/2;min680;A340<=TK500 para todo B."
+    },
+    {
+      "name": "margem cem por cento degenerada admite todo positivo",
+      "input": {
+        "fixedCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "usageCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "titheRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "requiredMarginPercent": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "unbounded",
+          "lower": {
+            "case": "all-positive",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "minimumAttained": false
+          },
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "all-positive",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "minimumAttained": false
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "all-nonnegative",
+            "maximumCreditedRevenue": null,
+            "maximumAttained": false
+          }
+        }
+      },
+      "derivation": "A0;p0;m1;H0;0>=0 e C0<=TK0;B>0."
+    },
+    {
+      "name": "margem impossível torna interseção vazia",
+      "input": {
+        "requiredMarginPercent": {
+          "numerator": "100",
+          "denominator": "1"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "none",
+          "lower": null,
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "none",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": null,
+            "minimumAttained": false
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "3200",
+              "denominator": "3"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "A340;H-3/20;HB>=A impossível com B>0."
+    },
+    {
+      "name": "teto impossível torna interseção vazia",
+      "input": {
+        "maximumCostPerKilometer": {
+          "numerator": "3",
+          "denominator": "1"
+        }
+      },
+      "deleted": [],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "none",
+          "lower": null,
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "minimumAttained": true
+          }
+        }
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "none",
+            "maximumCreditedRevenue": null,
+            "maximumAttained": false
+          }
+        }
+      },
+      "derivation": "TK300-A340=-40;p3/20;nenhum B>=0."
+    },
+    {
+      "name": "margem impossível prevalece com teto ausente",
+      "input": {
+        "requiredMarginPercent": {
+          "numerator": "100",
+          "denominator": "1"
+        }
+      },
+      "deleted": [
+        "maximumCostPerKilometer"
+      ],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "none",
+          "lower": null,
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "none",
+            "minimumCreditedRevenue": null,
+            "infimumCreditedRevenue": null,
+            "minimumAttained": false
+          }
+        }
+      },
+      "ceiling": {
+        "status": "unavailable",
+        "code": "invalid-ceiling"
+      },
+      "derivation": "Margem sozinha exclui todo B>0;ausência T preservada no child."
+    },
+    {
+      "name": "teto zero exclui positivo mesmo sem margem",
+      "input": {
+        "fixedCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "usageCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "deleted": [
+        "requiredMarginPercent"
+      ],
+      "assessment": {
+        "status": "ready",
+        "value": {
+          "case": "none",
+          "lower": null,
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "margin": {
+        "status": "unavailable",
+        "code": "invalid-target"
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "C=pB<=0 implica B<=0;p3/20;L ausente não impede prova de vazio."
+    },
+    {
+      "name": "teto ausente conserva margem e dependência única",
+      "input": {},
+      "deleted": [
+        "maximumCostPerKilometer"
+      ],
+      "assessment": {
+        "status": "unavailable",
+        "code": "dependency-unavailable",
+        "dependencies": [
+          "ceiling"
+        ],
+        "calculation": null
+      },
+      "margin": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "minimum",
+            "minimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "infimumCreditedRevenue": {
+              "numerator": "6800",
+              "denominator": "7"
+            },
+            "minimumAttained": true
+          }
+        }
+      },
+      "ceiling": {
+        "status": "unavailable",
+        "code": "invalid-ceiling"
+      },
+      "derivation": "Margem conhecida não determina limite superior sem T."
+    },
+    {
+      "name": "margem ausente conserva teto positivo e dependência única",
+      "input": {},
+      "deleted": [
+        "requiredMarginPercent"
+      ],
+      "assessment": {
+        "status": "unavailable",
+        "code": "dependency-unavailable",
+        "dependencies": [
+          "margin"
+        ],
+        "calculation": null
+      },
+      "margin": {
+        "status": "unavailable",
+        "code": "invalid-target"
+      },
+      "ceiling": {
+        "status": "conditional",
+        "value": {
+          "solution": {
+            "case": "maximum",
+            "maximumCreditedRevenue": {
+              "numerator": "3200",
+              "denominator": "3"
+            },
+            "maximumAttained": true
+          }
+        }
+      },
+      "derivation": "Teto positivo não determina restrição desconhecida de margem."
+    },
+    {
+      "name": "duas restrições ausentes conservam ambos diagnósticos",
+      "input": {},
+      "deleted": [
+        "requiredMarginPercent",
+        "maximumCostPerKilometer"
+      ],
+      "assessment": {
+        "status": "unavailable",
+        "code": "dependency-unavailable",
+        "dependencies": [
+          "margin",
+          "ceiling"
+        ],
+        "calculation": null
+      },
+      "margin": {
+        "status": "unavailable",
+        "code": "invalid-target"
+      },
+      "ceiling": {
+        "status": "unavailable",
+        "code": "invalid-ceiling"
+      },
+      "derivation": "Base financeira válida;L/T ausentes;unknown não vira none."
+    }
+  ]
+}

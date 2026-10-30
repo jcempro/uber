@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4d",
+  "sourcePath": "src/domain/linear-revenue-intersection.ts",
+  "testPath": "src/domain/linear-revenue-intersection.test.ts",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "testSha256": "f011bfaca9602f84653ce943b407758014eb512912f402350726ccafa50bba63",
+  "catalogSha256": "4e0b04898d370013c8519d70a566ab14067c7aa7edddfabfbdd4a885f663e472",
+  "prefixSha256": "e5926bda840057a713d2c2c663094389dc1fac906e6133aae88a4b25c4b23bc8",
+  "templateSha256": "884464c6c8aa3e379863cdc38cd3251a2463b312963ff12aca88288ce57bb31f",
+  "gateBeforeSha256": "ee32f6a165804b32363dfb4ab20055ea7c76b4606333216d6854d6c3d96915b2",
+  "gateAfterSha256": "72d6840d3b5333cd71f1a083eecc9ac433c4b3e8d30adf46fc4e60feb2c8a3cb",
+  "protectedFiles": 110,
+  "changes": "14 independent RCF interval/partial fixtures;accepted template;existing gate extended",
+  "limits": "Public intersection intervals and partial dependencies only;invalid guards/common snapshot/freeze/resources/full app pending."
+}

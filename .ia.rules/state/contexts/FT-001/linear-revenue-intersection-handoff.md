@@ -1,5 +1,15 @@
 # FT-003.43.4a — proposta de solver privado de interseção
 
+## Revisão43.4d — intervalos/dependências aceitos
+
+44130bbe recebidoUMAvez/COMPLETED command_sequence seminferência:applyverify0,typeslint0,498/498testes/14novos/110arquivos e57suítes preservados. Hashesfontec30b0975/testef011bfac/gate72d6840d coincidemcom preflight/catálogorevisado;Gitdeterminístico/live mainahead10/HEAD80914de/listaidênticos. Q8S10rev1 confirmado. Aceite estrito dos14casos intervalos/partialconstraints/identidadelower emax;semrerun supervisor. Commitimediato;próxima43.4e entradas/modelo/política/commonfailure antes commonSnapshot/freeze/recursos. Globalpendente.
+
+## Preparação43.4d — 14 casos independentes
+
+RUNNING confirmado44130bbe-ead9-4537-9487-52632a83df18/R8Vv1/mesmochatrepo;IDs obrigatórios apply_intersection_core→verify_intersection_core/300000mscada/commit supervisor/expect_changestrue/teste+gate. Monitor http://127.0.0.1:49767/job/44130bbe-ead9-4537-9487-52632a83df18;índice http://127.0.0.1:49767/ (linksautenticadosnochat). Retomada:local_resultUMAvez,revisão498/14/110/Git,pins/diagnósticos,Q8Scomrecibo,commitimediato;falha→preservarefeitos e corrigir causalmente semreplay. Sempolling. Latency.json globalconsultado,average_seconds471.06211,semadicionarmanualmente duração. N7Csemrotaferramentanativaexposta/semmediçãoautoritativabarata;impedimentodeclarado,checkpointnãoécompactação.
+
+Commit80914de9e5c298abbda5a29d7215e999b86044a5 confirmado;Gitlimpo/mainahead10. Catálogo4e0b0489 de14casos RCF8.4:164/166/168/170 conferido nas inequações,sem usar resultados dafonte. Apply493cf563 reusa prefixo+primeiroit da inversateto8f0958db porAST/renomes declarados;novo teste esperadof011bfac e gate72d6840d(preimageee32f6a1). Preflightreadonly TSparse0/JSparse0/110proteções/fontec30b0975;previewconferido. Nenhumteste funcional novo aplicado/executado ainda. Unidade pequena command_sequence apply->verify,sem inferência,expect_changestrue/teste+gate,commit supervisor,fullsuite>=498/14novos/57anteriores preservados. Nenhuma alteração produção;guardas/commonSnapshot/freeze/recursos e aplicativo seguem pendentes. Mesmochatrepo verificadoDesktop ativo01a16678. Contextosem inferência de repositório:scriptaprovado+catálogo+gate;saídamínima. N7Csemrotaferramentanativa/mediçãoautoritativabarata;checkpointnãoécompactação.
+
 ## Revisão43.4c — fonte aceita no microescopo
 
 6c66ffe2 recebidoUMAvez/COMPLETED command_sequence sem inferência;applyverify0/fontec30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6/typesimports0/lint0/ASTsemproibidos/110proteções. SHAconfere comassemblyrevisada;Gitdeterminístico/live mainahead9/HEADe5ad431/lista coincidem. Q8S10rev1 confirmado. Nenhumteste484rerodado neste microescopo;comportamento ainda pendente. Commit imediato supervisor antes43.4d catálogo independente deintervalos/partialconstraints e gateoficialbase484-110-57. FontepreparaB0common/2childrenmesmabase/assess;testes deverão provar igualdadefechada/aberto0/unbounded/knownnonevsunknown/depsparciais e identidade lower. Guardas/commonSnapshot/freeze/recursos seguem unidades específicas;globalpendente.

@@ -1,0 +1,9 @@
+# FT-003.43.4d — intervalos e restrições parcialmente indisponíveis
+
+Fonte c30b0975 aceita somente tipos/lint/imports/AST/110proteções,commit80914de;última suíte484. Implementação obrigatória deste segmento: novo teste funcional de14casos independentes da RCF8.4:164/166/168/170, sem editar produção, e extensão do gate oficial maintenance-adoption-schema-verify.mjs.
+
+Catálogo literal: A340,p3/20,L50,K100,T5 -> [6800/7,3200/3];L51,T49/10 -> [1000,1000];L52,T49/10 -> vazio;A0,T3/5 -> (0,400];A0,T0 -> vazio;p0,A340,L50 -> [680,infinito);A0,p0,L100,T0 -> (0,infinito);L100 ou T3 com A340/p3/20 -> vazio. Knownnone vence outra restrição indisponível;upper0 também excluiB>0 com margem ausente. Outros faltantes preservam unknown,children e lista ordenada margin/ceiling. Fixtures derivadas das inequações da RCF,não da fonte/teste-alvo. Alias lower e max originais conferidos só onde existem.
+
+Reusar prefixo/helpers e primeiro it do teste aceito linear-cost-ceiling.test.ts SHA8f0958db porAST;renomes explícitos,adicionar L50,domínioB>0 e conferircommonready/B0. Substituir apenas nome,inputs/deletes e expectedassessment;acrescentar status/solução dos2children e identidade dos limites. Sem testes de verdade doledger ou certificaçãofiscal. Guardas/commonSnapshot/freeze/recursos serão outras unidades.
+
+Apply determinístico com pre/postSHA,baseline4f41c9da/484/110/57,pinsRCF/templates/fonte,guardasroot/links/recibo/idempotência. Preflightreadonly:montagem/TSparse/gateJSparse/preview;sem comportamento. Gate estendido perfilrevenue-intersection-core exige types/lint0/fullsuite>=498/14novos e57suítes preservadas. command_sequence apply->verify,expect_changestrue,targetteste+gate,commit_policy supervisor,semGit/rede/comandos extras,R8Vv1max_words200. Não reaplicar fonte ou rerodar gate sem nova edição/falha concreta. Saída mínima;COMPLETED não substitui revisão/Q8S. Aplicativo e RCFglobais pendentes.
