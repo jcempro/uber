@@ -1,5 +1,17 @@
 # FT-003.43.4a — proposta de solver privado de interseção
 
+## Revisão43.4g e consolidação delimitada43.4
+
+07c892cc recebidoUMAvez/COMPLETED determinístico/applyverify0/typeslint0/517de517/33interseção/110proteções/57suítes. Conferidos fragmento independente e recibos;fontec30b0975/teste1e262ad5/gate502770ff coincidem com preparo. Git determinístico/live mainahead13/HEAD955ad8a/lista idêntica. Q8S10rev1 confirmado. Aceites anteriores preservados;novo linear-revenue-intersection-coverage-review.md documenta33casos e limites,planosFT/master atualizados. Commit imediato pelo supervisor;próxima44.1 levantamento/proposta mínima para ausência de vínculo fundamentado B(K)/tempo,sem arquitetura monolítica nem otimização inventada. Não repetir resultado/testes aceitos. Identificabilidade completa/ledger/UI/appglobalpendentes.
+
+## Execução43.4g — RUNNING confirmado
+
+Job07c892cc-89f4-4a67-951e-498ca5bd1d11,chat01a16678-96c5-7eb2-9ee1-fea2b7b37cf2/repo corrente confirmados pelo Desktop. R8Vv1;command_sequence apply_intersection_resource→verify_intersection_resource;300000mscada;expect_changestrue/teste+gate;commit supervisor. AplicadorSHA256D6D7F834174747A9B81D8D99ED447AB9901D0DCEBFBF1DE73B4024E3A96FC50D. Retomada:UMlocal_result,revisar517/33/110/57/typeslint0/pins/Git determinístico;Q8Srecibo;commit;consolidar cobertura43.4 delimitada/planos. Monitor http://127.0.0.1:49767/job/07c892cc-89f4-4a67-951e-498ca5bd1d11 e índice http://127.0.0.1:49767/;links autenticados no chat. Última suíte aceita513/29;nenhum aceite antecipado. Sem polling/replay. N7C impedida:sem rota nativa exposta e sem medição autoritativa barata;arquivo não é compactação. Outrosguardas/ledger/UI/appglobalpendentes.
+
+## Preparação43.4g — quatro fronteiras de recurso
+
+Commit955ad8a confirmado/513aceitos/29interseção. Fragmentofe94ed03 literalcom4casos conferido RCF8.4+contratocap64:comparaçãofinal min340d/(d/2-1),max160d,d10^39/childs42dígitos/upper*den80;TK10^64falha mantendo margemmin6800/7;A=K10^62,p0,L99,T1/mindiv100A65dígitosfalha mantendo tetoall;F65dígitoscommonfailure original. Razões/diagspreservados,sem noneinventado,freezehelperaceito. Fontec30b0975 intocável;preflightreadonlyTSJS0/110proteções/testeexpected1e262ad5/gate502770ff(preimage7c8e30b7/b3eafd5a). Exigir517/33interseção/57anteriores/typeslint0;29testesaceitos preservadosporprefix e110arquivosporSHA. Novo command_sequence apply->verify/expect_changestrue/teste+gate/commit supervisor/semGit/rede/R8V200. Nenhumteste novo aplicado/executado ainda. Depoisretorno/revisão/Q8S/commit,consolidarcobertura43.4 delimitada eplanos;semalegarRCF/appglobalconcluído. Outrosguardasnãoinduzidos/identificabilidade/ledger/UI/globalpendentes.N7Csemrotanativaexposta/semmediçãoautoritativabarata.
+
 ## Revisão43.4f.1 — snapshots aceitos no microescopo
 
 c0b79341 recebidoUMAvez/COMPLETED command_sequence/fixverify0/typeslint0/513de513/29interseção/110proteções/57suítes. Hashesteste7c8e30b7/gateb3eafd5a/failedtest0601201d/failedcache322f50ab conferemcompreflight;originaisfalhospreservados,fontec30b0975intocada. Gitdeterminístico/live mainahead12/HEAD4384bde/listaidênticos. Q8S10rev1 confirmado. Aceite6gruposbounded/unbounded/none/unknown,snapshotpolítica/gettersenumerados1leitura,commonnormalizado/childrenmesmabase,deepfreeze/inputsmutáveis/commonfailure. Nãoafirmartodosgettersouledgerreal. Commitimediato;próxima43.4g recursoscomparação/intermediários mantendochilds e diagnósticos. Semrerunouconsultarepetida;aceite43.4/globalpendentes.

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4g",
+  "sourcePath": "src/domain/linear-revenue-intersection.ts",
+  "testPath": "src/domain/linear-revenue-intersection.test.ts",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "beforeSha256": "7c8e30b70d9f37cd587dd6187bd9bd1b6190bde246a49e7ec58d8d07ab1cfe33",
+  "testSha256": "1e262ad529e0086d4b03ef6d0c1552b0d8fcbb8faef63af223c96a394e715129",
+  "fragmentSha256": "fe94ed0316992220d46c125604a5176a23fa64d3de08beb126895ee38151af79",
+  "gateBeforeSha256": "b3eafd5a6c90aaacd6a4b4472eb3a7c713b0ec8bf6d1ed51c5fd689784ed97df",
+  "gateAfterSha256": "502770ff1995227629a14bd6e82f7e3a4e6fe74dd5a4e1c79d209273a057fb1b",
+  "protectedFiles": 110,
+  "changes": "4independentresourcefixtures;finalcomparison/twochilddependencies/commoninput;preserve29acceptedtests",
+  "limits": "Four resource boundaries only;other internal guards not induced;full financial system/app pending."
+}

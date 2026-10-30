@@ -1,0 +1,56 @@
+it('comparação final indisponível conserva os dois limites calculáveis',()=>{
+  // d=10^39,p=1/d,m=1/2,A340;H=(d/2-1)/d;min=340d/(d/2-1),max=160d.
+  // Cada limite cabe em64dígitos;max*(d/2-1) possui80dígitos antes da comparação.
+  const result=root({...baseInput(),titheRate:r('0'),revenueTaxRate:r('1','1'+'0'.repeat(39))});
+  const minimum=r('340'+'0'.repeat(39),'4'+'9'.repeat(38)),maximum=r('160'+'0'.repeat(39));
+  expect(result.margin).toMatchObject({status:'conditional',value:{operatingCost:r('340'),solution:{case:'minimum',minimumCreditedRevenue:minimum,infimumCreditedRevenue:minimum,minimumAttained:true}}});
+  expect(result.ceiling).toMatchObject({status:'conditional',value:{operatingCost:r('340'),revenueCostFactor:r('1','1'+'0'.repeat(39)),signedCostCapacity:r('160'),solution:{case:'maximum',maximumCreditedRevenue:maximum,maximumAttained:true}}});
+  const assessment=result.value.assessment;
+  if(assessment.status!=='unavailable'||assessment.code!=='calculation-unavailable')throw Error('Esperada falha técnica da comparação final');
+  expect(assessment.calculation.code).toBe('resource-budget');
+  expect(assessment.reason).toBe(assessment.calculation.reason);expect(assessment.reason.trim().length).toBeGreaterThan(0);
+  expect(assessment).not.toHaveProperty('value');expect(assessment).not.toHaveProperty('dependencies');
+  intersectionFrozen(result);
+});
+
+it('produto TK indisponível conserva margem sem inventar interseção vazia',()=>{
+  // TK=10*10^63=10^64:65dígitos,excede cap10^64-1;A340/margem permanecem conhecidos.
+  const result=root({...baseInput(),totalDistance:r('1'+'0'.repeat(63)),maximumCostPerKilometer:r('10')});
+  expect(result.margin).toMatchObject({status:'conditional',value:{operatingCost:r('340'),solution:{case:'minimum',minimumCreditedRevenue:r('6800','7')}}});
+  expect(result.value.assessment).toMatchObject({status:'unavailable',code:'dependency-unavailable',dependencies:['ceiling'],calculation:null});
+  const ceiling=result.ceiling;
+  if(ceiling.status!=='unavailable'||ceiling.calculation===null)throw Error('Esperada falha técnica no teto');
+  expect(ceiling.code).toBe('calculation-unavailable');expect(ceiling.calculation.code).toBe('resource-budget');expect(ceiling.reason).toBe(ceiling.calculation.reason);
+  const forward=ceiling.costCeiling;
+  if(forward===null||forward.status!=='conditional')throw Error('Esperado custo parcial preservado');
+  expect(forward.value.maximumCostPerKilometer).toStrictEqual(r('10'));expect(forward.costPerKilometer.value.totalDistance).toStrictEqual(r('1'+'0'.repeat(63)));
+  expect(forward.costPerKilometer.projection.value.operatingCost).toStrictEqual(r('340'));
+  intersectionFrozen(result);
+});
+
+it('divisão da margem indisponível conserva teto independente da receita',()=>{
+  // A=K=10^62,p0,L99,H1/100,T1;TK=A e teto vale para todo B;A/H=10^64 não cabe.
+  const large=r('1'+'0'.repeat(62));
+  const result=root({...baseInput(),fixedCosts:large,usageCosts:r('0'),titheRate:r('0'),revenueTaxRate:r('0'),requiredMarginPercent:r('99'),totalDistance:large,maximumCostPerKilometer:r('1')});
+  expect(result.ceiling).toMatchObject({status:'conditional',value:{operatingCost:large,revenueCostFactor:r('0'),signedCostCapacity:r('0'),solution:{case:'all-nonnegative',maximumCreditedRevenue:null,maximumAttained:false}}});
+  expect(result.value.assessment).toMatchObject({status:'unavailable',code:'dependency-unavailable',dependencies:['margin'],calculation:null});
+  const margin=result.margin;
+  if(margin.status!=='unavailable'||margin.calculation===null)throw Error('Esperada falha técnica na margem');
+  expect(margin.code).toBe('calculation-unavailable');expect(margin.calculation.code).toBe('resource-budget');expect(margin.reason).toBe(margin.calculation.reason);
+  const target=margin.marginTarget;
+  if(target===null||target.status!=='conditional')throw Error('Esperada meta parcial preservada');
+  expect(target.value.requiredMarginRatio).toStrictEqual(r('99','100'));
+  expect(target.projection.value.operatingCost).toStrictEqual(large);
+  intersectionFrozen(result);
+});
+
+it('recurso insuficiente na entrada comum preserva diagnóstico sem executar derivados',()=>{
+  const result=calculateConditionalLinearRevenueIntersection({...baseInput(),fixedCosts:r('1'.repeat(65))},policy);
+  if(result.status!=='unavailable')throw Error('Esperada falha comum');
+  expect(result.code).toBe('common-input-unavailable');expect(result.margin).toBeNull();expect(result.ceiling).toBeNull();expect(result).not.toHaveProperty('value');
+  const common=result.commonInput;
+  if(common===null||common.status!=='unavailable'||common.calculation===null)throw Error('Esperado diagnóstico comum');
+  expect(common).toMatchObject({code:'calculation-unavailable',field:'fixedCosts',calculation:{code:'resource-budget'}});
+  expect(result.calculation).toBe(common.calculation);expect(result.reason).toBe(common.reason);expect(common.reason).toBe(common.calculation.reason);
+  intersectionFrozen(result);
+});

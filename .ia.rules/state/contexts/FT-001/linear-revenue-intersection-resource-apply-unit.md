@@ -1,0 +1,10 @@
+# FT-003.43.4g — orçamento técnico e resultados parciais
+
+Após43.4f.1/513testes/29interseção aceitos em955ad8a, acrescentar4it ao mesmoarquivo,semprodução. Fonte canônicaRCF8.4 exige limites condicionais eparciais; orçamento técnico inspectExactLimits/exact-compare/exact-product aceitos materializa antes redução,cap10^64-1. Fixtures independentes:
+
+1.d=10^39,p1/d,m1/2,A340,K100,T5: H=(d/2-1)/d;min340d/(d/2-1),max160d. gcd340com(d/2-1)=1(potências2/5não dividem,mod17=10);numerador42dígitos/denominador39,upper42;cada child cabe,comparaçãoupper*denlower tem80dígitos,fora64. Exigir amboschildrenconditional com limites literais eassessmentcalculation-unavailable/resource-budget/diagreasonoriginal,não none/unknown por dependências.
+2.K10^63,T10,A340,p3/20:TK10^64 possui65dígitos;childteto técnicoindisponível,marginmin6800/7preservada,assessmentunknown['ceiling'],childforward/inputs/fixos preservados.
+3.A=K10^62,V0,p0,L99,H1/100,T1:TK=A,D0,tetoallnonnegative válido;divisãoA/H=10^64 materializa65dígitos,childmargemindisponível,ceilingcondicionalpreservado/assessmentunknown['margin']/targetpartial99/100 eAcopiado. RatioLLF/B emB0indefinido nãoimpede cost/target parciais.
+4.F com65dígitos→commoninput resource-budget,diagoriginalidentidade/reason,childrennull/semvalue. Aplicarfreezehelperaceito29suiteem4retornos.
+
+Sem mocks/expectativas obtidas da chamada-alvo,semnomescomo certificaçãoeconômica outributária. Scriptcombaseline4f41c9da/484/110/57,preimage test7c8e30b7/gateb3eafd5a,fixedsourcec30b0975,fragmentpin/23+6testesaceitos preservadosporprefix. Estendergateoficialperfilrevenue-intersection-resource,requiredNew33,total>=517/33interseção/typeslint0/57anteriores/110arquivos;recibo/skeleton/unidade específicos. PreflightreadonlymontagemTSJSsyntax/preview,semexecutar comportamento. command_sequence apply->verify/expect_changestrue/teste+gate/commit supervisor/semGit/rede/extras/R8Vv1max_words200. Outrasguardas internas não induzidas/identificabilidade/ledger/appglobalpendentes;apósretornoaceitardelimitarcobertura43.4,semalegarRCFglobalconcluído.
