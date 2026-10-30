@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3b",
+  "sourceSha256": "7e2c05c0ee26cadb97574d94598c6e5eb293097505767ded2db22ff0c641ece9",
+  "protectedFiles": 108,
+  "priorTests": 458,
+  "parts": {
+    "linear-cost-ceiling-source-verify.mjs": "be2e00b56ff3730348859fa91ad1a3caa323fc35a577b07d90ecf68e1c602dc7",
+    "linear-cost-ceiling.corrected-proposal.json": "e12e38639631fba67c7ff47a2d711a9a830711108d5a9d975c5a30c816e56ad3",
+    "linear-cost-ceiling.skeleton": "1a37250c68a17dc42db1f189306cd2531af51fe46109a53c8595e4433b09edec",
+    "linear-cost-ceiling.original-proposal.json": "122e87a4cdaf4f63315ca75f9de01d687d257d408f1f0c0b5081191d018c01ab"
+  },
+  "changes": "corrected arithmetic/solver+accepted model-policy/wrapper transforms",
+  "limits": "Source only;types/lint/behavior verification and full app pending."
+}

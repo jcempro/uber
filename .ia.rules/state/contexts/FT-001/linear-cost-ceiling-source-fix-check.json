@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3b.1",
+  "previousJob": "0a9998ae-43ce-4102-af1a-a6f295d81b45",
+  "beforeSha256": "7e2c05c0ee26cadb97574d94598c6e5eb293097505767ded2db22ff0c641ece9",
+  "sourceSha256": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
+  "protectedFiles": 108,
+  "change": "cmpP0.order<0 -> cmpP0.order===-1;equivalent on -1/0/1,narrows enum",
+  "limits": "Patch only;types/lint and behavior pending."
+}

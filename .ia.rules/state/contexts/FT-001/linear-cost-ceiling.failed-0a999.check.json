@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3b",
+  "sourceSha256": "7e2c05c0ee26cadb97574d94598c6e5eb293097505767ded2db22ff0c641ece9",
+  "protectedFiles": 108,
+  "typeErrors": [
+    "Type 'Readonly<{ status: \"ready\"; limits: ExactLimits; costCeiling: { readonly status: \"conditional\"; readonly kind: \"projection\"; readonly contextId: string; readonly period: BudgetPeriod; ... 6 more ...; readonly value: { ...; }; }; ... 7 more ...; costCapacityOrder: 0 | ... 1 more ... | -1; }>' is not assignable to type 'LinearCostCeilingContextResult'.\n  Type 'Readonly<{ status: \"ready\"; limits: ExactLimits; costCeiling: { readonly status: \"conditional\"; readonly kind: \"projection\"; readonly contextId: string; readonly period: BudgetPeriod; ... 6 more ...; readonly value: { ...; }; }; ... 7 more ...; costCapacityOrder: 0 | ... 1 more ... | -1; }>' is not assignable to type 'LinearCostCeilingContext'.\n    Types of property 'revenueCostOrder' are incompatible.\n      Type '0 | 1 | -1' is not assignable to type '0 | 1'.\n        Type '-1' is not assignable to type '0 | 1'."
+  ],
+  "forbidden": [],
+  "lint": null,
+  "limits": "Only source/imports types/lint and syntactic guards;behavior/full app pending.458 prior tests not rerun."
+}
