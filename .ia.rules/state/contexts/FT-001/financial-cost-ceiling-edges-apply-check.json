@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.2c",
+  "sourcePath": "src/domain/financial-cost-ceiling.ts",
+  "testPath": "src/domain/financial-cost-ceiling.test.ts",
+  "sourceSha256": "ccf54441880e694d5111d4d21e56c837e404c33633f83030d973413ae1fdee28",
+  "beforeSha256": "965ccab23feb5f36288a83799b61d78d8e77eef4e6ea32985ffbf532b90a8349",
+  "testSha256": "b3cbfccf44e91b6ed77fe8230250de264f9034edd7b8062894311a5972d8cb5f",
+  "templates": [
+    {
+      "title": "Kzero mantém custo completo e suspende somente custo por km",
+      "sha256": "b44c51afd5b4ca9a9d88f2611dbd0d1d895a9e23e176a1dfd0657aa2da766c58"
+    },
+    {
+      "title": "receita e custos zero não tornam custo por km definido com Kzero",
+      "sha256": "5972bffa0f227ae3face11bb2ff34614beeaa05158b733913a3b5b05df8d85ae"
+    },
+    {
+      "title": "rejeita margem negativa mantendo projeção válida",
+      "sha256": "ef322a644307aea83909959fbda39a65fec1983a5b162b12e8c8579fdbafa981"
+    },
+    {
+      "title": "rejeita racional de margem inválido preservando diagnóstico",
+      "sha256": "c58c6c11639cc29112109295ff6e1aad06d81cbf429bfceaa153ebb80bdfd7fb"
+    },
+    {
+      "title": "meta ausente não se transforma em zero",
+      "sha256": "f23920698272b2530da180c763f563eb1d22437485715914fdb82f82c5e242e4"
+    },
+    {
+      "title": "limite técnico da meta não se transforma em meta inválida",
+      "sha256": "5fa7169331fccd8c61a149631dd96598a4636e0958fead4829a0d56ccab0e2e0"
+    },
+    {
+      "title": "orçamento técnico inválido precede avaliação financeira",
+      "sha256": "1332b138fd41e39c1293dda55d28a4336818c62a692d4f41e30e49c92207bb99"
+    },
+    {
+      "title": "projeção inválida preserva diagnóstico e impede comparação de margem",
+      "sha256": "ac1ae2f02e270f2c2d8325fe1919d98b63fda2e6e944a80a6c1244002765cfdc"
+    },
+    {
+      "title": "falha técnica da divisão preserva projeção e distância válidas",
+      "sha256": "6c6fd25f80094f645371f7a754aa5996f64e04bafad70a4a628c17c4d7962fa8"
+    }
+  ],
+  "gateBeforeSha256": "28b0eea2781c6760eb3ae3a4f0379045686aa936f563ac2a64b262c011a77311",
+  "gateAfterSha256": "715613eb7ce971456c1aefb778eecbc40eaa0bc021a3227ea6fdbd0b4029bf65",
+  "protectedFiles": 106,
+  "changes": "reuse10edge tests;preserve4accepted comparisons;existinggateextended",
+  "limits": "K0/input/policy/projection/resource/B0C0Kpositive only;snapshots/inverses/intersection/full app pending."
+}
