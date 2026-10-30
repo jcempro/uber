@@ -1,0 +1,13 @@
+# FT-003.44.1a — ausência de vínculo receita/distância/tempo
+
+## Revisão44.1a e decisão44.1b
+
+5d506d1c recebidoUMAvez/COMPLETED inference/provided_evidence semleituras/comandos. Git determinístico/live mainahead14/lista iguais. Q8S4rev1 confirmado:limites semvínculo e noneKfixo≠global úteis;API/estados apenas repetem43.4,fixtures sãoinputs,p0,10+τignora qdesativável. Preservado received-5d506.json;nenhuma implementação era exigida nestejob. Decisão supervisor:um módulo src/domain/unlinked-distance-time.ts compõe chamada43.4uma vez,mantémrevenue integral e novos distance/hours not-identifiable/nulls,physicalFeasibilitynot-evaluated. Contrato exato/unidade source-unit.md;types/lint obrigatórios,semtestes ainda/semaceitefuncionalantecipado. Mudança material é escopo fonte única e API explícita,semrepetir exploração ou proposta. Próximo44.1b write/expect_changestrue/requiredsource/commit supervisor;depois revisão/Q8S/commit e44.1c testes independentes.
+
+RUNNING confirmado5d506d1c-f426-4196-9793-4e8735be85db;chat01a16678-96c5-7eb2-9ee1-fea2b7b37cf2/repoD:/trampo/jcem.pro-uber verificadosDesktop. Read-only,proposta sem código/avaliação de risco,nenhuma ferramenta extra. provided_evidence3trechos com hashes canônicos emdistance-time-identifiability-provided-evidence.json;unidade distance-time-identifiability-proposal-unit.md. R8Vv1JSON api/states/fixtures/limits,max400palavras/maxLength explícito. Pedido anterior foi rejeitado antes de job por falta de maxLength;somente contrato formal corrigido.
+
+Macro:caso exclusivamente sem vínculo fundamentado B(K)/tempo,sem demanda/velocidade/K/horas mínimos presumidos. Preservar interseção/diagnósticos43.4,Kfixo;none local não é inviabilidade global;sem certificação financeira/tributária/custos completos. Proposta será decidida pelo supervisor antes de implementar/testar em novas unidades pequenas. PróximaretomadaUMlocal_result→revisão proporcional→Q8Scomrecibo→decidircontrato;semreconsulta/exploração duplicada.
+
+43.4 concluída somente no microescopo:517/517,33interseção,typeslint0,110proteções,57suítes;07c892cc recebidoUMAvez/Q8S10rev1;commit a92d1e6d22cc532801ad36624365d79fd5c4fafc. Antes desta preparaçãoGitmainahead14,somente unidade44.1 nova;sem push. Cobertura emlinear-revenue-intersection-coverage-review.md;FT/master atualizados. Identificabilidade completa/ledger/UI/appglobalpendentes.
+
+Monitor http://127.0.0.1:49767/job/5d506d1c-f426-4196-9793-4e8735be85db e índice http://127.0.0.1:49767/;links autenticados no chat. Sempolling;latency445.18731sconsultada,mantidaautomaticamente. N7C impedida:nenhuma rota nativa exposta/mediçãoautoritativebarata;checkpoint não é compactação,não executar workaroundUI.

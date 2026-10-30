@@ -1,0 +1,17 @@
+{
+  "api": "calculateConditionalLinearRevenueIntersection",
+  "states": [
+    "bounded",
+    "unbounded",
+    "none"
+  ],
+  "fixtures": [
+    "K fixo (input explícito)",
+    "L% (margem mínima configurável)",
+    "T (teto máximo de custo/km)",
+    "A(K) (custos fixos + variáveis por km)",
+    "p = 0,10 + alíquota opcional",
+    "B (receita creditada, variável livre em K fixo)"
+  ],
+  "limits": "Sem vínculo fundamentado entre K, tempo, demanda e receita, K e horas não são identificáveis. Resultado é condicional à análise de interseção de restrições em K fixo; não se aplica otimização, médias, demanda, velocidade ou mínimos. Cenários independentes: (1) B > 0 com denominador positivo em Bmin = A/(1−p−m); (2) B > 0 com denominador zero/negativo (ex: A=0, p=0, m=1); (3) B = 0 (margem indefinida); (4) A(K) + pB ≤ TK inviável; (5) A(K) + pB ≤ TK com p=0 e T independente de B; (6) A(K) + pB ≤ TK com p>0 e B ≤ (TK−A)/p limitado. None em K fixo não implica inviabilidade global, apenas ausência de solução analítica para B em K dado."
+}
