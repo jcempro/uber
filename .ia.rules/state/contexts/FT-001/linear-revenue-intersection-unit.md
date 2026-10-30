@@ -1,0 +1,11 @@
+# FT-003.43.4a — solver privado de intervalos
+
+Base b98ede0/484testes/43.3aceita limitadamente. RCFb66b4ba2§8.4:164/166/168/170;tipos reais conferidos fonteinversamargeme9149bbe/inversateto6bfa6431. ROprovided_evidence,proposta de UMA função privada,sem execução/efeitos/Git/commit. Contextoestimado<10Ktokens incluindo normas/evidência/saída;JSONsolver<=4000chars/max_words900/R8Vv1. Não delegar análise de risco/qualidade.
+
+Entrada exclusivamente DUAS soluções canônicas válidas/prontas/congeladas:margin minimum(mínimo>0,ínfimoigual,true),all-positive(minnull,ínfimo0,false),none;ceilingmaximum(limite>=0,true),all-nonnegative(maxnull,false),none. São saídas das fontes aceitas,não objetos externos arbitrários. Mesma base/contexto/período/K/modelo é precondição do agregador FUTURO,que ainda não existe nem foi executado. Domínio comumB>0,exclui0mesmo quando teto isolado permitaB0. Agregador/policy/modelo/mesmabase/derivadosparciais e diagnósticos serão outrasunidades antes deaceite43.4.
+
+Saídas:ready.value case bounded(lower=próprio margin diferenteNone,maxracional,true);unbounded(lower=própriomargin,maxnull,false);none(lowernull,maxnull,false). Solvefailurestatusunavailable/codecalculation-unavailable/reasonoriginal/calculationExactComparisonFailureoriginal. Factories fixas congelam wrapper/value eimpedem reescrever reasons;lower jácongelado é preservado poridentidade. Função solveLinearRevenueIntersection(margin,ceiling,limits) não valida policy novamente nem calcula requisitos financeiros.
+
+Algoritmo:qualquernone→none semcomparar;ceilingallnonnegative→unbounded semcomparar;minimum+maximum compara mínimo vsmax,>0none/<=0bounded (igualdadepermitida);allpositive+maximum compara max vszero congelado,<=0none/>0bounded. Falhas de comparação→factoryfailure,sem falsaconclusão de conjunto vazio. APIscomparação .orderdireto/limitsobrigatório,semcasts/float/Number/BigInt/mutação.
+
+Oráculos independentes:6800/7<=3200/3 boundedfechado;1000=1000 ponto;1001>1000none;allpositiveupper0none;allpositiveupper42(0,42];allpositive+allnonnegative(0,infinito);minimum+allnonnegative[minimum,infinito);noneconjunçãoqualquer=none. Não produzir testes nesta proposta. Review/Q8S/salvarliteral;scaffold/caller público eguards de composição exigem nova unidade;não alegar implementação porretornoRO. Ledger/identificabilidade/UI/global pendentes.
