@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2b",
+  "target": "src/domain/declared-distance-link-schema.ts",
+  "interface": "DeclaredProportionalDistanceLink",
+  "export": "DECLARED_PROPORTIONAL_DISTANCE_LINK_STRUCTURE_SCHEMA",
+  "modelKind": "declared-proportional-total-distance",
+  "fields": {
+    "kind": "model-kind",
+    "id": "non-blank",
+    "reason": "non-blank",
+    "provenance": "canonical-provenance",
+    "creditedRevenuePerTotalKilometerParameterId": "non-blank",
+    "connectedHoursPerTotalKilometerParameterId": "non-blank"
+  },
+  "semantics": "Hipótese opcional explícita B_projetado(K)=r*K e horasConectadas(K)=t*K;K é distância total,r/t são referências por IDs de parâmetros selecionados. Estrutura não admite validade física/factual,taxas positivas,unidades,escopo,cobertura ou solver."
+}

@@ -1,0 +1,31 @@
+{
+  "reuse": [
+    {
+      "symbol": "ParameterScope",
+      "path": "src/domain/model.ts",
+      "support": "Tipo unido com variantes 'global', 'vehicle' e 'scenario'; permite associar escopo a parâmetros numéricos. Pode ser reaproveitado para vincular receita/distância/tempo a unidades operacionais específicas."
+    },
+    {
+      "symbol": "Provenance",
+      "path": "src/domain/model.ts",
+      "support": "Interface com campos kind, source, date, competence, scope e reliability; estrutura completa para rastrear origem e confiabilidade de entradas. Pode ser usada para declarar proveniência de parâmetros de receita/distância/tempo, inclusive com escopo por veículo/cenário."
+    },
+    {
+      "symbol": "NumericParameter",
+      "path": "src/domain/model.ts",
+      "support": "Contrato canônico com id, name, unit, category, input, provenance, required, constraints, dependencies. Permite declarar parâmetros numéricos com escopo e proveniência, adequado para representar receita/distância/tempo com metadados exigidos pelo RCF."
+    },
+    {
+      "symbol": "resolveScopedNumericParameter",
+      "path": "src/domain/scoped-numeric-parameter.ts",
+      "support": "Função que resolve parâmetro numérico e valida escopo contra contexto; retorna status 'scope-checked' ou 'unavailable' com detalhamento de estágio. Pode ser usada para validar parâmetros de receita/distância/tempo antes da admissão em cálculos."
+    }
+  ],
+  "gaps": [
+    "Módulo não expõe contrato explícito para 'receita por distância por tempo' (ex: tipo unido com variantes por unidade de medida ou período).",
+    "Não há schema de Valibot para validação estrutural de parâmetros de receita/distância/tempo, apenas para Provenance e ParameterScope.",
+    "Não há função de resolução que selecione parâmetros por escopo e unidade esperada para receita/distância/tempo, apenas resolveNumericParameter e resolveScopedNumericParameter genéricas."
+  ],
+  "next_unit": "Declaração de contrato opcional para receita/distância/tempo: tipo unido com variantes por unidade (ex: R$/km, R$/h, R$/viagem), escopo por veículo/cenário, proveniência conforme Provenance, e restrições conforme NumericConstraints. Admissão condicional ao sistema mediante validação de escopo e unidade compatíveis.",
+  "limits": "Análise limitada aos módulos fornecidos em provided_evidence. Não foi verificado se outros módulos já definem contratos análogos. Não foi avaliada compatibilidade com lógica de cálculo ou solver. Não foi inferida necessidade de vínculo com custos/jornada/demanda/velocidade, conforme proibição no RCF."
+}
