@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.1c",
+  "node": "v24.22.1",
+  "sourceCommit": "f93e49a06a4151374a076cc40f116cb39262e31e",
+  "files": {
+    "src/domain/unlinked-distance-time.ts": "5a8b6ade87a196501c77c1ee8a96323ed61efa0c48b3a38cad58091affb9edae",
+    "src/domain/unlinked-distance-time.test.ts": "c75aeadf3470fb49e507f24bc0ce89cd68a2022fcb033f97591664fac2c203d9"
+  },
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\unlinked-distance-time-tests.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/unlinked-distance-time-tests.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 525,
+    "passed": 525,
+    "newSuite": 8
+  },
+  "protectedFiles": 113,
+  "rateAggregate": null,
+  "limits": "Unlinked composition only;8 integration cases;valid links/unknown K/full identifiability/ledger/UI/app pending."
+}

@@ -1,5 +1,17 @@
 # FT-003.44.1a — ausência de vínculo receita/distância/tempo
 
+## Revisão44.1c — aceite delimitado44.1
+
+9ec4c8e0 UMAconsulta/COMPLETED determinístico/applyverify0/typeslint0/525de525/8integrações/113proteções/58suítes. Pinsfonte5a8b6ade/testec75aeadf/gateee83dcef conferem;Gitdeterminístico/live mainahead16/HEADf93e49a/lista iguais. Q8S10rev1 confirmado. Coberturaunlinked-distance-time-coverage-review.md/FT/master atualizados;commit imediato pelo supervisor. Próxima44.2a inventário focal de contratos escopo/proveniência/parâmetros antes de vínculo opcional fundamentado;nenhum otimizador ou dados reais certificados. Cenário semKfixo/vínculosválidos/ledger/UI/identificabilidadecompleta/globalpendentes. Semreconsulta/rerun.
+
+## Execução44.1c — RUNNING
+
+9ec4c8e0-a026-4e73-a454-03a22eaa8421/R8Vv1max200/mesmochatrepo confirmados. command_sequence apply_unlinked_integration_tests→verify_unlinked_integration_tests,Node24/writeexpect_changestrue/teste+gate/commit supervisor. Aplicadora05f5c134998f3e576560746d2bee3816627d4de1d7c1e5de5738016b9ecbcff/testec75aeadf/gateee83dcef/fonte5a8b6ade/113proteções/preflightTSJS0. PróximaretomadaUMlocal_result→revisão525total/8novos/113proteções/58suítes/typeslint0/Git→Q8Srecibo→commit/consolidarcobertura44.1delimitada. Não repetirfonte/tiposlintjáaceitossemcausa;novogatejustificadopelaadiçãodeteste. Últimasuíte517/aceiteglobalpendente. Monitor http://127.0.0.1:49767/job/9ec4c8e0-a026-4e73-a454-03a22eaa8421 e índice http://127.0.0.1:49767/;linksautenticadosnochat. Sempolling/latency444.05029smantidaautomaticamente. N7Cimpedida:semrota nativa/mediçãoautoritativabarata;arquivo nãoécompactação.
+
+## Preparação44.1c — oito integrações
+
+Fonte44.1b.1commitf93e49a06a4151374a076cc40f116cb39262e31e/tiposlint0/Q8S10rev1/5a8b6ade. unlinked-distance-time-core-apply.mjs materializa7casos antigos viaAST e1capturagetters/imutabilidade,expectativasindependentesnãoinferidasdaprodução. Mantém43.4intocada/113proteções/58suítesbase517. PreflightTSJS0/testec75aeadf/gateee83dcef/semexecutartestesnovos. Unitunlinked-distance-time-unit.md documenta8casos;perfil novo nogateoficial preserva anteriores. Próximocommand_sequence apply→verify/expect_changestrue/teste+gate/commit supervisor/exigir525-8-113-58. DepoisUMresultado/revisão/Q8S/commit/cobertura44.1delimitada. Rootfalhas técnicas e noneKfixo não viramviabilidade física. Vínculosválidos/semKfixo/ledger/UI/identificabilidadecompleta/globalpendentes.
+
 ## Revisão44.1b.1 — fonte materializada
 
 a5109e80 recebidoUMAvez/COMPLETED determinístico/apply,typecheck,lint exit0. Fonte5a8b6ade87a196501c77c1ee8a96323ed61efa0c48b3a38cad58091affb9edae lida/conferida comcontrato/preview,diretamentecompõe43.4uma vez,filhointegral,unknown/nulls/freeze.112proteções;Gitdeterminístico/live mainahead15/HEAD1251993/lista iguais. Q8S10rev1 confirmado;aceitefonte+tiposlint somente,últimofuncional517/33 deinterseção. Commit imediato antes44.1c testes independentes integração7casos(bound/singleton/none/unbounded/dep/resource/snapshot),semrerodar517antesdenovostestes. Custo/ledger/UI/identificabilidadecompleta/globalpendentes;04715497/Q2preservado,nãoreconsultar.

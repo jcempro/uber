@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.1c",
+  "sourcePath": "src/domain/unlinked-distance-time.ts",
+  "testPath": "src/domain/unlinked-distance-time.test.ts",
+  "sourceSha256": "5a8b6ade87a196501c77c1ee8a96323ed61efa0c48b3a38cad58091affb9edae",
+  "testSha256": "c75aeadf3470fb49e507f24bc0ce89cd68a2022fcb033f97591664fac2c203d9",
+  "acceptedTestSha256": "1e262ad529e0086d4b03ef6d0c1552b0d8fcbb8faef63af223c96a394e715129",
+  "gateBeforeSha256": "502770ff1995227629a14bd6e82f7e3a4e6fe74dd5a4e1c79d209273a057fb1b",
+  "gateAfterSha256": "ee83dcef903bf1a63a73e8eb6fb5b4c7ddd696f727f94e6e316719d2284e8427",
+  "protectedFiles": 113,
+  "reusedCases": [
+    "intervalo positivo com incidências completas",
+    "igualdade positiva produz ponto fechado",
+    "mínimo acima do máximo produz vazio",
+    "teto independente da receita conserva mínimo",
+    "teto ausente conserva margem e dependência única",
+    "comparação final indisponível conserva os dois limites calculáveis",
+    "recurso insuficiente na entrada comum preserva diagnóstico sem executar derivados"
+  ],
+  "limits": "Unlinked composition only;8 integration cases;valid links/unknown K/full identifiability/ledger/UI/app pending."
+}
