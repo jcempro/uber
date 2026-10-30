@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4f",
+  "sourcePath": "src/domain/linear-revenue-intersection.ts",
+  "testPath": "src/domain/linear-revenue-intersection.test.ts",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "beforeSha256": "aed952a3135e3afccc8639d49bcdf77c500d9f9e97c491c1696093f36a980a95",
+  "testSha256": "0601201d6f17c96c91e5c56d0fc353b8df719f0f59f4a1fedf29350075566652",
+  "templates": [
+    {
+      "title": "intervalo positivo com incidências completas",
+      "sha256": "12482938da1295c5635d00861c6d83c78aae0b550e9b94a5d2c290152c9f17a7"
+    },
+    {
+      "title": "teto independente da receita conserva mínimo",
+      "sha256": "7123dcf24ca90cb4b67205a5f736ddf44afddce642941fb83ef39bcb34ed00c9"
+    },
+    {
+      "title": "mínimo acima do máximo produz vazio",
+      "sha256": "e05fe47ca70c8d1148bf67095ebe1f3d5022a5131f8b58075005f72bf8e53465"
+    },
+    {
+      "title": "duas restrições ausentes conservam ambos diagnósticos",
+      "sha256": "7b34e1fbb039aa43ec53fc5e4fe87fd9ed6179e8c0242d7bd9a3ad032a96ad7f"
+    }
+  ],
+  "gettersSha256": "5252f587ec31fd4b8c148f4d325d09e18916ce7022a44ce1ca4d1a7312f3882e",
+  "helperSha256": "5ed192cf794bf009a946e6b8f53aac44665fc2232f33d6883612f93c7831f19b",
+  "fragmentSha256": "7e8d5bcdede391258a0295f4743c7b8ea5d17df646f78c1e2b24d6a6bc7cfe8d",
+  "gateBeforeSha256": "fa7f5bc67992944e0fbad12a72f3376404cad1b486c6db95ba6001a4d47eeb18",
+  "gateAfterSha256": "2b421acb381ca05fdb1121e5e3312d08bcffe031b3dfa96dc48883df75e034f7",
+  "protectedFiles": 110,
+  "changes": "4ASTsnapshots+commoncapture+commonfailurefreeze;preserve23acceptedtests",
+  "limits": "Six snapshot groups and enumerated getters only;resource boundaries/full app pending."
+}

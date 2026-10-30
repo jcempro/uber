@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "unit": "FT-003.43.4e",
+  "unit": "FT-003.43.4f.1",
   "node": "v24.22.1",
   "sourceCommit": "b98ede0bd6fdba8d0c0bf8e7207a71735a44f826",
   "files": {
     "src/domain/linear-revenue-intersection.ts": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
-    "src/domain/linear-revenue-intersection.test.ts": "aed952a3135e3afccc8639d49bcdf77c500d9f9e97c491c1696093f36a980a95"
+    "src/domain/linear-revenue-intersection.test.ts": "7c8e30b70d9f37cd587dd6187bd9bd1b6190bde246a49e7ec58d8d07ab1cfe33"
   },
   "commands": [
     {
@@ -28,11 +28,11 @@
     }
   ],
   "tests": {
-    "total": 507,
-    "passed": 507,
-    "newSuite": 23
+    "total": 513,
+    "passed": 513,
+    "newSuite": 29
   },
   "protectedFiles": 110,
   "rateAggregate": null,
-  "limits": "Nine input/diagnostic groups only;common snapshot/freeze/resource boundaries/full app pending."
+  "limits": "Snapshot review pending;resource boundaries/full app pending."
 }

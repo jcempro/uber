@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4f.1",
+  "sourcePath": "src/domain/linear-revenue-intersection.ts",
+  "testPath": "src/domain/linear-revenue-intersection.test.ts",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "beforeSha256": "0601201d6f17c96c91e5c56d0fc353b8df719f0f59f4a1fedf29350075566652",
+  "testSha256": "7c8e30b70d9f37cd587dd6187bd9bd1b6190bde246a49e7ec58d8d07ab1cfe33",
+  "gateBeforeSha256": "2b421acb381ca05fdb1121e5e3312d08bcffe031b3dfa96dc48883df75e034f7",
+  "gateAfterSha256": "b3eafd5a6c90aaacd6a4b4472eb3a7c713b0ec8bf6d1ed51c5fd689784ed97df",
+  "failedReportSha256": "389a706438633f9206f2a642e0d583c4bfe6eb3a79895f9430bc2f0c3e15432b",
+  "failedReceiptSha256": "79213063d7f60944b5d50c90573bcd9779015d03e9fde4e6502f5c5aa7c55d37",
+  "failedCacheSha256": "322f50ab3e0c45c660838a9b41b0cb23bb5b699d27083e8153c45cfdb5bc86f1",
+  "protectedFiles": 110,
+  "changes": "one anchored identity assertion uses Object.is before boolean matcher;existing gate adds corrected profile;failed artifacts preserved",
+  "limits": "Snapshot review pending;resource boundaries/full app pending."
+}

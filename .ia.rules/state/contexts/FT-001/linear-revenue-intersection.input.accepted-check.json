@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4e",
+  "node": "v24.22.1",
+  "sourceCommit": "b98ede0bd6fdba8d0c0bf8e7207a71735a44f826",
+  "files": {
+    "src/domain/linear-revenue-intersection.ts": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+    "src/domain/linear-revenue-intersection.test.ts": "aed952a3135e3afccc8639d49bcdf77c500d9f9e97c491c1696093f36a980a95"
+  },
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\linear-revenue-intersection-tests.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/linear-revenue-intersection-tests.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 507,
+    "passed": 507,
+    "newSuite": 23
+  },
+  "protectedFiles": 110,
+  "rateAggregate": null,
+  "limits": "Nine input/diagnostic groups only;common snapshot/freeze/resource boundaries/full app pending."
+}
