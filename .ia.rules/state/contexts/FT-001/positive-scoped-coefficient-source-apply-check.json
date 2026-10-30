@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2c.1",
+  "sourcePath": "src/domain/positive-scoped-coefficient.ts",
+  "sourceSha256": "ff423a7555b92c302e58c18543d1f45b0e421a2d40d99e2f14baebd84007eab2",
+  "protectedFiles": 116,
+  "calls": {
+    "inspectExactLimits": 1,
+    "resolveScopedNumericParameter": 1,
+    "compareExactRationals": 1
+  },
+  "limits": "Source/structure only;types/lint separate,behavior tests/full link/factual admission/solver/app pending."
+}
