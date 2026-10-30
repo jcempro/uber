@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3c",
+  "origin": "RCF8.4:164/166/168/170;A=F+V+E+Tfix,p=q+tau,D=TK-A,B>=0,K>0;expectativas independentes da implementação",
+  "cases": [
+    {
+      "name": "limite positivo do teto com todas incidências",
+      "input": {},
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "5",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "3",
+          "denominator": "20"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "500",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "160",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "maximum",
+          "maximumCreditedRevenue": {
+            "numerator": "3200",
+            "denominator": "3"
+          },
+          "maximumAttained": true
+        }
+      }
+    },
+    {
+      "name": "igualdade do teto com limite exato de mil",
+      "input": {
+        "maximumCostPerKilometer": {
+          "numerator": "49",
+          "denominator": "10"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "49",
+          "denominator": "10"
+        },
+        "revenueCostFactor": {
+          "numerator": "3",
+          "denominator": "20"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "490",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "150",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "maximum",
+          "maximumCreditedRevenue": {
+            "numerator": "1000",
+            "denominator": "1"
+          },
+          "maximumAttained": true
+        }
+      }
+    },
+    {
+      "name": "teto zero e A zero permitem máximo zero atingido",
+      "input": {
+        "fixedCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "usageCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "3",
+          "denominator": "20"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "maximum",
+          "maximumCreditedRevenue": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "maximumAttained": true
+        }
+      }
+    },
+    {
+      "name": "incidência zero com capacidade positiva não limita receita",
+      "input": {
+        "titheRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "5",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "500",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "160",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "all-nonnegative",
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      }
+    },
+    {
+      "name": "incidência zero com capacidade zero não limita receita",
+      "input": {
+        "titheRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "17",
+          "denominator": "5"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "17",
+          "denominator": "5"
+        },
+        "revenueCostFactor": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "all-nonnegative",
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      }
+    },
+    {
+      "name": "incidência zero com capacidade negativa não tem solução",
+      "input": {
+        "titheRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "3",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "3",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "300",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "-40",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "none",
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      }
+    },
+    {
+      "name": "incidência positiva com capacidade negativa não tem solução",
+      "input": {
+        "maximumCostPerKilometer": {
+          "numerator": "3",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "3",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "3",
+          "denominator": "20"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "300",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "-40",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "none",
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      }
+    },
+    {
+      "name": "G negativo não bloqueia o limite do teto",
+      "input": {
+        "titheRate": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "1",
+          "denominator": "10"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "5",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "11",
+          "denominator": "10"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "500",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "160",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "maximum",
+          "maximumCreditedRevenue": {
+            "numerator": "1600",
+            "denominator": "11"
+          },
+          "maximumAttained": true
+        }
+      }
+    },
+    {
+      "name": "A p e teto zero permitem toda receita não negativa",
+      "input": {
+        "fixedCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "usageCosts": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "titheRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueTaxRate": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "100",
+          "denominator": "1"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "all-nonnegative",
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      }
+    },
+    {
+      "name": "razão custo por km indisponível não impede inversa independente",
+      "input": {
+        "totalDistance": {
+          "numerator": "1",
+          "denominator": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      "expected": {
+        "operatingCost": {
+          "numerator": "340",
+          "denominator": "1"
+        },
+        "totalDistance": {
+          "numerator": "1",
+          "denominator": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "maximumCostPerKilometer": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "revenueCostFactor": {
+          "numerator": "3",
+          "denominator": "20"
+        },
+        "maximumPlannedTotalCost": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "signedCostCapacity": {
+          "numerator": "-340",
+          "denominator": "1"
+        },
+        "solution": {
+          "case": "none",
+          "maximumCreditedRevenue": null,
+          "maximumAttained": false
+        }
+      },
+      "forwardMetricUnavailable": true
+    }
+  ]
+}

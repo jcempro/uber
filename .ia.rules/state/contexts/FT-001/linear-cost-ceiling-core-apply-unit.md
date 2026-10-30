@@ -1,0 +1,7 @@
+# FT-003.43.3c — limites e degenerações do teto
+
+Fonte6bfa6431aceita só tipos/lint/108proteções,commit61e387f;última suíte458. Dez fixtures literais independentes RCF8.4:164/166/168/170 em core-cases.json. A340,p3/20,K100,T5→cap500,D160,max3200/3;T49/10→cap490,D150,max1000;A0T0p>0→max0;três p0/Dpositivo-zero-negativo→all/all/none;p>0Dnegativo→none;Gnegativo/p11/10→max1600/11;A0p0T0all;K1/D64T0A340→D-340none mesmo C/Kindisponível tecnicamente. DomínioB>=0;nenhuma afirmação sobre margem/interseção ou apuração real.
+
+Reusar prefixo/helpers e primeiro teste da inversamargem9595b1f6 porAST/renomes declarados;substituir só inputs/objeto esperado pelo catálogo e nome do caso. No décimo,controle negativo chama forwardC/K para provar falharesource;expectativa none vem de TK0−A340,independentemente dessa falha. Não calcular expectativas da fonte-alvo nem da própria chamada. Caso Gnegativo usa q1/tau1/10 sintéticos explícitos,não altera padrão canônico q10% do produto.
+
+Aplicação determinística:novo teste funcional e perfil do gate oficial cost-ceiling-inverse-core/prefixlinear-cost-ceiling;pre/post SHA/recibo/idempotência/proteção108+fonte. Exigirtypes/lint0,fullsuite>=468/10novos/56suítesanteriores preservadas. Preflight sómonta/imprime/syntaxcheck;semexecutar comportamento no supervisor. command_sequence apply→verify/expect_changestrue/alvoteste+gate/commit supervisor/semGit/rede/R8Vv1max_words200. Guards/entradas/recursos/snapshots inversa e interseção/ledger/UI/appglobal permanecem pendentes.

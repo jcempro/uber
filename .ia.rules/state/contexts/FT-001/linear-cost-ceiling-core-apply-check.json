@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3c",
+  "sourcePath": "src/domain/linear-cost-ceiling.ts",
+  "testPath": "src/domain/linear-cost-ceiling.test.ts",
+  "sourceSha256": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
+  "testSha256": "fd2ec83f0fc4871077850616d5373802060faa168dc4d1d305f7007e006ec941",
+  "catalogSha256": "7cecf80d0555dcc6788ac8e7b52214841bad08480b8c2860d1bb87c00a023bd5",
+  "prefixSha256": "7b2a4f5ce719419200ed2941630b3ad3a31da22015831b96bb48f2c2eb4e91aa",
+  "templateSha256": "e1bd187c3196af33891229b31979d3f5a8dead3a2c2b7514e2472d6d22ca1f61",
+  "gateBeforeSha256": "617604aff433d2765fa088ce22ff836ce097a65dd93daf7cfec0a757a5489226",
+  "gateAfterSha256": "5eebb0dd987f179a69a4bd6313f0e10adf2e91ad8c86c591291ecec0a06ca545",
+  "protectedFiles": 108,
+  "changes": "ten independent RCF fixtures via accepted template;negative control for unavailable C/K;existing gate extended",
+  "limits": "Core/degenerate inverse cases only;input/resource/snapshots/intersection/full app pending."
+}
