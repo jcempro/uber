@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.1b.1",
+  "sourcePath": "src/domain/unlinked-distance-time.ts",
+  "sourceSha256": "5a8b6ade87a196501c77c1ee8a96323ed61efa0c48b3a38cad58091affb9edae",
+  "contractSha256": "d80eb8531c2ab3d8628989b9cb294f5a8fbd6f31a490ebfc9de72b91cba48ccc",
+  "protectedFiles": 112,
+  "dependencySha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "limits": "Source materialization only;types/lint separate;behavior/tests/full app pending."
+}
