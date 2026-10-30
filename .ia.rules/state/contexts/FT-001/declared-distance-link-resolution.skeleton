@@ -1,0 +1,22 @@
+/** MPL-2.0; FT-003.44.2c.2; composição condicional, não admissão física/financeira. */
+import {safeParse} from 'valibot';
+import type {NumericParameter} from './model';
+import {inspectExactLimits,type ExactLimits} from './exact-budget';
+import {matchParameterScope,type ScopeMatchContext,type ScopeMatchResult} from './scope-match';
+import {resolvePositiveScopedCoefficient,type PositiveScopedCoefficientResult} from './positive-scoped-coefficient';
+import {DECLARED_PROPORTIONAL_DISTANCE_LINK_STRUCTURE_SCHEMA,type DeclaredProportionalDistanceLink} from './declared-distance-link-schema';
+export interface LinkIssue {readonly path:readonly string[];readonly message:string}
+export type LinkDependency='link-scope'|'credited-revenue-rate'|'connected-time-rate';
+type NotAdmitted={readonly kind:'projection';readonly financialAdmission:'not-evaluated';readonly physicalAdmission:'not-evaluated'};
+type Positive=Extract<PositiveScopedCoefficientResult,{status:'positive'}>;
+type Linked={readonly link:DeclaredProportionalDistanceLink;readonly scopeMatch:ScopeMatchResult;readonly issues:readonly LinkIssue[]};
+export type DeclaredDistanceLinkResolution=NotAdmitted & (
+ |{readonly status:'unavailable';readonly code:'invalid-budget'|'invalid-link';readonly reason:string;readonly issues:readonly LinkIssue[];readonly link:null;readonly scopeMatch:null;readonly revenue:null;readonly time:null;readonly dependencies:null}
+ |(Linked & {readonly status:'parameters-checked';readonly revenue:Positive;readonly time:Positive;readonly dependencies:readonly LinkDependency[];readonly reason:null})
+ |(Linked & {readonly status:'partial';readonly revenue:PositiveScopedCoefficientResult;readonly time:PositiveScopedCoefficientResult;readonly dependencies:readonly LinkDependency[];readonly reason:string})
+);
+export const DECLARED_DISTANCE_LINK_UNITS:{readonly revenue:'BRL/km';readonly time:'h/km'}=Object.freeze({revenue:'BRL/km',time:'h/km'});
+const notAdmitted:NotAdmitted=Object.freeze({kind:'projection',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated'});
+const noIssues:readonly LinkIssue[]=Object.freeze([]);
+const noDependencies:readonly LinkDependency[]=Object.freeze([]);
+const linkDependenciesReason='Declaração não resolvida integralmente; consulte os diagnósticos preservados.';

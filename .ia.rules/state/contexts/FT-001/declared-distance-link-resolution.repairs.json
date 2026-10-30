@@ -1,0 +1,20 @@
+[
+  {
+    "before": "path:Object.freeze([String(i.path[0])])",
+    "after": "path:Object.freeze((i.path??[]).map(item=>String(item.key)))",
+    "reason": "Preservar todos os segmentos key e permitir path ausente, conforme LinkIssue.",
+    "count": 1
+  },
+  {
+    "before": "const link:DeclaredProportionalDistanceLink=Object.freeze({...result.output,provenance:Object.freeze({...result.output.provenance,scope:Object.freeze(result.output.provenance.scope})});",
+    "after": "const link:DeclaredProportionalDistanceLink=Object.freeze({...result.output,provenance:Object.freeze({...result.output.provenance,scope:Object.freeze({...result.output.provenance.scope})})});",
+    "reason": "Corrigir fechamento sintático e copiar scope antes de congelar, como contratado.",
+    "count": 1
+  },
+  {
+    "before": "vehicleId:context.vehicleId,scenarioId:context.scenarioId",
+    "after": "vehicleId:context?.vehicleId,scenarioId:context?.scenarioId",
+    "reason": "Preservar semântica de contexto opcional e captura única dos dois campos.",
+    "count": 1
+  }
+]

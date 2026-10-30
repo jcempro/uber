@@ -1,0 +1,17 @@
+# FT-003.44.2c.2a — candidato de composição, somente leitura
+
+Objetivo:retornar SOMENTE a função TypeScript completa resolveDeclaredProportionalDistanceLink(input:unknown,parameters:readonly NumericParameter[],limits:ExactLimits,context?:ScopeMatchContext):DeclaredDistanceLinkResolution. Sem imports/tipos/helpers adicionais;usar preâmbulo emprovided_evidence. É candidato de código,nenhuma escrita/validação executada nestejob;supervisor examina antes de aplicar/testar. Sem avaliação de risco/otimização/fatos financeiros.
+
+Sequência obrigatória:inspectExactLimits uma vez primeiro. Inválido→wrapperObject.freeze({...notAdmitted,status:'unavailable',code:'invalid-budget',reason:snapshot.reason,issues:noIssues,link:null,scopeMatch:null,revenue:null,time:null,dependencies:null}). Não tocar schema/parâmetros antes disso.
+
+Valide input por safeParse(DECLARED_PROPORTIONAL_DISTANCE_LINK_STRUCTURE_SCHEMA,input). Falha→mesmo ramo unavailable/codeinvalid-link/reason literal'Confira a estrutura da declaração do vínculo.'/issues congelados como array deobjetos congelados{path:arraycongeladodetextos String(item.key),message:issue.message};link/scopeMatch/revenue/time/dependenciesnull. Não reclassificar issues como falha econômica;DTO path/message,não prometer todoerroValibotoriginal.
+
+Sucesso:copiar/congelar parsed.output,provenance e provenance.scope em link sem congelar input;strings originais preservadas. contextSnapshot=undefined se context===undefined;senão Object.freeze({vehicleId:context?.vehicleId,scenarioId:context?.scenarioId}),capturar cada campo1x. Não congelarcontext/parameters/limits.
+
+Chamar matchParameterScope(link.provenance.scope,contextSnapshot)1vez. Resolver SEMPRE os dois coeficientes independentemente:resolvePositiveScopedCoefficient(link.creditedRevenuePerTotalKilometerParameterId,DECLARED_DISTANCE_LINK_UNITS.revenue,parameters,snapshot.limits,contextSnapshot);analogamente connectedHoursPerTotalKilometerParameterId/UNITS.time. Não refazerparser/lookup/precedência/conversão,não descartar filho positivo por outrofalho.
+
+Se scopeMatch.status==='scope-matched' e ambosstatuspositive→Object.freeze({...notAdmitted,status:'parameters-checked',link,scopeMatch,revenue,time,dependencies:noDependencies,issues:noIssues,reason:null}). Senão dependencies:LinkDependency[] emordem'link-scope' seescoponãomatched,'credited-revenue-rate' serevenuenãopositive,'connected-time-rate' setimenãopositive;congelararray. Returnfreeze statuspartial/link/scopeMatch/revenue/time/issuenoIssues/depcongeladas/reasonlinkDependenciesReason. Preservar objetos child e motivos integrais,nenhum valor0/substituição.
+
+Todoswrappers/listas/issuesnovos congelados;NotAdmitted semprekindprojection/financialAdmissionnot-evaluated/physicalAdmissionnot-evaluated. 'parameters-checked' não é verdadefactual/validadefísica/custoscompletos/demanda/ótimo. UnidadesBRL/km e h/km literais para papéis kmTOTAL,nãoinferir/normalizar. InputIDalias raw preservado. Suporte só hipótese proporcional explicitamente declarada,sem alterarA(K)/produtosforaescopo.
+
+R8Vv1JSON{function_source:string}/max800palavras/max4000chars. Analise apenasprovided_evidence,semferramentas/comandos/códigoextra/qualidade/risco. Escopo ~35linhas de função/4APIs+preâmbulo,~6Ktokens+saída,semexploraçãonova. Aceite após revisão supervisor→materialização separada→tiposlint→testes independentes. Última suíte539,não rerodar nestejob/globalpendente.

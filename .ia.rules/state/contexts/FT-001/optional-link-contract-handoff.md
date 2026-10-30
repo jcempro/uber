@@ -1,5 +1,19 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Revisão44.2c.2a e preparo44.2c.2b
+
+757d7669 UMAconsulta/read-onlyinference/COMPLETEDsemcódigoaplicado;Gitdeterminístico-live mainahead22/HEADa111e88/lista iguais. Q8S5rev1 confirmado:fluxoprincipal útil,parseTSerro1055/issuepathtruncadoeobjeto/optionalpath/faltacópiascope. Semproblema newline:16LFreais,0escapesliteral. Original627e53d9 intacto;3trocasâncora1x emmapb5c3116f corrigempathkeysopcionais/clonescope+fechamentos/context?. paraJSON509a008f,semregerar função. Montagempreâmbulo9da6c1f1+funçãocorrigida→fonte dc941256016717be99e1010f9d1e2c4863ebc4eff5ab7b1e946c8e891c31e7ae. Preflightreadonlyparse+tiposvirtuaissememit0/118proteções/callsinspect1,safeParse1,scope1,positive2. Novoalvo src/domain/declared-distance-link-resolution.ts aindaausente. Script/unidade declared-distance-link-resolution-source-* definemaplicaçãoexactapins/normasantesdosefeitos/artefatosidempotentes. Próximocommand_sequence apply→tipos→lint/expect_changestrue/requiredsource/commit supervisor;testesintegraçãoposteriores. Últimasuíte539não rerodada;fundamentofactual/solver/UI/globalpendentes.
+
+## Execução44.2c.2a — candidato de função somente leitura
+
+RUNNING757d7669-80b0-497b-b79a-29d5bf281b46/mesmochatrepo comprovados. Read-only/provided_evidence10570chars/APIsatuais+skeletonpréambulo/semferramentas/comandos;R8Vv1JSON{function_source}max4000chars800palavras. Pedido é somente função candidata resolveDeclaredProportionalDistanceLink,não implementação no repositório. Unitdeclared-distance-link-resolution-proposal-unit.md epreâmbulodeclared-distance-link-resolution.skeleton/evidênciaprovided-evidence.json preservados. Escopo contrato:política1xantes schema;issuespath/messagecongelados;link/provenance/scopesnapshotspróprios;context2IDs1x;matchscope1x e2coeff helpers sempreindependentes/mesmocontext;checkedseescopomatched+2positive,senãopartialdependenciesordenadas;filhosoriginais/financephysicalnot-evaluated. Semsolver/fundamentofactual/novoparser/precedência;unitsBRL/km,h/kmexplicitasparakmTOTAL.
+
+RejeiçãoantesdejobmaxLength10000nãoaceito;reduzido4000eRUNNINGconfirmado,nãoreplaydeexecução. RetomadaUMlocal_result→revisãocódigofunção/APIs/contrato eR8V→Q8Srecibo→preservarproposta→montagem/aplicaçãofonteemnovaunidadeexpect_changestrue/requiredsource/commit supervisor→tiposlint→testes. Não classificar ausência de escrita nesta proposta read-only como implementação concluídaoufalha.
+
+Últimoaceite539/8helper/117proteções60suítes/45c789UMAconsultaQ10rev1,commit a111e8898f06bf3adae16bdc82efcd438df41f2c;fonteff423a75/test54b34661/gate137b70ef,failedoriginais preservados ecoverage/FT/master consolidados. Não repetir531/539nemresultadosanteriores. Appglobal/identificabilidadecompleta/ledger/UI/fundamentofactual/solverpendentes.
+
+Monitor http://127.0.0.1:49767/job/757d7669-80b0-497b-b79a-29d5bf281b46 e índice http://127.0.0.1:49767/;linksautenticadosnochat. Sempolling;latency437.10141smantidaautomaticamente. N7Cimpedidasemrota nativa/mediçãoautoritativabarata;checkpointnãoécompactação.
+
 ## Revisão44.2c.1t.1 — helper aceito no microescopo
 
 45c789ce UMAconsulta/correctverify0/typeslint0/539de539/8it/117proteções60suítes. Fonteff423a75/teste54b34661/gate137b70ef eoriginaisfailedtest8f2c/cache d40d conferidos;patchaltera1oráculo/nãoprodução. Gitdeterminístico/live mainahead21/HEAD4459d39/lista iguais. Q8S10rev1 confirmado;novo coverage-review helper/FT/master consolidados;commit imediato.5a9afalha histórica preservada,revisadaQ10execução,nãocognição/modelo;539agoraaceitosomenteapósestarevisão,nãopelostatus. Próxima44.2c.2 candidato de callercomdeclaração/IDs2coeficientes/contextocomum/diagparciais/not-evaluated,semlookup/parsernovos. APIs canônicas jáconhecidas,nãoreexplorar. Factual/solver/semKfixo/ledger/UI/globalpendentes.
