@@ -1,5 +1,17 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Revisão44.2c.2t — composição aceita
+
+af1a3293 UMAconsulta/COMPLETEDdeterminístico/applyverify0/typeslint0/547de547/8it/119proteções61suítes;Q8S10rev1confirmado. Pinsfonte dc941256/test26abe021/cat499295f7/gateb4eed354 eGitdeterminístico-live mainahead24/HEAD67263f7/listaiguais. Coberturaresolver/FT/masterconsolidados;commit imediato. Aceite condicionalrestrito,nãofundamentofactual/finanças/ótimos. Próxima44.3forwardB=rK,h=tK comKexplicitoinformado>=0 eescopodeclaraçãoaplicável;K0nãopreenchecoeficienteausente;falhaprodutoRnãoapagaprodutoT;A(K)nãoéimposto. Bibliotecasexactproduct/compare/budget jáaceitas;newgraphscope/domain/partialdefinidos supervisor,semreexploraçãodosfontes. Solver/semKfixo/ledger/JSON/UI/globalpendentes.
+
+## Execução44.2c.2t — integrações caller
+
+RUNNINGaf1a3293-4362-4ee8-90b3-7c4046677227/mesmochatrepo comprovados/R8Vv1max200. IDsapply_declared_link_resolution_tests→verify_declared_link_resolution_tests/Node24/writeexpect_changestrue/teste+gate/commit supervisor. Aplicador67a192eaf58c981a484c85e7558f2403b9d41e71da50d91a2b0f26712ca815b4/cat499295f7/test26abe021/gateb4eed354/fontedc941256/preflightTSJS+tiposvirtuais0/119proteções. PróximaretomadaUMlocal_result→revisãopins/Git/547-8-119-61/typeslint0→Q8Srecibo→commit/coberturaresolverdelimitada. b57cfonteQA10rev1/commit67263f7concluídos;nãoreconsultarrepetirfonte. Últimofuncional539;fundamentofactual/solver/semKfixo/ledger/UI/globalpendentes. Monitor http://127.0.0.1:49767/job/af1a3293-4362-4ee8-90b3-7c4046677227 e índice http://127.0.0.1:49767/;linksautenticadosnochat. Sempolling;latency435.10187sautomática. N7Cimpedidasemrota nativa/mediçãoautoritativabarata;checkpointnãoécompactação.
+
+## Preparação44.2c.2t — integrações caller
+
+Fonte dc941256/tiposlint0/b57c8b15Q10rev1/commit67263f7d4782bd733fbf85eb3295cb305058aadf. Catálogo499295f7e8ef13ba08205bcb2067ac19891631631635809d3907eba3361dec08/24casos6grupos+2extras,oráculoscontratoRCF/scopesliterais/math5/4e1/2. Prototype125e76290e3f1035384218b0f527c62934dc5df9ca0c66d2a9492810fcefe5fc/teste26abe0211e3baebc638b4cc30d507060d61464c79567c33a8af20ef6b2657f9d/gateb4eed3542acfbbd0dd51622bf2debadf559c81a91412740e5e48d4fef560ea14. PreflightparseJS+tiposvirtuais0/119proteções/61suítesbase539,semcomportamentonovoexecutado. Pré-preparo corrigiu serializaçãoJSONliteral eanotaçãoreturnstringdegetterquethrow,semoráculosalterados. Aplicador/unidade declared-distance-link-resolution-core-apply.mjs/-unit.md. Próximocommand_sequence apply→verify/expect_changestrue/teste+gate/commit supervisor/exigir547-8-119-61/typeslint0. DepoisUMresultado/revisão/Q8S/commit/coberturacallerlimitada;factual/solver/UI/ledger/globalpendentes.
+
 ## Revisão44.2c.2b — fonte caller
 
 b57c8b15 UMAconsulta/COMPLETEDdeterminístico/applytypechecklint0/fontedc941256/118proteções. Fonte/3reparos/Montagemconferidos,Gitterminal-live mainahead23/HEAD498eec8/listaiguais. Q8S10rev1confirmado;aceite sófonte/tiposlint,últimofuncional539. Commit supervisor antes44.2c.2t integrações8it(casospositivos/1ou2filhosfalhos/escopos/issuepathcompleto/budgetprecedência/contextpolicysnapshot/inputs semfreeze);semreabrirexploração/modelo. K/hótimos/verdadefísica/financeira/custoscompletos/solver/globalpendentes.Nãoreconsultarresultado757doub57c.

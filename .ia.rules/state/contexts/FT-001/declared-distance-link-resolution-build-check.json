@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2c.2t",
+  "sourcePath": "src/domain/declared-distance-link-resolution.ts",
+  "testPath": "src/domain/declared-distance-link-resolution.test.ts",
+  "sourceSha256": "dc941256016717be99e1010f9d1e2c4863ebc4eff5ab7b1e946c8e891c31e7ae",
+  "testSha256": "26abe0211e3baebc638b4cc30d507060d61464c79567c33a8af20ef6b2657f9d",
+  "catalogSha256": "499295f7e8ef13ba08205bcb2067ac19891631631635809d3907eba3361dec08",
+  "prototypeSha256": "125e76290e3f1035384218b0f527c62934dc5df9ca0c66d2a9492810fcefe5fc",
+  "gateBeforeSha256": "137b70efce7aea5bf83bbc883441773287676ad5c0c872bba372aae119fca435",
+  "gateAfterSha256": "b4eed3542acfbbd0dd51622bf2debadf559c81a91412740e5e48d4fef560ea14",
+  "protectedFiles": 119,
+  "groups": 6,
+  "cases": 24,
+  "extraTests": 2,
+  "limits": "Declared hypothesis composition/partial dependencies/issues/snapshots only;factual admission/solver/full app pending."
+}
