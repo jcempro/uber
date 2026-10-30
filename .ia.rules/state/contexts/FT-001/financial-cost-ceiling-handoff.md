@@ -1,5 +1,17 @@
 # FT-003.43.2 — comparação C/K com T explícito
 
+## Revisão43.2b — quatro comparações aceitas
+
+1eb3c148 recebido uma vez/COMPLETED command_sequence sem inferência. Apply/verify exit0;tipos/lint0,444/444 e4it novos;106 arquivos e55 suítes anteriores preservados. Teste965ccab2 e gate28b0eea2 coincidem com preflight e arquivos atuais;oráculoRCF164/166/170 independente (C490/K10049/10;T5,24/5,49/10,0). Q8S10/revisão1 confirmado. Git determinístico main ahead1/HEAD785a030 e lista de alterações coincidem com atual;sem commits pelo worker. Commit imediato supervisor,sem repetir suíte ou local_result. Próxima43.2c: K0/Tinválido/ausente/recurso e propagação do child;B0Kpositivo/snapshot ainda pendentes,assim como inversa/interseção/ledger/UI/appglobal.
+
+## Atual43.2b — testes centrais preparados
+
+RUNNING confirmado:1eb3c148-b335-41da-834c-ec1feb8da3fe/R8Vv1. Sequência e IDs obrigatórios exatamente apply_financial_cost_ceiling_core→verify_financial_cost_ceiling_core,timeout300000cada. Mesmochat01a16678-96c5-7eb2-9ee1-fea2b7b37cf2/cwdD:\trampo\jcem.pro-uber confirmado pelo list_threads. Monitor http://127.0.0.1:49767/job/1eb3c148-b335-41da-834c-ec1feb8da3fe;índice http://127.0.0.1:49767/ (links completos no chat). Callback:local_result uma vez/revisão dirigida ao teste965ccab2/gate/report>=444/Git/Q8S/commit. Não polling nem replay da fonte;nenhuma aceitação comportamental antecipada. Impedimento N7C:nenhuma rota nativa de compactação exposta;handoff é apenas preservação.
+
+Commit43.2a785a03022718e41ae67213dd57277bdd86876704;main ahead1 após commit,antesdelegação. RCF.md164/166/170 lido diretamente: T explícito, C completo/K e tetoC<=TK; expectativas independentes C490/K10049/10. Reuso mecânico do prefixo e primeiro teste de margem5302d87e,transformações explícitas no core-apply;quatro it T5,24/5,49/10,0/slack1/10,-1/10,0,-49/10/true,false,true,false. Preflight somente leitura conferido integralmente:teste965ccab23feb5f36288a83799b61d78d8e77eef4e6ea32985ffbf532b90a8349/gate28b0eea2781c6760eb3ae3a4f0379045686aa936f563ac2a64b262c011a77311/sintaxe0. Fonteccf54441 protegida;baseline5b5fe83e440/106/55 semrerun. Nenhum teste funcional criado/executado no supervisor nesta preparação.
+
+Próximo job determinístico apply_financial_cost_ceiling_core→verify_financial_cost_ceiling_core;write expect_changes=true/alvoteste+gate/commit supervisor/semGit/rede/R8Vv1max_words200. Gate oficial ampliado com perfilcost-ceiling-core e recusa drift;types/lint/fullsuite>=444/4novos/55suítes anteriores preservadas. Unidade comportamental ainda pendente até resultado e revisão. Falhas/K0/B0/recurso/snapshot/inversas/interseção/appglobal seguem pendentes;não reconsultar ae925425. Mesmochatrepo verificados pelo Desktop;semmanutençãoprópria. N7C sem ferramenta nativa ou medição autoritativa barata;impedimento,checkpoint não compacta contexto.
+
 ## Revisão43.2a — fonte aceita no microescopo
 
 ae925425 recebido uma única vez, COMPLETED command_sequence sem inferência. Aplicação e verificação exit0; fonte SHA ccf54441880e694d5111d4d21e56c837e404c33633f83030d973413ae1fdee28 confere com montagem revisada. Tipos/imports/lint sem erros, guardas AST aprovadas,106 arquivos preservados. Q8S10/revisão1 confirmado pelo recibo; nenhum token publicado. Aceite limitado à fonte: comparação T−C/K, guardas de T, dependências e diagnósticos revisados; testes comportamentais, interseção/inversas e aplicativo pendentes. Não repetir local_result nem as validações desta unidade.
