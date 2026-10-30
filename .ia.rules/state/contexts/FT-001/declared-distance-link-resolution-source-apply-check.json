@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2c.2b",
+  "sourcePath": "src/domain/declared-distance-link-resolution.ts",
+  "sourceSha256": "dc941256016717be99e1010f9d1e2c4863ebc4eff5ab7b1e946c8e891c31e7ae",
+  "protectedFiles": 118,
+  "repairs": 3,
+  "calls": {
+    "inspectExactLimits": 1,
+    "safeParse": 1,
+    "matchParameterScope": 1,
+    "resolvePositiveScopedCoefficient": 2
+  },
+  "limits": "Source/imports only;types/lint separate,integration/factual admission/solver/app pending."
+}
