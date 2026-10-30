@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2b",
+  "sourcePath": "src/domain/declared-distance-link-schema.ts",
+  "sourceSha256": "62f444daed3bc46c3dd78e3c27042778753ee6ccc75b8d4e64e5e66b0e1c7e89",
+  "contractSha256": "400166eb29a9e76a9897853db81d04785845659c0799e84c8f7bc846afd970c4",
+  "protectedFiles": 114,
+  "limits": "Structural declaration/types/lint only;no numerical or factual admission,solver,activation,behavior tests/full app pending."
+}
