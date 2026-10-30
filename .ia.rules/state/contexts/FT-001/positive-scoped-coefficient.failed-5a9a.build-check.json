@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2c.1t",
+  "sourcePath": "src/domain/positive-scoped-coefficient.ts",
+  "testPath": "src/domain/positive-scoped-coefficient.test.ts",
+  "sourceSha256": "ff423a7555b92c302e58c18543d1f45b0e421a2d40d99e2f14baebd84007eab2",
+  "testSha256": "8f2c6a7d8e9c48bff8e6de8ec0ba34356a29aff468b8f86b0a4f9c7ab0ed1787",
+  "catalogSha256": "afc9ec5f1fe485952b2102845bb1d8d9debcda12d97b03ca41ed1637f366bc97",
+  "prototypeSha256": "6e4c4dc5a7046d15938b32672cd8310a5d8ef87ea56bc88cdc6c401823425a89",
+  "gateBeforeSha256": "e10e882c214fadef8361fa2197ad3e2bb108ee879451ba3fa0c9c81d4b24d912",
+  "gateAfterSha256": "fa1e304784bdbe850a4269047a8657c61a838addad9f144c25e7c2daf4acabf6",
+  "protectedFiles": 117,
+  "groups": 6,
+  "cases": 23,
+  "extraTests": 2,
+  "limits": "Mathematical positive coefficient/scope/diagnostic preservation only;full link/factual admission/solver/app pending."
+}

@@ -1,0 +1,1382 @@
+{
+  "schema": 1,
+  "source": "RCF8.4/44.2c.1 contrato independente;1.25=5/4>0,0nãoépositivo,-1<0;NumericInput/ParameterScope e controle123commaxInputLength2 já aceitos em numeric-parameter.test.ts:52. Correção5a9a:NumericInput rejeita negativos intrinsecamente,mesmo minimum:null;validation.ts:119–125/validation.test.ts:28 independentes do helper.",
+  "groups": [
+    {
+      "group": "canonical-positive",
+      "cases": [
+        {
+          "id": "positive-global",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "positive",
+            "value": {
+              "numerator": "5",
+              "denominator": "4"
+            },
+            "comparison": {
+              "status": "ready",
+              "order": 1
+            },
+            "parameter": {
+              "status": "scope-checked",
+              "numeric": {
+                "inputStatus": "provided",
+                "parameterId": "p",
+                "unit": "BRL/km"
+              },
+              "scopeMatch": {
+                "status": "scope-matched",
+                "scope": {
+                  "kind": "global"
+                },
+                "targetId": null
+              }
+            }
+          }
+        },
+        {
+          "id": "positive-vehicle",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "positive",
+            "value": {
+              "numerator": "5",
+              "denominator": "4"
+            },
+            "comparison": {
+              "status": "ready",
+              "order": 1
+            },
+            "parameter": {
+              "status": "scope-checked",
+              "numeric": {
+                "inputStatus": "provided",
+                "parameterId": "p",
+                "unit": "BRL/km"
+              },
+              "scopeMatch": {
+                "status": "scope-matched",
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "targetId": "v"
+              }
+            }
+          },
+          "context": {
+            "vehicleId": "v"
+          }
+        },
+        {
+          "id": "positive-scenario",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "scenario",
+                  "scenarioId": "s"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "positive",
+            "value": {
+              "numerator": "5",
+              "denominator": "4"
+            },
+            "comparison": {
+              "status": "ready",
+              "order": 1
+            },
+            "parameter": {
+              "status": "scope-checked",
+              "numeric": {
+                "inputStatus": "provided",
+                "parameterId": "p",
+                "unit": "BRL/km"
+              },
+              "scopeMatch": {
+                "status": "scope-matched",
+                "scope": {
+                  "kind": "scenario",
+                  "scenarioId": "s"
+                },
+                "targetId": "s"
+              }
+            }
+          },
+          "context": {
+            "scenarioId": "s"
+          }
+        },
+        {
+          "id": "raw- p",
+          "parameterId": " p",
+          "expectedUnit": "h/km",
+          "parameters": [
+            {
+              "id": " p",
+              "name": "Coeficiente sintético",
+              "unit": "h/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "2"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "positive",
+            "value": {
+              "numerator": "2",
+              "denominator": "1"
+            },
+            "parameter": {
+              "numeric": {
+                "parameterId": " p",
+                "unit": "h/km"
+              }
+            }
+          }
+        },
+        {
+          "id": "raw-__proto__",
+          "parameterId": "__proto__",
+          "expectedUnit": "h/km",
+          "parameters": [
+            {
+              "id": "__proto__",
+              "name": "Coeficiente sintético",
+              "unit": "h/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "2"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "positive",
+            "value": {
+              "numerator": "2",
+              "denominator": "1"
+            },
+            "parameter": {
+              "numeric": {
+                "parameterId": "__proto__",
+                "unit": "h/km"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "non-positive-values",
+      "cases": [
+        {
+          "id": "zero-provided",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "0"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "non-positive",
+            "comparison": {
+              "status": "ready",
+              "order": 0
+            },
+            "parameter": {
+              "status": "scope-checked",
+              "numeric": {
+                "inputStatus": "provided",
+                "value": {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "zero-confirmed-zero",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "confirmed-zero",
+                "value": "0"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "non-positive",
+            "comparison": {
+              "status": "ready",
+              "order": 0
+            },
+            "parameter": {
+              "status": "scope-checked",
+              "numeric": {
+                "inputStatus": "confirmed-zero",
+                "value": {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "zero-assumed-zero",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "assumed-zero",
+                "value": "0"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "non-positive",
+            "comparison": {
+              "status": "ready",
+              "order": 0
+            },
+            "parameter": {
+              "status": "scope-checked",
+              "numeric": {
+                "inputStatus": "assumed-zero",
+                "value": {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "negative-canonical-rejection",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "-1"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": null,
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "status": "invalid",
+                "validation": {
+                  "valid": false,
+                  "code": "negative"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "lookup-and-format",
+      "cases": [
+        {
+          "id": "missing",
+          "parameterId": "missing",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "code": "missing-parameter"
+              }
+            }
+          }
+        },
+        {
+          "id": "duplicate",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            },
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "code": "ambiguous-parameter"
+              }
+            }
+          }
+        },
+        {
+          "id": "unit",
+          "parameterId": "p",
+          "expectedUnit": "h",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "code": "incompatible-unit"
+              }
+            }
+          }
+        },
+        {
+          "id": "format",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "abc"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "stage": "numeric",
+              "numeric": {
+                "status": "invalid",
+                "validation": {
+                  "valid": false
+                }
+              },
+              "scopeMatch": null
+            }
+          }
+        },
+        {
+          "id": "raw-id-not-trimmed",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": " p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "code": "missing-parameter"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "unresolved-inputs",
+      "cases": [
+        {
+          "id": "absent",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "absent",
+                "reason": "Coeficiente sintético pendente"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "status": "unavailable",
+                "code": "unresolved-input",
+                "inputStatus": "absent",
+                "reason": "Coeficiente sintético pendente"
+              }
+            }
+          }
+        },
+        {
+          "id": "not-provided",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "not-provided",
+                "reason": "Coeficiente sintético pendente"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "status": "unavailable",
+                "code": "unresolved-input",
+                "inputStatus": "not-provided",
+                "reason": "Coeficiente sintético pendente"
+              }
+            }
+          }
+        },
+        {
+          "id": "not-applicable",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "not-applicable",
+                "reason": "Coeficiente sintético pendente"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "status": "unavailable",
+                "code": "unresolved-input",
+                "inputStatus": "not-applicable",
+                "reason": "Coeficiente sintético pendente"
+              }
+            }
+          }
+        },
+        {
+          "id": "invalid",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "invalid",
+                "reason": "Coeficiente sintético pendente"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "status": "unavailable",
+                "code": "unresolved-input",
+                "inputStatus": "invalid",
+                "reason": "Coeficiente sintético pendente"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "scope-dependencies",
+      "cases": [
+        {
+          "id": "outside",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "scope",
+              "numeric": {
+                "status": "ready",
+                "value": {
+                  "numerator": "5",
+                  "denominator": "4"
+                }
+              },
+              "scopeMatch": {
+                "status": "outside-scope",
+                "targetId": "V"
+              }
+            }
+          },
+          "context": {
+            "vehicleId": "V"
+          }
+        },
+        {
+          "id": "missing-context",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "scenario",
+                  "scenarioId": "s"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "scope",
+              "numeric": {
+                "status": "ready",
+                "value": {
+                  "numerator": "5",
+                  "denominator": "4"
+                }
+              },
+              "scopeMatch": {
+                "status": "unavailable",
+                "code": "missing-context-id",
+                "field": "scenarioId"
+              }
+            }
+          }
+        },
+        {
+          "id": "blank-context",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "vehicle",
+                  "vehicleId": "v"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "scope",
+              "numeric": {
+                "status": "ready",
+                "value": {
+                  "numerator": "5",
+                  "denominator": "4"
+                }
+              },
+              "scopeMatch": {
+                "status": "unavailable",
+                "code": "invalid-context-id",
+                "field": "vehicleId"
+              }
+            }
+          },
+          "context": {
+            "vehicleId": " "
+          }
+        },
+        {
+          "id": "invalid-scope",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "1.25"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 256,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "scope",
+              "numeric": {
+                "status": "ready",
+                "value": {
+                  "numerator": "5",
+                  "denominator": "4"
+                }
+              },
+              "scopeMatch": {
+                "status": "unavailable",
+                "code": "invalid-scope"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "resource-dependency",
+      "cases": [
+        {
+          "id": "known-parser-budget",
+          "parameterId": "p",
+          "expectedUnit": "BRL/km",
+          "parameters": [
+            {
+              "id": "p",
+              "name": "Coeficiente sintético",
+              "unit": "BRL/km",
+              "category": "fixture",
+              "input": {
+                "status": "provided",
+                "value": "123"
+              },
+              "provenance": {
+                "kind": "illustrative-hypothesis",
+                "source": "Hipótese sintética, sem prova física",
+                "date": null,
+                "competence": null,
+                "scope": {
+                  "kind": "global"
+                },
+                "reliability": "conditional"
+              },
+              "required": true,
+              "constraints": {
+                "minimum": "0",
+                "maximum": null,
+                "minimumInclusive": true,
+                "maximumInclusive": true
+              },
+              "dependencies": []
+            }
+          ],
+          "limits": {
+            "maxInputLength": 2,
+            "maxDigits": 64
+          },
+          "expected": {
+            "status": "unavailable",
+            "code": "parameter-unavailable",
+            "comparison": null,
+            "parameter": {
+              "status": "unavailable",
+              "stage": "numeric",
+              "scopeMatch": null,
+              "numeric": {
+                "code": "resource-budget"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

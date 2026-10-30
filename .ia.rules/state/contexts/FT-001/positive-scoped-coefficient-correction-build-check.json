@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.2c.1t.1",
+  "sourcePath": "src/domain/positive-scoped-coefficient.ts",
+  "testPath": "src/domain/positive-scoped-coefficient.test.ts",
+  "sourceSha256": "ff423a7555b92c302e58c18543d1f45b0e421a2d40d99e2f14baebd84007eab2",
+  "beforeSha256": "8f2c6a7d8e9c48bff8e6de8ec0ba34356a29aff468b8f86b0a4f9c7ab0ed1787",
+  "testSha256": "54b346611a9b31daab5703433e0a22e91e0ebd0b2f580c92253d286817677220",
+  "catalogSha256": "6c513221623b837e017a736eb964b78531d8ce6565811b1b2c08a7c00ae6c2d0",
+  "originalCatalogSha256": "afc9ec5f1fe485952b2102845bb1d8d9debcda12d97b03ca41ed1637f366bc97",
+  "gateBeforeSha256": "fa1e304784bdbe850a4269047a8657c61a838addad9f144c25e7c2daf4acabf6",
+  "gateAfterSha256": "137b70efce7aea5bf83bbc883441773287676ad5c0c872bba372aae119fca435",
+  "protectedFiles": 117,
+  "changedFixtures": 1,
+  "limits": "One supervisor oracle corrected:canonical NumericInput rejects negatives before comparison;production unchanged;539 tests not yet accepted/full link/app pending."
+}

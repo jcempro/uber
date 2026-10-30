@@ -1,0 +1,42 @@
+/** MPL-2.0; FT-003.44.2c.1t; casos canônicos independentes, sem admissão financeira/física. */
+import {describe,expect,it} from 'vitest';
+import type {NumericParameter} from './model';
+import type {ScopeMatchContext} from './scope-match';
+import type {ExactLimits} from './exact-budget';
+import {resolvePositiveScopedCoefficient} from './positive-scoped-coefficient';
+interface CoefficientCase {readonly id:string;readonly parameterId:string;readonly expectedUnit:string;readonly parameters:readonly NumericParameter[];readonly limits:ExactLimits;readonly context?:ScopeMatchContext;readonly expected:Record<string,unknown>}
+interface CoefficientGroup {readonly group:string;readonly cases:readonly CoefficientCase[]}
+const groups=JSON.parse(CATALOG_LITERAL) as readonly CoefficientGroup[];
+function frozen(value:unknown):void {if(value!==null&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);for(const child of Object.values(value))frozen(child);}}
+describe('Coeficiente positivo com escopo — oráculos independentes',()=>{
+  for(const group of groups)it(group.group,()=>{
+    for(const fixture of group.cases){
+      const before=JSON.stringify([fixture.parameters,fixture.context,fixture.limits]);
+      const result=resolvePositiveScopedCoefficient(fixture.parameterId,fixture.expectedUnit,fixture.parameters,fixture.limits,fixture.context);
+      expect(result,fixture.id).toMatchObject(fixture.expected);
+      expect(result.financialAdmission).toBe('not-evaluated');expect(result.physicalAdmission).toBe('not-evaluated');
+      if(result.status==='positive'){expect(result.value).toBe(result.parameter.numeric.value);expect(result.comparison.order).toBe(1);}
+      else {expect(result).not.toHaveProperty('value');if(result.code==='parameter-unavailable')expect(result.reason).toBe(result.parameter.reason);if(result.code==='calculation-unavailable')expect(result.reason).toBe(result.comparison.reason);}
+      frozen(result);expect(JSON.stringify([fixture.parameters,fixture.context,fixture.limits]),fixture.id).toBe(before);
+      expect(Object.isFrozen(fixture.parameters)).toBe(false);expect(Object.isFrozen(fixture.limits)).toBe(false);
+    }
+  });
+  it('política inválida antecede qualquer leitura de ID',()=>{
+    const fixture=groups[0]?.cases[0];if(!fixture||!fixture.parameters[0])throw Error('Fixture canônica ausente');
+    let reads=0;const items=[{...fixture.parameters[0],get id(){reads++;return 'p';}}];
+    const result=resolvePositiveScopedCoefficient('p','BRL/km',items,{maxInputLength:0,maxDigits:64});
+    expect(result).toMatchObject({status:'unavailable',code:'invalid-budget',parameter:null,comparison:null,financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated'});
+    expect(reads).toBe(0);expect(result).not.toHaveProperty('value');frozen(result);
+  });
+  it('captura política uma vez e isola resultado de entradas mutáveis',()=>{
+    const fixture=groups[0]?.cases[0];if(!fixture||!fixture.parameters[0])throw Error('Fixture canônica ausente');
+    let lengths=0,digits=0;const limits={get maxInputLength(){lengths++;return lengths===1?256:0;},get maxDigits(){digits++;return digits===1?64:0;}};
+    const items=[structuredClone(fixture.parameters[0])],before=JSON.stringify(items);
+    const result=resolvePositiveScopedCoefficient('p','BRL/km',items,limits);
+    expect(result).toMatchObject({status:'positive',value:{numerator:'5',denominator:'4'},financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated'});
+    expect([lengths,digits]).toStrictEqual([1,1]);expect(JSON.stringify(items)).toBe(before);frozen(result);
+    expect(Object.isFrozen(items)).toBe(false);expect(Object.isFrozen(items[0])).toBe(false);expect(Object.isFrozen(limits)).toBe(false);
+    const snapshot=JSON.stringify(result);if(!items[0])throw Error('Fixture ausente');Object.assign(items[0].input,{status:'provided',value:'99'});Object.assign(items[0].provenance.scope,{kind:'vehicle',vehicleId:'alterado'});
+    expect(JSON.stringify(result)).toBe(snapshot);
+  });
+});
