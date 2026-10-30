@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "unit": "FT-003.43.3d",
+  "unit": "FT-003.43.3e",
   "node": "v24.22.1",
   "sourceCommit": "5934f0fc975f8ac4a6d406e225224eae4557c5b9",
   "files": {
     "src/domain/linear-cost-ceiling.ts": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
-    "src/domain/linear-cost-ceiling.test.ts": "1866e15cd9ff084f19ec622ccd84a33c646acf1bc2396369aa0759a5f86b4f2b"
+    "src/domain/linear-cost-ceiling.test.ts": "8f0958db8d0db2275c44cf85560623bfe22bb423b624899ab2bfe707c67d9dc2"
   },
   "commands": [
     {
@@ -28,11 +28,11 @@
     }
   ],
   "tests": {
-    "total": 477,
-    "passed": 477,
-    "newSuite": 19
+    "total": 484,
+    "passed": 484,
+    "newSuite": 26
   },
   "protectedFiles": 108,
   "rateAggregate": null,
-  "limits": "Input/dependency cases only;arithmetic resources/snapshots/intersection/full app pending."
+  "limits": "Two resource operations and five snapshots only;other internal guards/intersection/full app pending."
 }

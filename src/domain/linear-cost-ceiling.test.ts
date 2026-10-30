@@ -635,4 +635,326 @@ it("receita extra não altera referência Bzero da inversa", () => {
   }
 });
   });
+
+it('limite técnico do produto TK mantém child calculável', () => {
+  const result = calculateConditionalLinearCostCeiling({...baseInput(),totalDistance:r('1'+'0'.repeat(63)),maximumCostPerKilometer:r('10')},policy);
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('calculation-unavailable');
+  const calculation = result.calculation;
+  if (calculation === null) throw Error('Diagnóstico deveria existir');
+  expect(calculation.status).toBe('unavailable');
+  expect(calculation.code).toBe('resource-budget');
+  expect(result.reason).toBe(calculation.reason);
+  expect(result.reason).not.toBe('');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='conditional')throw Error('Esperado child calculável');
+  expect(forward.value.maximumCostPerKilometer).toEqual(r('10'));
+  expect(forward.costPerKilometer.value.totalDistance).toEqual(r('1'+'0'.repeat(63)));
+  expect(forward.costPerKilometer.projection.value.operatingCost).toEqual(r('340'));
+  expect(forward.costPerKilometer.value.costPerKilometer.status).toBe('ready');
+  expect(forward.value.assessment.status).toBe('ready');
+  expect(result).not.toHaveProperty('value');
+});
+
+it('limite técnico da divisão Dp não vira ausência de solução', () => {
+  const result = calculateConditionalLinearCostCeiling({...baseInput(),titheRate:r('0'),revenueTaxRate:r('1','1'.repeat(64))},policy);
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('calculation-unavailable');
+  const calculation = result.calculation;
+  if (calculation === null) throw Error('Diagnóstico deveria existir');
+  expect(calculation.status).toBe('unavailable');
+  expect(calculation.code).toBe('resource-budget');
+  expect(result.reason).toBe(calculation.reason);
+  expect(result.reason).not.toBe('');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='conditional')throw Error('Esperado child calculável');
+  expect(forward.value.maximumCostPerKilometer).toEqual(r('5'));
+  expect(forward.costPerKilometer.value.totalDistance).toEqual(r('100'));
+  expect(forward.costPerKilometer.projection.value.operatingCost).toEqual(r('340'));
+  expect(forward.costPerKilometer.value.costPerKilometer.status).toBe('ready');
+  expect(forward.value.assessment.status).toBe('ready');
+  expect(result).not.toHaveProperty('value');
+});
+});
+
+function linearCeilingFrozen(value:unknown):void {if(value!==null&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);for(const child of Object.values(value))linearCeilingFrozen(child);}}
+describe('linear-cost-ceiling snapshots',()=>{
+it("snapshot máximo captura política e normaliza teto", () => {
+      let lengthReads = 0;
+  let digitReads = 0;
+  const limits = {
+    get maxInputLength() {
+      lengthReads += 1;
+      return lengthReads === 1 ? 256 : 0;
+    },
+    get maxDigits() {
+      digitReads += 1;
+      return digitReads === 1 ? 64 : 0;
+    }
+  };
+  const distance=r('200','2');
+  const fixedCost=r('300');
+  const ceiling=r('10','2');
+  const model={...baseInput().model,reason:' uso fixo declarado '};
+  const input={...({...baseInput(),...{}}),totalDistance:distance,fixedCosts:fixedCost,maximumCostPerKilometer:ceiling,model};
+  const before=JSON.stringify(input);
+  const result=calculateConditionalLinearCostCeiling(input,limits);
+  if(result.status!=='conditional')throw Error(result.reason);
+  expect(result.value.totalDistance).not.toBe(distance);
+  expect(result.value.maximumCostPerKilometer).not.toBe(ceiling);
+  expect(result.model).toStrictEqual(model);expect(result.model).not.toBe(model);
+
+    expect(result.value).toStrictEqual({
+  "operatingCost": {
+    "numerator": "340",
+    "denominator": "1"
+  },
+  "totalDistance": {
+    "numerator": "100",
+    "denominator": "1"
+  },
+  "maximumCostPerKilometer": {
+    "numerator": "5",
+    "denominator": "1"
+  },
+  "revenueCostFactor": {
+    "numerator": "3",
+    "denominator": "20"
+  },
+  "maximumPlannedTotalCost": {
+    "numerator": "500",
+    "denominator": "1"
+  },
+  "signedCostCapacity": {
+    "numerator": "160",
+    "denominator": "1"
+  },
+  "solution": {
+    "case": "maximum",
+    "maximumCreditedRevenue": {
+      "numerator": "3200",
+      "denominator": "3"
+    },
+    "maximumAttained": true
+  }
+});
+    const outputSnapshot=JSON.stringify(result);
+  linearCeilingFrozen(result);
+  expect(JSON.stringify(input)).toBe(before);
+  for(const item of [input,distance,fixedCost,ceiling,model,limits])expect(Object.isFrozen(item)).toBe(false);
+  distance.numerator='999';distance.denominator='1';ceiling.numerator='0';ceiling.denominator='1';fixedCost.numerator='999';input.contextId='mutated';expect(Reflect.set(model,'reason','mutated')).toBe(true);
+  expect(JSON.stringify(result)).toBe(outputSnapshot);
+  expect(lengthReads).toBe(1);expect(digitReads).toBe(1);
+});
+
+it("snapshot sem limite superior preserva modelo e entradas", () => {
+      let lengthReads = 0;
+  let digitReads = 0;
+  const limits = {
+    get maxInputLength() {
+      lengthReads += 1;
+      return lengthReads === 1 ? 256 : 0;
+    },
+    get maxDigits() {
+      digitReads += 1;
+      return digitReads === 1 ? 64 : 0;
+    }
+  };
+  const distance=r('200','2');
+  const fixedCost=r('300');
+  const ceiling=r('10','2');
+  const model={...baseInput().model,reason:' uso fixo declarado '};
+  const input={...({...baseInput(),...{"titheRate":{"numerator":"0","denominator":"1"},"revenueTaxRate":{"numerator":"0","denominator":"1"}}}),totalDistance:distance,fixedCosts:fixedCost,maximumCostPerKilometer:ceiling,model};
+  const before=JSON.stringify(input);
+  const result=calculateConditionalLinearCostCeiling(input,limits);
+  if(result.status!=='conditional')throw Error(result.reason);
+  expect(result.value.totalDistance).not.toBe(distance);
+  expect(result.value.maximumCostPerKilometer).not.toBe(ceiling);
+  expect(result.model).toStrictEqual(model);expect(result.model).not.toBe(model);
+
+    expect(result.value).toStrictEqual({
+  "operatingCost": {
+    "numerator": "340",
+    "denominator": "1"
+  },
+  "totalDistance": {
+    "numerator": "100",
+    "denominator": "1"
+  },
+  "maximumCostPerKilometer": {
+    "numerator": "5",
+    "denominator": "1"
+  },
+  "revenueCostFactor": {
+    "numerator": "0",
+    "denominator": "1"
+  },
+  "maximumPlannedTotalCost": {
+    "numerator": "500",
+    "denominator": "1"
+  },
+  "signedCostCapacity": {
+    "numerator": "160",
+    "denominator": "1"
+  },
+  "solution": {
+    "case": "all-nonnegative",
+    "maximumCreditedRevenue": null,
+    "maximumAttained": false
+  }
+});
+    const outputSnapshot=JSON.stringify(result);
+  linearCeilingFrozen(result);
+  expect(JSON.stringify(input)).toBe(before);
+  for(const item of [input,distance,fixedCost,ceiling,model,limits])expect(Object.isFrozen(item)).toBe(false);
+  distance.numerator='999';distance.denominator='1';ceiling.numerator='0';ceiling.denominator='1';fixedCost.numerator='999';input.contextId='mutated';expect(Reflect.set(model,'reason','mutated')).toBe(true);
+  expect(JSON.stringify(result)).toBe(outputSnapshot);
+  expect(lengthReads).toBe(1);expect(digitReads).toBe(1);
+});
+
+it("snapshot sem solução não congela entradas", () => {
+      let lengthReads = 0;
+  let digitReads = 0;
+  const limits = {
+    get maxInputLength() {
+      lengthReads += 1;
+      return lengthReads === 1 ? 256 : 0;
+    },
+    get maxDigits() {
+      digitReads += 1;
+      return digitReads === 1 ? 64 : 0;
+    }
+  };
+  const distance=r('200','2');
+  const fixedCost=r('300');
+  const ceiling=r('6','2');
+  const model={...baseInput().model,reason:' uso fixo declarado '};
+  const input={...({...baseInput(),...{"maximumCostPerKilometer":{"numerator":"3","denominator":"1"}}}),totalDistance:distance,fixedCosts:fixedCost,maximumCostPerKilometer:ceiling,model};
+  const before=JSON.stringify(input);
+  const result=calculateConditionalLinearCostCeiling(input,limits);
+  if(result.status!=='conditional')throw Error(result.reason);
+  expect(result.value.totalDistance).not.toBe(distance);
+  expect(result.value.maximumCostPerKilometer).not.toBe(ceiling);
+  expect(result.model).toStrictEqual(model);expect(result.model).not.toBe(model);
+
+    expect(result.value).toStrictEqual({
+  "operatingCost": {
+    "numerator": "340",
+    "denominator": "1"
+  },
+  "totalDistance": {
+    "numerator": "100",
+    "denominator": "1"
+  },
+  "maximumCostPerKilometer": {
+    "numerator": "3",
+    "denominator": "1"
+  },
+  "revenueCostFactor": {
+    "numerator": "3",
+    "denominator": "20"
+  },
+  "maximumPlannedTotalCost": {
+    "numerator": "300",
+    "denominator": "1"
+  },
+  "signedCostCapacity": {
+    "numerator": "-40",
+    "denominator": "1"
+  },
+  "solution": {
+    "case": "none",
+    "maximumCreditedRevenue": null,
+    "maximumAttained": false
+  }
+});
+    const outputSnapshot=JSON.stringify(result);
+  linearCeilingFrozen(result);
+  expect(JSON.stringify(input)).toBe(before);
+  for(const item of [input,distance,fixedCost,ceiling,model,limits])expect(Object.isFrozen(item)).toBe(false);
+  distance.numerator='999';distance.denominator='1';ceiling.numerator='0';ceiling.denominator='1';fixedCost.numerator='999';input.contextId='mutated';expect(Reflect.set(model,'reason','mutated')).toBe(true);
+  expect(JSON.stringify(result)).toBe(outputSnapshot);
+  expect(lengthReads).toBe(1);expect(digitReads).toBe(1);
+});
+
+it('snapshot Kzero preserva diagnóstico e política',()=>{
+    let lengthReads = 0;
+  let digitReads = 0;
+  const limits = {
+    get maxInputLength() {
+      lengthReads += 1;
+      return lengthReads === 1 ? 256 : 0;
+    },
+    get maxDigits() {
+      digitReads += 1;
+      return digitReads === 1 ? 64 : 0;
+    }
+  };
+  const distance=r('0');
+  const fixedCost=r('300');
+  const ceiling=r('10','2');
+  const model={...baseInput().model,reason:' uso fixo declarado '};
+  const input={...({...baseInput(),totalDistance:r('0')}),totalDistance:distance,fixedCosts:fixedCost,maximumCostPerKilometer:ceiling,model};
+  const before=JSON.stringify(input);
+  const result=calculateConditionalLinearCostCeiling(input,limits);
+
+  if(result.status!=='unavailable')throw Error('Esperada inversa indisponível');
+  expect(result.code).toBe('zero-distance');expect(result.reason).not.toBe('');expect(result.calculation).toBeNull();expect(result).not.toHaveProperty('value');
+  const forward=result.costCeiling;if(forward===null||forward.status!=='conditional')throw Error('Esperado teto condicional');
+  expect(forward.value.maximumCostPerKilometer).toEqual(r('5'));expect(forward.costPerKilometer.value.totalDistance).toEqual(r('0'));expect(forward.costPerKilometer.projection.value.plannedTotalCost).toEqual(r('340'));
+  expect(forward.costPerKilometer.value.costPerKilometer).toMatchObject({status:'unavailable',code:'zero-distance'});expect(forward.value.assessment).toMatchObject({status:'unavailable',code:'cost-per-kilometer-unavailable'});
+  const outputSnapshot=JSON.stringify(result);
+  linearCeilingFrozen(result);
+  expect(JSON.stringify(input)).toBe(before);
+  for(const item of [input,distance,fixedCost,ceiling,model,limits])expect(Object.isFrozen(item)).toBe(false);
+  distance.numerator='999';distance.denominator='1';ceiling.numerator='0';ceiling.denominator='1';fixedCost.numerator='999';input.contextId='mutated';expect(Reflect.set(model,'reason','mutated')).toBe(true);
+  expect(JSON.stringify(result)).toBe(outputSnapshot);
+  expect(lengthReads).toBe(1);expect(digitReads).toBe(1);
+});
+
+it('snapshot recurso da divisão mantém child e política', () => {
+    let lengthReads = 0;
+  let digitReads = 0;
+  const limits = {
+    get maxInputLength() {
+      lengthReads += 1;
+      return lengthReads === 1 ? 256 : 0;
+    },
+    get maxDigits() {
+      digitReads += 1;
+      return digitReads === 1 ? 64 : 0;
+    }
+  };
+  const distance=r('200','2');
+  const fixedCost=r('300');
+  const ceiling=r('10','2');
+  const model={...baseInput().model,reason:' uso fixo declarado '};
+  const input={...({...baseInput(),titheRate:r('0'),revenueTaxRate:r('1','1'.repeat(64))}),totalDistance:distance,fixedCosts:fixedCost,maximumCostPerKilometer:ceiling,model};
+  const before=JSON.stringify(input);
+  const result=calculateConditionalLinearCostCeiling(input,limits);
+
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('calculation-unavailable');
+  const calculation = result.calculation;
+  if (calculation === null) throw Error('Diagnóstico deveria existir');
+  expect(calculation.status).toBe('unavailable');
+  expect(calculation.code).toBe('resource-budget');
+  expect(result.reason).toBe(calculation.reason);
+  expect(result.reason).not.toBe('');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='conditional')throw Error('Esperado child calculável');
+  expect(forward.value.maximumCostPerKilometer).toEqual(r('5'));
+  expect(forward.costPerKilometer.value.totalDistance).toEqual(r('100'));
+  expect(forward.costPerKilometer.projection.value.operatingCost).toEqual(r('340'));
+  expect(forward.costPerKilometer.value.costPerKilometer.status).toBe('ready');
+  expect(forward.value.assessment.status).toBe('ready');
+  expect(result).not.toHaveProperty('value');
+  const outputSnapshot=JSON.stringify(result);
+  linearCeilingFrozen(result);
+  expect(JSON.stringify(input)).toBe(before);
+  for(const item of [input,distance,fixedCost,ceiling,model,limits])expect(Object.isFrozen(item)).toBe(false);
+  distance.numerator='999';distance.denominator='1';ceiling.numerator='0';ceiling.denominator='1';fixedCost.numerator='999';input.contextId='mutated';expect(Reflect.set(model,'reason','mutated')).toBe(true);
+  expect(JSON.stringify(result)).toBe(outputSnapshot);
+  expect(lengthReads).toBe(1);expect(digitReads).toBe(1);
+});
 });

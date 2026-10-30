@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3e",
+  "sourcePath": "src/domain/linear-cost-ceiling.ts",
+  "testPath": "src/domain/linear-cost-ceiling.test.ts",
+  "sourceSha256": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
+  "beforeSha256": "1866e15cd9ff084f19ec622ccd84a33c646acf1bc2396369aa0759a5f86b4f2b",
+  "testSha256": "8f0958db8d0db2275c44cf85560623bfe22bb423b624899ab2bfe707c67d9dc2",
+  "templatePins": [
+    {
+      "title": "limite técnico do teto não vira teto economicamente inválido",
+      "sha256": "391f8e1ababe998e798d77f7d9df55d51566a9153259985a12c1a4379b0a7a3f"
+    },
+    {
+      "title": "limite positivo do teto com todas incidências",
+      "sha256": "884464c6c8aa3e379863cdc38cd3251a2463b312963ff12aca88288ce57bb31f"
+    },
+    {
+      "title": "incidência zero com capacidade positiva não limita receita",
+      "sha256": "5448854254a71a00a009c984bd77cf6915e02c9d103fe282b61c2604bd95d530"
+    },
+    {
+      "title": "incidência positiva com capacidade negativa não tem solução",
+      "sha256": "31ff50447af5a68cf8a21e3a069ccbdf48380845506989f6fc9f2b108db477d0"
+    },
+    {
+      "title": "distância zero impede a inversa preservando teto e fixos",
+      "sha256": "56394dfd976d6da86f3da95908364993de370871324abe9623ade9b170c77243"
+    }
+  ],
+  "gettersSha256": "5252f587ec31fd4b8c148f4d325d09e18916ce7022a44ce1ca4d1a7312f3882e",
+  "helperSha256": "2eaff536c71697be83e0ee046ef402a674a4034dcb9be5d5c1001f90163099b6",
+  "gateBeforeSha256": "99ddaa7cd57cb3c4cb70af95e6730c35d348cb01def5e801f9f6fcda8337a19b",
+  "gateAfterSha256": "ee32f6a165804b32363dfb4ab20055ea7c76b4606333216d6854d6c3d96915b2",
+  "protectedFiles": 108,
+  "changes": "2arithmeticresources+5snapshots;policy1read/inputs/model/freeze;preserve19acceptedtests",
+  "limits": "Two resource operations and five snapshots only;other internal guards/intersection/full app pending."
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3d",
+  "node": "v24.22.1",
+  "sourceCommit": "5934f0fc975f8ac4a6d406e225224eae4557c5b9",
+  "files": {
+    "src/domain/linear-cost-ceiling.ts": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
+    "src/domain/linear-cost-ceiling.test.ts": "1866e15cd9ff084f19ec622ccd84a33c646acf1bc2396369aa0759a5f86b4f2b"
+  },
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\linear-cost-ceiling-tests.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/linear-cost-ceiling-tests.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 477,
+    "passed": 477,
+    "newSuite": 19
+  },
+  "protectedFiles": 108,
+  "rateAggregate": null,
+  "limits": "Input/dependency cases only;arithmetic resources/snapshots/intersection/full app pending."
+}

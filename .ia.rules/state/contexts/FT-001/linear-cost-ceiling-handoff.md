@@ -1,5 +1,19 @@
 # FT-003.43.3a — proposta aritmética da inversa do teto
 
+## Revisão43.3e — inversa aceita delimitadamente
+
+db2796ad recebido UMAvez/COMPLETED command_sequence sem inferência;applyverify0/typeslint0/484de484/26it/108proteções/56suítesanteriores;teste8f0958db/gateee32f6a1/Gitmainahead7/HEAD6f656e8/lista conferidos. Q8S10rev1 confirmado. Coverage-review consolida limites e provas semrerun;planosFT003atualizados484. Commit imediato supervisor antes43.4interseção. Fonte6bfa6431nãoresolveinterseção de restrições;somente tetoB>=0/K>0. Margem exigeB>0:limitesuperior0 excluiqualquerBválido;limite inferiorpositivoigualsuperioradmite ponto. Informaçõesparciais/diagnósticos/mesmabase são responsabilidade do futuro agregador,separado do solver puro de intervalos. Ledger/UI/globalpendentes.
+
+## Atual43.3e — recursos e snapshots preparados
+
+RUNNING confirmado db2796ad-1c49-4449-ac28-356496bf89ed/R8Vv1/mesmochatrepo verificadoDesktop;sequência eIDs obrigatórios apply_linear_cost_ceiling_snapshot→verify_linear_cost_ceiling_snapshot/timeout300000cada/commit supervisor. Monitor http://127.0.0.1:49767/job/db2796ad-1c49-4449-ac28-356496bf89ed;índice http://127.0.0.1:49767/ (linkscompletosnochat). CallbackUMAconsulta/revisãoteste8f0958db/report484-26/gateee32f6a1/Git/Q8S/commit. Sem polling.N7Csemferramentanativaexposta/mediçãoautoritativabarata,impedimentodeclarado;checkpoint sópreservação.
+
+43.3dversionada6f656e8/477testes/19it/Q8S10rev1. Dois recursos novos(TKoverflow/K10^63T10;divisãooverflow/p1-D64/K100T5A340) derivam de cap64/fitsProduct. Probe próprio BigInt matemático independente da fonte confirmou inputs dentro de cap,produtoTK65dígitos e160*D6466dígitos,ambos>cap64;forwardassessmentready écontrole negativo exigido nos testes para separar falha aritmética nova de entrada/razão anterior. Sem executarhelpers do produto no supervisor.
+
+Cinco snapshots porAST:maximum/all-nonnegative/none/K0rootunavailable/divisãoresource;fixtures trêsprontas eK0jáaceitas,divisão preparada nestaunidade;getters5252f587 de financial-margin5302d87e ehelperrecursivefreeze deC/K2f7655b1. Setupgenéricoeconfiguraçõesrevisados:modelo comrazãoespaçada,cópiasK/T/model no conditional,freeze saída inteira,inputs distance/fixedCost/ceiling/model/limits não congelados/mutáveis eposteriormenteisolados,uma leituraporcampo. K200/2→100/T10/2→5 ou6/2→3;nenhum recálculo deexpectativas da fonte-alvo.
+
+Preflightreadonly:doisresourcesnovos/5configs/primeirosnapshotcompleto revisados;fixturerestante étransformaçãoASTgenéricaauditada dosexpectedsaceitos;testsyntax0/gatesyntax0. Testefuturo8f0958db8d0db2275c44cf85560623bfe22bb423b624899ab2bfe707c67d9dc2/gateee32f6a165804b32363dfb4ab20055ea7c76b4606333216d6854d6c3d96915b2. Gateoficialperfilcost-ceiling-inverse-snapshot/base458-108-56exigirá484globais/26it/56suítesanteriores/typeslint0/108proteções+fonte6bfa6431/19aceitospreservados. Próximoapply_linear_cost_ceiling_snapshot→verify_linear_cost_ceiling_snapshot/writeexpectchangestrue/alvoteste+gate/commit supervisor/R8Vv1max_words200/semGit/rede. CallbackresultadoUMAvez/revisão/Git/Q8S/commit/consolidaraceitedelimitado43.3/planos;depoisinterseção. Outrasguardas internas semmocks/recursos nãotodosinduzidos;ledger/UI/globalpendentes.
+
 ## Revisão43.3d — guards e dependências aceitos
 
 2175d061 recebidoUMAvez/COMPLETED command_sequence sem inferência;applyverify0/typeslint0/477de477/19it inversa/108proteções/56suítesanteriores. Teste1866e15c/gate99ddaa7c confere compréviarevisada e arquivos atuais;modelo/policy/T/B0/diagnósticos/K0/overrideBzero examinados. Q8S10rev1 confirmado. Gitdeterminístico/live mainahead6/HEAD1ae813e/lista coincidem;semcommitsworker. Commit imediato supervisor;próximarecursosaritméticos(TK/divisão) e snapshots porreuso de fixtures/getters/freeze aceitos;interseção/ledger/UI/global pendentes. Não repetir resultados/suíte aceita semnovaedição.
