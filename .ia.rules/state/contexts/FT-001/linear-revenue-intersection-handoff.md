@@ -1,5 +1,15 @@
 # FT-003.43.4a — proposta de solver privado de interseção
 
+## Revisão43.4e — entradas aceitas no microescopo
+
+474e11a7 recebidoUMAvez/COMPLETED command_sequence seminferência/applyverify0/typeslint0/507de507/23interseção/110proteções/57suítesanteriores. Hashestesteaed952a3/gatefa7f5bc6 coincidemcom montagemrevisada;fontec30b0975 preservadapeloprotector. Gitdeterminístico/live mainahead11/HEADc696fed/listaidênticos. Q8S10rev1 confirmado. Aceite9grupos:modelo5invalidos,políticaantesmodelo,kind/contextoperíodo,6camposnegativos/malformados/ausentes,overrideB0,K0preservação. Nãoprova commonSnapshot/freeze/recursos/global;commitimediato e43.4f pequenos testes decommonSnapshot/imutabilidade. Semreconsulta/rerunsupervisor.
+
+## Preparação43.4e — nove grupos de entradas
+
+RUNNING confirmado474e11a7-fc49-42c3-b921-df47f5f05ee1/R8Vv1/mesmochatrepo verificadoDesktop;sequênciaobrigatória apply_intersection_input→verify_intersection_input/300000mscada/expect_changestrue/teste+gate/commit supervisor. ApplySHAaaecf045c4209278c93a6f39793d10fc37f79118b0a2010cc8a511d28e14354f. Monitor http://127.0.0.1:49767/job/474e11a7-fc49-42c3-b921-df47f5f05ee1;índice http://127.0.0.1:49767/ (linksautenticadosnochat). RetomadaUMlocal_result/revisão507-23-110/Git/pins/diag,Q8Scomrecibo/commitimediato;semreplay/polling. Latency.json globalconsultado456.16359s,mantidoautomaticamente. N7Csemferramentanativaexposta nemmediçãoautoritativabarata;impedimentodeclarado;checkpointnãoécompactação.
+
+Commitc696fedcf2deed2b4440e631ba17552b0891ddaf confirmado/43.4d aceitalimitada498testes. Novaunidade:9grupos,2guards e1corecase reusadosAST comsubstituiçõesexplícitas+fragmento4295db51 conferido contrato/financial-input.test.ts protegido. Contexto/período/kind,6camposnegativos/malformados/ausentes,model5invalidos/políticainválida,overrideB0/K0preservação. Preflightreadonly TSJS0/110proteções/testeexpectedaed952a3/gatefa7f5bc6/preimagef011bfac/72d6840d;23interseção/507total exigidos,57suítes preservadas. Alvos/teste+gate,produçãointocável,command_sequence apply->verify/expect_changestrue/commit supervisor/semGit/rede/R8V200. Nenhumteste novo executado no supervisor ouaplicado ainda. Guardasnãoenumeradas/commonSnapshot/freeze/recursos/globalpendentes.
+
 ## Revisão43.4d — intervalos/dependências aceitos
 
 44130bbe recebidoUMAvez/COMPLETED command_sequence seminferência:applyverify0,typeslint0,498/498testes/14novos/110arquivos e57suítes preservados. Hashesfontec30b0975/testef011bfac/gate72d6840d coincidemcom preflight/catálogorevisado;Gitdeterminístico/live mainahead10/HEAD80914de/listaidênticos. Q8S10rev1 confirmado. Aceite estrito dos14casos intervalos/partialconstraints/identidadelower emax;semrerun supervisor. Commitimediato;próxima43.4e entradas/modelo/política/commonfailure antes commonSnapshot/freeze/recursos. Globalpendente.

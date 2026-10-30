@@ -412,4 +412,147 @@ it("duas restrições ausentes conservam ambos diagnósticos", () => {
     expect(result.value.assessment.reason.trim().length).toBeGreaterThan(0);
     expect(result.value.assessment).not.toHaveProperty('value');
   });
+
+it('modelo inválido impede o cálculo da inversa',()=>{
+    for(const model of [null,undefined,{kind:'outro',reason:'Declarado'},{kind:'fixed-usage-linear',reason:' '},{kind:'fixed-usage-linear',reason:12}]){
+      const input=baseInput();
+      expect(Reflect.set(input,'model',model)).toBe(true);
+      const result=calculateConditionalLinearRevenueIntersection(input,policy);
+      if(result.status!=='unavailable')throw Error('Esperado unavailable');
+      expect(result).toMatchObject({status:'unavailable',code:'unsupported-model',commonInput:null,margin:null,ceiling:null,calculation:null});
+      expect(result.reason).not.toBe('');
+      expect(result).not.toHaveProperty('value');
+    }
+  });
+
+it('orçamento técnico inválido precede avaliação financeira', () => {
+  const result = calculateConditionalLinearRevenueIntersection(
+    {
+      ...baseInput(),
+      model: {kind:'fixed-usage-linear',reason:' '},
+      requiredMarginPercent: r('-1')
+    },
+    { ...policy, maxDigits: 0 }
+  );
+
+  if (result.status !== 'unavailable') {
+    throw new Error('Esperado status unavailable');
+  }
+
+  expect(result.code).toBe('invalid-budget');
+  expect(result.reason).not.toBe('');
+  expect(result.commonInput).toBeNull();
+  expect(result.margin).toBeNull();expect(result.ceiling).toBeNull();
+  expect(result.calculation).toBeNull();
+  expect(result).not.toHaveProperty('value');
+});
+
+function intersectionCommonFailure(input:LinearRevenueIntersectionInput) {
+  const result=calculateConditionalLinearRevenueIntersection(input,policy);
+  if(result.status!=='unavailable')throw Error('Esperada falha da entrada comum');
+  expect(result.code).toBe('common-input-unavailable');
+  expect(result.margin).toBeNull();expect(result.ceiling).toBeNull();
+  expect(result).not.toHaveProperty('value');
+  const common=result.commonInput;
+  if(common===null||common.status!=='unavailable')throw Error('Esperado diagnóstico comum preservado');
+  expect(result.reason).toBe(common.reason);expect(result.reason.trim().length).toBeGreaterThan(0);
+  expect(result.calculation).toBe(common.calculation);
+  return common;
+}
+
+it('modo realizado não é tratado como projeção',()=>{
+  const input=baseInput();expect(Reflect.set(input,'kind','actual')).toBe(true);
+  expect(intersectionCommonFailure(input)).toMatchObject({code:'unsupported-kind',field:null,calculation:null});
+});
+
+it('contexto e período inválidos impedem os dois derivados',()=>{
+  for(const [field,value] of [['contextId',' '],['period','hour'],['period',null]] as const){
+    const input=baseInput();expect(Reflect.set(input,field,value)).toBe(true);
+    expect(intersectionCommonFailure(input)).toMatchObject({code:'invalid-input',field:null,calculation:null});
+  }
+});
+
+it('seis campos financeiros negativos preservam diagnóstico comum',()=>{
+  for(const field of ['fixedCosts','usageCosts','extraordinaryCosts','fixedTaxes','titheRate','revenueTaxRate']){
+    const input=baseInput();expect(Reflect.set(input,field,r('-1'))).toBe(true);
+    expect(intersectionCommonFailure(input)).toMatchObject({code:'invalid-input',field,calculation:null});
+  }
+});
+
+it('seis racionais financeiros inválidos preservam falha matemática',()=>{
+  for(const field of ['fixedCosts','usageCosts','extraordinaryCosts','fixedTaxes','titheRate','revenueTaxRate']){
+    const input=baseInput();expect(Reflect.set(input,field,r('1','0'))).toBe(true);
+    const common=intersectionCommonFailure(input);
+    expect(common).toMatchObject({code:'calculation-unavailable',field,calculation:{status:'unavailable',code:'invalid-rational'}});
+    if(common.calculation===null)throw Error('Esperado diagnóstico matemático');
+    expect(common.reason).toBe(common.calculation.reason);
+  }
+});
+
+it('seis campos financeiros ausentes não são preenchidos por zero',()=>{
+  for(const field of ['fixedCosts','usageCosts','extraordinaryCosts','fixedTaxes','titheRate','revenueTaxRate']){
+    const input=baseInput();expect(Reflect.deleteProperty(input,field)).toBe(true);
+    const common=intersectionCommonFailure(input);
+    expect(common).toMatchObject({code:'calculation-unavailable',field,calculation:{status:'unavailable',code:'invalid-rational'}});
+    if(common.calculation===null)throw Error('Esperado diagnóstico matemático');
+    expect(common.reason).toBe(common.calculation.reason);
+  }
+});
+
+it('distância zero suspende teto preservando margem e custos',()=>{
+  const result=root({...baseInput(),totalDistance:r('0')});
+  expect(result.value.assessment).toMatchObject({status:'unavailable',code:'dependency-unavailable',dependencies:['ceiling'],calculation:null});
+  expect(result.margin).toMatchObject({status:'conditional',value:{operatingCost:r('340'),solution:{case:'minimum',minimumCreditedRevenue:r('6800','7')}}});
+  const ceiling=result.ceiling;
+  if(ceiling.status!=='unavailable')throw Error('Esperada inversa do teto indisponível');
+  expect(ceiling.code).toBe('zero-distance');expect(ceiling.reason.trim().length).toBeGreaterThan(0);
+  expect(ceiling.calculation).toBeNull();expect(ceiling).not.toHaveProperty('value');
+  const forward=ceiling.costCeiling;
+  if(forward===null||forward.status!=='conditional')throw Error('Esperado custo parcial preservado');
+  expect(forward.value.maximumCostPerKilometer).toStrictEqual(r('5'));
+  expect(forward.costPerKilometer.value.totalDistance).toStrictEqual(r('0'));
+  expect(forward.costPerKilometer.projection.value.plannedTotalCost).toStrictEqual(r('340'));
+  expect(forward.costPerKilometer.value.costPerKilometer).toMatchObject({status:'unavailable',code:'zero-distance'});
+});
+
+
+it("receita extra não altera referência comum Bzero", () => {
+    const input=baseInput();
+    expect(Reflect.set(input,'creditedRevenue',r('-1'))).toBe(true);
+
+    const result = root(input);
+    expect(result.value.assessment).toStrictEqual({
+  "status": "ready",
+  "value": {
+    "case": "bounded",
+    "lower": {
+      "case": "minimum",
+      "minimumCreditedRevenue": {
+        "numerator": "6800",
+        "denominator": "7"
+      },
+      "infimumCreditedRevenue": {
+        "numerator": "6800",
+        "denominator": "7"
+      },
+      "minimumAttained": true
+    },
+    "maximumCreditedRevenue": {
+      "numerator": "3200",
+      "denominator": "3"
+    },
+    "maximumAttained": true
+  }
+});
+    expect(result.margin).toMatchObject({"status":"conditional","value":{"solution":{"case":"minimum","minimumCreditedRevenue":{"numerator":"6800","denominator":"7"},"infimumCreditedRevenue":{"numerator":"6800","denominator":"7"},"minimumAttained":true}}});
+    expect(result.ceiling).toMatchObject({"status":"conditional","value":{"solution":{"case":"maximum","maximumCreditedRevenue":{"numerator":"3200","denominator":"3"},"maximumAttained":true}}});
+    for(const child of [result.margin,result.ceiling]) {
+      if(child.status==='unavailable')expect(child.reason.trim().length).toBeGreaterThan(0);
+    }
+    const assessment=result.value.assessment;
+    if(assessment.status!=='ready'||assessment.value.case==='none'||result.margin.status!=='conditional')throw Error('Esperados limites disponíveis');
+    expect(assessment.value.lower).toBe(result.margin.value.solution);
+    if(assessment.value.case!=='bounded'||result.ceiling.status!=='conditional'||result.ceiling.value.solution.case!=='maximum')throw Error('Esperado máximo fechado');
+    expect(assessment.value.maximumCreditedRevenue).toBe(result.ceiling.value.solution.maximumCreditedRevenue);
+  });
 });

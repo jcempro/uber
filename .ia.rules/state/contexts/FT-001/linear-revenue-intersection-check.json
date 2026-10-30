@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "unit": "FT-003.43.4d",
+  "unit": "FT-003.43.4e",
   "node": "v24.22.1",
   "sourceCommit": "b98ede0bd6fdba8d0c0bf8e7207a71735a44f826",
   "files": {
     "src/domain/linear-revenue-intersection.ts": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
-    "src/domain/linear-revenue-intersection.test.ts": "f011bfaca9602f84653ce943b407758014eb512912f402350726ccafa50bba63"
+    "src/domain/linear-revenue-intersection.test.ts": "aed952a3135e3afccc8639d49bcdf77c500d9f9e97c491c1696093f36a980a95"
   },
   "commands": [
     {
@@ -28,11 +28,11 @@
     }
   ],
   "tests": {
-    "total": 498,
-    "passed": 498,
-    "newSuite": 14
+    "total": 507,
+    "passed": 507,
+    "newSuite": 23
   },
   "protectedFiles": 110,
   "rateAggregate": null,
-  "limits": "Public intersection intervals and partial dependencies only;invalid guards/common snapshot/freeze/resources/full app pending."
+  "limits": "Nine input/diagnostic groups only;common snapshot/freeze/resource boundaries/full app pending."
 }

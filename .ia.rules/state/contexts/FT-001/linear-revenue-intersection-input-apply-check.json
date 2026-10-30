@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.4e",
+  "sourcePath": "src/domain/linear-revenue-intersection.ts",
+  "testPath": "src/domain/linear-revenue-intersection.test.ts",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "beforeSha256": "f011bfaca9602f84653ce943b407758014eb512912f402350726ccafa50bba63",
+  "testSha256": "aed952a3135e3afccc8639d49bcdf77c500d9f9e97c491c1696093f36a980a95",
+  "templates": [
+    {
+      "title": "modelo inválido impede o cálculo da inversa",
+      "sha256": "06f9949cec122cfac7917a9b3907a39d6b8463250aa8a36a0d9243e96eeab34d"
+    },
+    {
+      "title": "orçamento técnico inválido precede avaliação financeira",
+      "sha256": "4149033a72eff658e167a059c54bd7ec52a78271036fd411cb094c73c3b0f678"
+    },
+    {
+      "title": "intervalo positivo com incidências completas",
+      "sha256": "12482938da1295c5635d00861c6d83c78aae0b550e9b94a5d2c290152c9f17a7"
+    }
+  ],
+  "fragmentSha256": "4295db51112a42d35f38b76b965d6b31ebc002a98dd7316dae207156c5f489fb",
+  "gateBeforeSha256": "72d6840d3b5333cd71f1a083eecc9ac433c4b3e8d30adf46fc4e60feb2c8a3cb",
+  "gateAfterSha256": "fa7f5bc67992944e0fbad12a72f3376404cad1b486c6db95ba6001a4d47eeb18",
+  "protectedFiles": 110,
+  "changes": "reuse2guards+1corecase;6contractgroups;preserve14acceptedtests",
+  "limits": "Nine input/diagnostic groups only;common snapshot/freeze/resource boundaries/full app pending."
+}
