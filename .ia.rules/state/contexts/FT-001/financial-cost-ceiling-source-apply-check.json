@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.2a",
+  "sourceSha256": "ccf54441880e694d5111d4d21e56c837e404c33633f83030d973413ae1fdee28",
+  "protectedFiles": 106,
+  "priorTests": 440,
+  "parts": {
+    "financial-cost-ceiling-source-verify.mjs": "a15e3ddea6f51570b09c7bc58c552f08a09781bee025c2449a89fb0fdba2e056",
+    "financial-cost-ceiling.corrected-proposal.json": "c7eba83ad9198bc4837c6fa854cf4d96162588237e7b35256730f5e47b2b53b2",
+    "financial-cost-ceiling.skeleton": "e258b97600b15419661abbe899729ca8e8466cffebc44ddffe43def288fcef54",
+    "financial-cost-ceiling.original-proposal.json": "2410339adef8397ec26d6ec2fae2ec86293a4b88d06449eb3842be303cd75fc6"
+  },
+  "changes": "scaffold+preparederivedfromacceptedC/K+evaluatewith3explicitguards",
+  "limits": "Source only;types/lint/behavior verification and full app pending."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.2a",
+  "sourceSha256": "ccf54441880e694d5111d4d21e56c837e404c33633f83030d973413ae1fdee28",
+  "protectedFiles": 106,
+  "typeErrors": [],
+  "forbidden": [],
+  "lint": {
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "limits": "Only source/imports types/lint and syntactic guards;behavior/full app pending.440 prior tests not rerun."
+}

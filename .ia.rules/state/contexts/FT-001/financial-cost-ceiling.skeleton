@@ -1,0 +1,21 @@
+/** MPL-2.0; RCF8.4; FT-003.43.2. Comparação C/K<=T modelada, sem certificação de viabilidade global. */
+import {inspectExactLimits,type ExactLimits} from './exact-budget';
+import type {ExactRational} from './exact';
+import type {BudgetPeriod} from './model';
+import {calculateFinancialCostPerKilometer,type FinancialCostPerKilometerInput,type FinancialCostPerKilometerResult,type FinancialCostPerKilometerMetric} from './financial-cost-per-kilometer';
+import {calculateExactProduct,type ExactProductFailure} from './exact-product';
+import {calculateExactSum,type ExactSumFailure} from './exact-sum';
+import {compareExactRationals,type ExactComparisonFailure} from './exact-compare';
+export interface FinancialCostCeilingInput extends FinancialCostPerKilometerInput {readonly maximumCostPerKilometer:ExactRational}
+export type FinancialCostCeilingAssessment=
+  | {readonly status:'ready';readonly signedCostPerKilometerSlack:ExactRational;readonly respectsModeledCeiling:boolean}
+  | {readonly status:'unavailable';readonly code:'cost-per-kilometer-unavailable';readonly reason:string;readonly signedCostPerKilometerSlack:null;readonly metric:Extract<FinancialCostPerKilometerMetric,{status:'unavailable'}>}
+  | {readonly status:'unavailable';readonly code:'calculation-unavailable';readonly reason:string;readonly signedCostPerKilometerSlack:ExactRational|null;readonly calculation:ExactSumFailure|ExactComparisonFailure};
+export type FinancialCostCeilingResult=
+  | {readonly status:'conditional';readonly kind:'projection';readonly contextId:string;readonly period:BudgetPeriod;readonly financialAssessment:'not-evaluated';readonly costCoverage:'not-evaluated';readonly taxAssessment:'not-evaluated';readonly costBasis:'planned-total-cost';readonly distanceBasis:'total-distance';readonly costPerKilometer:Extract<FinancialCostPerKilometerResult,{status:'conditional'}>;readonly value:{readonly maximumCostPerKilometer:ExactRational;readonly assessment:FinancialCostCeilingAssessment}}
+  | {readonly status:'unavailable';readonly code:'invalid-budget'|'cost-per-kilometer-unavailable'|'invalid-ceiling'|'calculation-unavailable';readonly reason:string;readonly costPerKilometer:FinancialCostPerKilometerResult|null;readonly calculation:ExactProductFailure|ExactComparisonFailure|null};
+type CostCeilingFailure=Extract<FinancialCostCeilingResult,{status:'unavailable'}>;
+function costCeilingFailure(code:CostCeilingFailure['code'],reason:string,costPerKilometer:FinancialCostPerKilometerResult|null=null,calculation:CostCeilingFailure['calculation']=null):CostCeilingFailure{return Object.freeze({status:'unavailable',code,reason,costPerKilometer,calculation});}
+type CostCeilingContext={readonly status:'ready';readonly limits:ExactLimits;readonly cost:Extract<FinancialCostPerKilometerResult,{status:'conditional'}>;readonly maximumCostPerKilometer:ExactRational};
+type CostCeilingContextResult=CostCeilingContext|CostCeilingFailure;
+function costCeilingConditional(ctx:CostCeilingContext,assessment:FinancialCostCeilingAssessment):Extract<FinancialCostCeilingResult,{status:'conditional'}>{return Object.freeze({status:'conditional',kind:'projection',contextId:ctx.cost.contextId,period:ctx.cost.period,financialAssessment:'not-evaluated',costCoverage:'not-evaluated',taxAssessment:'not-evaluated',costBasis:ctx.cost.costBasis,distanceBasis:ctx.cost.distanceBasis,costPerKilometer:ctx.cost,value:Object.freeze({maximumCostPerKilometer:ctx.maximumCostPerKilometer,assessment:Object.freeze(assessment)})});}
