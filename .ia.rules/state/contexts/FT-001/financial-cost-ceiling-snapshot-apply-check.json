@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.2d",
+  "sourcePath": "src/domain/financial-cost-ceiling.ts",
+  "testPath": "src/domain/financial-cost-ceiling.test.ts",
+  "sourceSha256": "ccf54441880e694d5111d4d21e56c837e404c33633f83030d973413ae1fdee28",
+  "beforeSha256": "b3cbfccf44e91b6ed77fe8230250de264f9034edd7b8062894311a5972d8cb5f",
+  "testSha256": "06b3ba6f97c01f21086bb65b1da00ecec359e19e73be476d20be39f4d586445d",
+  "templatePins": [
+    {
+      "title": "inclui fixos,uso,extraordinários,encargos e alíquotas sobre receita creditada",
+      "sha256": "4786f040c3b342868e6a413b561e23d0856d150b3100d14227600761055f78b8"
+    },
+    {
+      "title": "Kzero mantém custo completo e suspende somente custo por km",
+      "sha256": "3971ceea7619d687b052edeb3867412f2711482eadc46d9ae105559070c9bdd7"
+    },
+    {
+      "title": "limite técnico do teto não vira teto economicamente inválido",
+      "sha256": "0331f750e229420bfad0de9c8da9116af47bf2999a15f253f6fae766d8a15345"
+    },
+    {
+      "title": "falha técnica da divisão preserva projeção e distância válidas",
+      "sha256": "27eb65e26cfc244645f5b018ae782c923cfa9237063eab91fb7660ae01a77f6e"
+    }
+  ],
+  "gettersSha256": "5252f587ec31fd4b8c148f4d325d09e18916ce7022a44ce1ca4d1a7312f3882e",
+  "helperSha256": "ff0f32a37c787f0abff6fc5405fcd15184c50507bff00ca18ada84ecded40d56",
+  "gateBeforeSha256": "715613eb7ce971456c1aefb778eecbc40eaa0bc021a3227ea6fdbd0b4029bf65",
+  "gateAfterSha256": "617604aff433d2765fa088ce22ff836ce097a65dd93daf7cfec0a757a5489226",
+  "protectedFiles": 106,
+  "changes": "reuse4acceptedcases+getters/freeze;mutableinputs/policy1read;preserve14acceptedtests",
+  "limits": "Snapshots4paths only;inverses/intersection/full app pending."
+}

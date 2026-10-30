@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "unit": "FT-003.43.2c",
+  "unit": "FT-003.43.2d",
   "node": "v24.22.1",
   "sourceCommit": "af3d1cc0d584f848f29b0ac98869109d03ebb111",
   "files": {
     "src/domain/financial-cost-ceiling.ts": "ccf54441880e694d5111d4d21e56c837e404c33633f83030d973413ae1fdee28",
-    "src/domain/financial-cost-ceiling.test.ts": "b3cbfccf44e91b6ed77fe8230250de264f9034edd7b8062894311a5972d8cb5f"
+    "src/domain/financial-cost-ceiling.test.ts": "06b3ba6f97c01f21086bb65b1da00ecec359e19e73be476d20be39f4d586445d"
   },
   "commands": [
     {
@@ -28,11 +28,11 @@
     }
   ],
   "tests": {
-    "total": 454,
-    "passed": 454,
-    "newSuite": 14
+    "total": 458,
+    "passed": 458,
+    "newSuite": 18
   },
   "protectedFiles": 106,
   "rateAggregate": null,
-  "limits": "K0/input/policy/projection/resource/B0C0Kpositive only;snapshots/inverses/intersection/full app pending."
+  "limits": "Snapshots4paths only;inverses/intersection/full app pending."
 }
