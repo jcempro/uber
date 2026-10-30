@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3b",
+  "pins": {
+    "declared-distance-projection.original-proposal.json": "6b438bf3a59971c31a026e3a5f5a6a167c7c1c1959210c1a84c674554c8f348c",
+    "declared-distance-projection.corrected-proposal.json": "82bc76ea61ef0c377d85cc7f7480e3da1dc3de495cb4ce6847f57a145b383341",
+    "declared-distance-projection.repairs.json": "14dacaf27b9064eafa717631b4015e5622e00c0c75cc536e58e89e2acbdde774",
+    "declared-distance-projection.skeleton": "b6594274e572166d0bf541d889a38fbfcc28e1da35d026967e7832124cec0acc",
+    "declared-distance-projection-baseline.json": "964e5fdd909c8ad5c6797cb301524d7226ef1859b0bfbb27b754469e85a08b52",
+    "declared-distance-projection-source-unit.md": "c6b9786add47f83a76b42aea185fe0bd01f31d462691078a9b682980989fc65a",
+    "declared-distance-projection-provided-evidence.json": "a8c7c4e11a9587f8bdcb07380f2e7f00963b0abc6ba8e9263724be5efe25428e",
+    "declared-distance-projection-proposal-unit.md": "16fafb29d3eab89b63c3ff0d68cc410e30be805e3b5351eea5201c0497fbbf63",
+    "declared-distance-projection.preflight-initial.json": "3315e9a560188022afe6d0e5eb5448135d6de674c78bfb6b48d57c6fc8256c68"
+  },
+  "repairs": 14,
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a"
+}

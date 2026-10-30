@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "stage": "virtual-types-before-generic-fix",
+  "sourceSha256": "528f5b19059b17e19df857cca0704ea65512246912172c4515902d8f440f296d",
+  "typeErrors": 1,
+  "at": 2535,
+  "diagnosticSummary": "Readonly dependencies inferred readonly string[] is not assignable to readonly ProjectionDependency[].",
+  "behaviorTestsExecuted": 0,
+  "sourceWritten": false
+}

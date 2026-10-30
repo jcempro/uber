@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3b",
+  "pins": {
+    "declared-distance-projection.original-proposal.json": "6b438bf3a59971c31a026e3a5f5a6a167c7c1c1959210c1a84c674554c8f348c",
+    "declared-distance-projection.corrected-proposal.json": "8a763da06e2ba390dbf4570522b4b8fcef39444a681577872807a66eb2bc8eed",
+    "declared-distance-projection.repairs.json": "eaedfa784c52c69a26653e98ae56e702b4cb5eb9b94e114d82e5060799e39a27",
+    "declared-distance-projection.skeleton": "b6594274e572166d0bf541d889a38fbfcc28e1da35d026967e7832124cec0acc",
+    "declared-distance-projection-baseline.json": "964e5fdd909c8ad5c6797cb301524d7226ef1859b0bfbb27b754469e85a08b52",
+    "declared-distance-projection-source-unit.md": "c6b9786add47f83a76b42aea185fe0bd01f31d462691078a9b682980989fc65a",
+    "declared-distance-projection-provided-evidence.json": "a8c7c4e11a9587f8bdcb07380f2e7f00963b0abc6ba8e9263724be5efe25428e",
+    "declared-distance-projection-proposal-unit.md": "16fafb29d3eab89b63c3ff0d68cc410e30be805e3b5351eea5201c0497fbbf63"
+  },
+  "repairs": 13,
+  "sourceSha256": "528f5b19059b17e19df857cca0704ea65512246912172c4515902d8f440f296d"
+}

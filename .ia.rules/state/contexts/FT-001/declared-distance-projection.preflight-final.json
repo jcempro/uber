@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3b",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "protectedFiles": 120,
+  "repairs": 14,
+  "calls": {
+    "inspectExactLimits": 1,
+    "calculateExactProduct": 2,
+    "compareExactRationals": 1,
+    "projectDeclaredValue": 2
+  },
+  "limits": "Fonte apenas;tipos/lint separados,testes funcionais/prova física/solver/app pendentes.",
+  "readOnly": true,
+  "typeErrors": []
+}

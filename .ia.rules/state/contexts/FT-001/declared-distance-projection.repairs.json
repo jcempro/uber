@@ -1,0 +1,101 @@
+[
+  {
+    "field": "product_helper",
+    "before": "returnObject.freeze",
+    "after": "return Object.freeze",
+    "count": 2,
+    "reason": "Separar keyword/identificador concatenados."
+  },
+  {
+    "field": "product_helper",
+    "before": "constcoefficient",
+    "after": "const coefficient",
+    "count": 1,
+    "reason": "Separar keyword/identificador concatenados."
+  },
+  {
+    "field": "product_helper",
+    "before": "constdependencies",
+    "after": "const dependencies",
+    "count": 1,
+    "reason": "Separar keyword/identificador concatenados."
+  },
+  {
+    "field": "product_helper",
+    "before": "returncalculateExactProduct",
+    "after": "return calculateExactProduct",
+    "count": 1,
+    "reason": "Separar keyword/identificador concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "exportfunctionprojectDeclaredDistance",
+    "after": "export function projectDeclaredDistance",
+    "count": 1,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "constsnapshot",
+    "after": "const snapshot",
+    "count": 1,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "returnObject.freeze",
+    "after": "return Object.freeze",
+    "count": 5,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "constnormalization",
+    "after": "const normalization",
+    "count": 1,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "constcomparison",
+    "after": "const comparison",
+    "count": 1,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "constcreditedRevenue",
+    "after": "const creditedRevenue",
+    "count": 1,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "constconnectedHours",
+    "after": "const connectedHours",
+    "count": 1,
+    "reason": "Separar keywords/identificadores concatenados."
+  },
+  {
+    "field": "projector_function",
+    "before": "reason:normalization.reason,link,totalKilometers:null,normalization:null",
+    "after": "reason:normalization.reason,link,totalKilometers:null,normalization",
+    "count": 1,
+    "reason": "Preservar diagnóstico original de normalização conforme contrato."
+  },
+  {
+    "field": "projector_function",
+    "before": "reason:comparison.reason,link,totalKilometers:null,normalization:normalization,comparison:null",
+    "after": "reason:comparison.reason,link,totalKilometers:null,normalization:normalization,comparison",
+    "count": 1,
+    "reason": "Preservar diagnóstico original de comparação conforme contrato."
+  },
+  {
+    "field": "product_helper",
+    "before": "dependencies:Object.freeze(['link'])",
+    "after": "dependencies:Object.freeze<ProjectionDependency[]>(['link'])",
+    "count": 1,
+    "reason": "Preflight TS2535: readonly string[] não atribui a readonly ProjectionDependency[]; parâmetro genérico explícito, sem cast ou comportamento alterado."
+  }
+]
+

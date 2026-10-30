@@ -1,0 +1,8 @@
+# FT-003.44.3b — materializar projeção matemática revisada
+
+a6111734 recebido UMAvez; inferência somente leitura, sem comandos/escrita/testes. Q8S4rev1 confirmada; Git determinístico/live main ahead25/lista coincidentes. Keywords concatenadas e dois diagnósticos descartados impedem aceite original. Preservar original e repairs.json: correções mecânicas por contagens/âncoras verificadas, sem replay/inferência livre. Fonte = skeleton + LF + product_helper corrigido + LF + projector_function corrigido + LF.
+
+Contrato integral: declared-distance-projection-proposal-unit.md. Domínio K explícito>=0, km total, B=rK/h=tK somente hipótese declarada. Limites1x antesdeK/link; normalizarK→compararzero→dois produtos independentes; falhas originais preservadas. Link original canônico, parcial mantém coeficiente positivo se escopo matched; escopo inválido bloqueia ambos. K0 não cria coeficiente ausente. Wrappers/listas imutáveis, inputs intactos. Metadados projection/não avaliada admissão financeira/física. Não transportar custos, impor A(K), inferir demanda/velocidade/ótimo ou validar realização/fonte.
+
+Aplicador source-apply.mjs verifica raiz física/ancestrais/links/nestedGit, normas antesdos efeitos, manifesto/pins/repairtrace/fonte ausente ou recibo idempotente, baseline547/120arquivos62suítes preservadas. Preflight parse+tipos virtuais sem emitir fonte/comportamento. command_sequence apply→tipos→lint, expect_changestrue, required source src/domain/declared-distance-projection.ts, commit supervisor, sem comandos/Git/rede/extras. Próximo checkpoint confere fonte/pins/execução/Git/Q8S e commit imediato; testes independentes em unidade posterior. Último funcional547. Globalpendente.
+
