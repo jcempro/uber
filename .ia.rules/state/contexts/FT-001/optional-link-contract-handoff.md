@@ -1,5 +1,13 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Revisão44.3b — fonte aceita
+
+44.3b828a0202 UMAconsulta/COMPLETEDdeterminístico/applytypechecklint0/fonte+skeleton9662711a/120proteções. Fonte/14reparos/fluxo/diagnósticos eGitdeterminístico-live mainahead26/HEAD68f1c68/listaiguais conferidos;Q8S10rev1confirmado. Aceite somentefonte/tiposlint,últimofuncional547. Commit supervisor imediato;próxima44.3t testes independentes do forward (frações/zero/negativo/invalidbudget/scope/partial/produtosindependentes/imutabilidade),semalterarfonte jáaceita. Não reconsultar828a/a611/nãorerodarcheckssemnovoteste. Contratocondicionalmantém nãoadmissãofísica-financeira/semA(K)/ótimos;globalpendente.
+
+## Execução44.3b — aplicar fonte corrigida
+
+44.3b RUNNING828a0202-7670-45ad-8c9b-e01b97041a03/mesmochatrepo comprovados/R8Vv1max200/command_sequence apply_declared_distance_projection→typecheck_declared_distance_projection→lint_declared_distance_projection. writeexpect_changestrue/requiredsource src/domain/declared-distance-projection.ts/commit supervisor. Preparação versionada68f1c685491a04a81cf67d15edc90ebbca915641/Gitlimpo pré-job;aplicadord23770b6/manifestpins/fonte9662711a/preflightparse+tiposvirtuais0/120proteções62suítesbase547. Origema6111734 UMAconsulta/Q8S4rev1,original6b438bf3/14reparosexplícitos14dacaf2/corrigido82bc76ea;semreplayinferência. Próxima retomada UMlocal_result828a→conferirfonte/pins/3commands0/Gitdeterminístico/limites→Q8Srecibo→commit imediato→integrações separadasK>=0/scope/partial/budget/overflowunilateral/imutabilidade. Últimofuncional547;semteste novo executado/sópreflightvirtual;B=rK,h=tK sobhipótesedeclarada,nãoA(K)/admissãofísica-financeira/ótimo/ledger/UI/global. Monitor http://127.0.0.1:49767/job/828a0202-7670-45ad-8c9b-e01b97041a03 eíndice http://127.0.0.1:49767/;linksautenticadosnochat. Sempolling;latency433.67219sautomática. N7Cimpedida:semrota nativa exposta/semmediçãoautoritativabarata;checkpointnãoécompactação.
+
 ## Revisão44.3a — proposta reparada, aplicação pendente
 
 a6111734 recebidoUMAvez/inference-read-only/Q8S4rev1confirmado; Git mainahead25/HEAD3c62cf1/lista coincidentes. Original6b438bf3 preservado;14regras explícitas emrepairs14dacaf2 corrigem keywords/2diags/tipolista;corrigido82bc76ea,fonte montável9662711a/preflightparse+tiposvirtuais0/120proteções62suítesbase547. Alvo src/domain/declared-distance-projection.ts ainda ausente. Próxima44.3b command_sequence apply→tipos→lint/expect_changestrue/requiredsource/commit supervisor;semnova inferência/Git/rede/extras. Depoisintegraçõesindependentes;B=rK/h=tK somenteKexplícito>=0/escopo válido/coeficientes positivos;K0nãoinventa coeficiente/diagpreservado/nãoA(K)/ótimo/físico/financeiro/global. Não reconsultara611/nãoreplay.
