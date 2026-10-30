@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "unit": "FT-003.43.3d",
+  "sourcePath": "src/domain/linear-cost-ceiling.ts",
+  "testPath": "src/domain/linear-cost-ceiling.test.ts",
+  "sourceSha256": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
+  "beforeSha256": "fd2ec83f0fc4871077850616d5373802060faa168dc4d1d305f7007e006ec941",
+  "testSha256": "1866e15cd9ff084f19ec622ccd84a33c646acf1bc2396369aa0759a5f86b4f2b",
+  "templates": [
+    {
+      "title": "modelo inválido impede o cálculo da inversa",
+      "sha256": "06f9949cec122cfac7917a9b3907a39d6b8463250aa8a36a0d9243e96eeab34d"
+    },
+    {
+      "title": "orçamento técnico inválido precede avaliação financeira",
+      "sha256": "4149033a72eff658e167a059c54bd7ec52a78271036fd411cb094c73c3b0f678"
+    },
+    {
+      "title": "rejeita teto negativo mantendo custo por km",
+      "sha256": "7ae81b7d0b8b4771bd79e9c54034ec1056d3788cda93984ea4ee2990c109720b"
+    },
+    {
+      "title": "rejeita racional do teto inválido preservando custo e diagnóstico",
+      "sha256": "5dc0c7c9fd68219257aaa45b5a9b2129dce0c1f0449c78182a06119d37eba384"
+    },
+    {
+      "title": "teto ausente não se transforma em zero ou kRP",
+      "sha256": "56ca7af0a65a8d9fdc7745d90450a96713a36afa16877127c5f1d13f46c97f7b"
+    },
+    {
+      "title": "limite técnico do teto não vira teto economicamente inválido",
+      "sha256": "0331f750e229420bfad0de9c8da9116af47bf2999a15f253f6fae766d8a15345"
+    },
+    {
+      "title": "projeção inválida conserva a cadeia de diagnósticos do custo",
+      "sha256": "f47386827d5feabceecd539680096fe08d2bfc7c51620bc21251409c29faacf6"
+    },
+    {
+      "title": "limite positivo do teto com todas incidências",
+      "sha256": "884464c6c8aa3e379863cdc38cd3251a2463b312963ff12aca88288ce57bb31f"
+    }
+  ],
+  "gateBeforeSha256": "5eebb0dd987f179a69a4bd6313f0e10adf2e91ad8c86c591291ecec0a06ca545",
+  "gateAfterSha256": "99ddaa7cd57cb3c4cb70af95e6730c35d348cb01def5e801f9f6fcda8337a19b",
+  "protectedFiles": 108,
+  "changes": "reuse9input guards/chains;explicitB0expectations;K0preservation;overrideBzero;preserve10acceptedtests",
+  "limits": "Input/dependency cases only;arithmetic resources/snapshots/intersection/full app pending."
+}

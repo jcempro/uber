@@ -1,5 +1,17 @@
 # FT-003.43.3a — proposta aritmética da inversa do teto
 
+## Revisão43.3d — guards e dependências aceitos
+
+2175d061 recebidoUMAvez/COMPLETED command_sequence sem inferência;applyverify0/typeslint0/477de477/19it inversa/108proteções/56suítesanteriores. Teste1866e15c/gate99ddaa7c confere compréviarevisada e arquivos atuais;modelo/policy/T/B0/diagnósticos/K0/overrideBzero examinados. Q8S10rev1 confirmado. Gitdeterminístico/live mainahead6/HEAD1ae813e/lista coincidem;semcommitsworker. Commit imediato supervisor;próximarecursosaritméticos(TK/divisão) e snapshots porreuso de fixtures/getters/freeze aceitos;interseção/ledger/UI/global pendentes. Não repetir resultados/suíte aceita semnovaedição.
+
+## Atual43.3d — guards e dependências preparados
+
+RUNNING confirmado2175d061-8c66-4054-9e62-73ae2577c2dc/R8Vv1/mesmochatrepo verificadoDesktop;sequência eIDs obrigatórios apply_linear_cost_ceiling_input→verify_linear_cost_ceiling_input/timeout300000cada/commit supervisor. Gitmainahead6/HEAD1ae813e244dc5a538da8adf8941d6ded189589dbantesnovo. Monitor http://127.0.0.1:49767/job/2175d061-8c66-4054-9e62-73ae2577c2dc;índice http://127.0.0.1:49767/ (linkscompletosnochat). CallbackUMAconsulta/revisãoteste1866e15c/report477-19/gate99ddaa7c/Git/Q8S/commit. Sem polling.N7Csemferramentanativaexposta/mediçãoautoritativabarata,impedimentodeclarado;checkpoint sópreservação.
+
+43.3cversionada1ae813e/468testes/10it/Q8S10rev1. Preparação9it13chamadas:1modelo5inválidos,policy0prioritária,Tnegativo/1-0/ausente/65dígitos,fixedCostsnegativo/K0/extracreditedRevenueignoradoporB0. ReusoAST margem9595b1f6 e teto06b3ba6f/primeirocorefd2ec83f;especificidadeB0expressa:childCPK17/5,net-340/margemzero-revenue,nãorecadastro49/10/510do forwardB1000. FPinválida usa fixedCosts,não B queéomitidoeoverridezero. Cadeia result.costCeiling→costPerKilometer→projection guarda code/reason/calculationoriginais;K0rootzero-distance mantémT5/C340/metricundefined,semnoneinventado. Controle extraBnegativo mantémresultadocompletomax3200/3,provandoordemapósspread.
+
+Preflightreadonly/prévia9casosrevisadaintegralmente/testsyntax0/gatesyntax0;testefuturo1866e15cd9ff084f19ec622ccd84a33c646acf1bc2396369aa0759a5f86b4f2b/gate99ddaa7cd57cb3c4cb70af95e6730c35d348cb01def5e801f9f6fcda8337a19b. Fonte6bfa6431+108arquivos/10itaceitos protegidos;gateoficialperfilcost-ceiling-inverse-input/base458-108-56exigirá477globais/19it/56suítesanteriores/typeslint0. Próximoapply_linear_cost_ceiling_input→verify_linear_cost_ceiling_input/writeexpectchanges/alvoteste+gate/commit supervisor/R8Vv1max_words200/semGit/rede. Nenhum comportamento executado pelo supervisor no preparo. CallbackresultadoUMAvez/revisão/Git/Q8S/commit;depoisrecursosaritméticos/snapshot/interseção/ledger/UI/globalpendentes.
+
 ## Revisão43.3c — limites e degenerações aceitos
 
 102d2b4f recebidoUMAvez/COMPLETED command_sequence sem inferência;applyverify0/typeslint0/468de468/10it inversa/108proteções/56suítesanteriores. Testefd2ec83f/gate5eebb0dd conferidos compréviarevisada/catálogoRCF7cecf80d e arquivos atuais;controleforwardmetricresource/inversanone passa,semdecisãofinanceira derivada de falha. Q8S10rev1 confirmado. Gitdeterminístico/live mainahead5/HEAD61e387f/lista coincidem;semcommitsworker. Commit imediato supervisor;próxima43.3d guards/entradas/dependências comB0emchild;recursos aritméticos/snapshots/interseção/ledger/UI/global ainda pendentes. Não repetirresultado/suíte aceita semnova edição.

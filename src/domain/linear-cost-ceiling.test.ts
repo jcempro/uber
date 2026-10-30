@@ -412,4 +412,227 @@ it("razão custo por km indisponível não impede inversa independente", () => {
   }
 });
   });
+
+it('modelo inválido impede o cálculo da inversa',()=>{
+    for(const model of [null,undefined,{kind:'outro',reason:'Declarado'},{kind:'fixed-usage-linear',reason:' '},{kind:'fixed-usage-linear',reason:12}]){
+      const input=baseInput();
+      expect(Reflect.set(input,'model',model)).toBe(true);
+      const result=calculateConditionalLinearCostCeiling(input,policy);
+      if(result.status!=='unavailable')throw Error('Esperado unavailable');
+      expect(result).toMatchObject({status:'unavailable',code:'unsupported-model',costCeiling:null,calculation:null});
+      expect(result.reason).not.toBe('');
+      expect(result).not.toHaveProperty('value');
+    }
+  });
+
+it('orçamento técnico inválido precede avaliação financeira', () => {
+  const result = calculateConditionalLinearCostCeiling(
+    {
+      ...baseInput(),
+      model: {kind:'fixed-usage-linear',reason:' '},
+      maximumCostPerKilometer: r('-1')
+    },
+    { ...policy, maxDigits: 0 }
+  );
+
+  if (result.status !== 'unavailable') {
+    throw new Error('Esperado status unavailable');
+  }
+
+  expect(result.code).toBe('invalid-budget');
+  expect(result.reason).not.toBe('');
+  expect(result.costCeiling).toBeNull();
+  expect(result.calculation).toBeNull();
+  expect(result).not.toHaveProperty('value');
+});
+
+it('rejeita teto negativo mantendo custo por km', () => {
+  const result = calculateConditionalLinearCostCeiling({ ...baseInput(), maximumCostPerKilometer: r('-1') }, policy);
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('invalid-ceiling');
+  expect(result.reason).toContain('maximumCostPerKilometer');
+  expect(result.reason).not.toBe('');
+  expect(result.calculation).toBeNull();
+  expect(result).not.toHaveProperty('value');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='unavailable')throw Error('Esperado teto forward indisponível');
+  expect(forward.code).toBe(result.code);
+  expect(forward.reason).toBe(result.reason);
+  expect(forward.calculation).toBe(result.calculation);
+  const cost=forward.costPerKilometer;
+  if(cost===null||cost.status!=='conditional')throw Error('Custo/km deveria permanecer calculável');
+  expect(cost.value.costPerKilometer).toEqual({status:'ready',value:r('17','5')});
+  const projection=cost.projection;
+  if (projection === null || projection.status !== 'ready') throw Error('Projeção deveria permanecer válida');
+  expect(projection.value.netProfit).toEqual(r('-340'));
+  expect(projection.value.margin).toMatchObject({status:'unavailable',code:'zero-revenue',calculation:null});
+});
+
+it('rejeita racional do teto inválido preservando custo e diagnóstico', () => {
+  const result = calculateConditionalLinearCostCeiling({ ...baseInput(), maximumCostPerKilometer: r('1', '0') }, policy);
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('invalid-ceiling');
+  const calculation = result.calculation;
+  if (calculation === null) throw Error('Diagnóstico deveria existir');
+  expect(calculation.status).toBe('unavailable');
+  expect(calculation.code).toBe('invalid-rational');
+  expect(result.reason).toBe(calculation.reason);
+  expect(result.reason).not.toBe('');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='unavailable')throw Error('Esperado teto forward indisponível');
+  expect(forward.code).toBe(result.code);
+  expect(forward.reason).toBe(result.reason);
+  expect(forward.calculation).toBe(result.calculation);
+  const cost=forward.costPerKilometer;
+  if(cost===null||cost.status!=='conditional')throw Error('Custo/km deveria permanecer calculável');
+  expect(cost.value.costPerKilometer).toEqual({status:'ready',value:r('17','5')});
+  const projection=cost.projection;
+  if (projection === null || projection.status !== 'ready') throw Error('Projeção deveria permanecer válida');
+  expect(projection.value.netProfit).toEqual(r('-340'));
+  expect(projection.value.margin).toMatchObject({status:'unavailable',code:'zero-revenue',calculation:null});
+  expect(result).not.toHaveProperty('value');
+});
+
+it('teto ausente não se transforma em zero ou kRP', () => {
+  const input = baseInput();
+  expect(Reflect.deleteProperty(input, 'maximumCostPerKilometer')).toBe(true);
+  expect(input).not.toHaveProperty('maximumCostPerKilometer');
+  const result = calculateConditionalLinearCostCeiling(input, policy);
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('invalid-ceiling');
+  const calculation = result.calculation;
+  if (calculation === null) throw Error('Diagnóstico deveria existir');
+  expect(calculation.status).toBe('unavailable');
+  expect(calculation.code).toBe('invalid-rational');
+  expect(result.reason).toBe(calculation.reason);
+  expect(result.reason).not.toBe('');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='unavailable')throw Error('Esperado teto forward indisponível');
+  expect(forward.code).toBe(result.code);
+  expect(forward.reason).toBe(result.reason);
+  expect(forward.calculation).toBe(result.calculation);
+  const cost=forward.costPerKilometer;
+  if(cost===null||cost.status!=='conditional')throw Error('Custo/km deveria permanecer calculável');
+  expect(cost.value.costPerKilometer).toEqual({status:'ready',value:r('17','5')});
+  const projection=cost.projection;
+  if (projection === null || projection.status !== 'ready') throw Error('Projeção deveria permanecer válida');
+  expect(projection.value.netProfit).toEqual(r('-340'));
+  expect(projection.value.margin).toMatchObject({status:'unavailable',code:'zero-revenue',calculation:null});
+  expect(result).not.toHaveProperty('value');
+});
+
+it('limite técnico do teto não vira teto economicamente inválido', () => {
+  const result = calculateConditionalLinearCostCeiling({ ...baseInput(), maximumCostPerKilometer: r('1'.repeat(65)) }, policy);
+  if (result.status !== 'unavailable') throw Error('Esperado unavailable');
+  expect(result.code).toBe('calculation-unavailable');
+  const calculation = result.calculation;
+  if (calculation === null) throw Error('Diagnóstico deveria existir');
+  expect(calculation.status).toBe('unavailable');
+  expect(calculation.code).toBe('resource-budget');
+  expect(result.reason).toBe(calculation.reason);
+  expect(result.reason).not.toBe('');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='unavailable')throw Error('Esperado teto forward indisponível');
+  expect(forward.code).toBe(result.code);
+  expect(forward.reason).toBe(result.reason);
+  expect(forward.calculation).toBe(result.calculation);
+  const cost=forward.costPerKilometer;
+  if(cost===null||cost.status!=='conditional')throw Error('Custo/km deveria permanecer calculável');
+  expect(cost.value.costPerKilometer).toEqual({status:'ready',value:r('17','5')});
+  const projection=cost.projection;
+  if (projection === null || projection.status !== 'ready') throw Error('Projeção deveria permanecer válida');
+  expect(projection.value.netProfit).toEqual(r('-340'));
+  expect(projection.value.margin).toMatchObject({status:'unavailable',code:'zero-revenue',calculation:null});
+  expect(result).not.toHaveProperty('value');
+});
+
+it('custo fixo inválido conserva a cadeia de diagnósticos da inversa', () => {
+  const result = calculateConditionalLinearCostCeiling(
+    {
+      ...baseInput(),
+      fixedCosts: r('-1')
+    },
+    policy
+  );
+
+  if (result.status !== 'unavailable') {
+    throw new Error('Esperado status unavailable');
+  }
+
+  expect(result.code).toBe('cost-per-kilometer-unavailable');
+  expect(result.reason).not.toBe('');
+  expect(result.costCeiling).not.toBeNull();
+  expect(result.calculation).toBeNull();
+
+  expect(result).not.toHaveProperty('value');
+  const forward=result.costCeiling;
+  if(forward===null||forward.status!=='unavailable')throw Error('Esperado teto forward indisponível');
+  expect(forward.code).toBe(result.code);
+  expect(forward.reason).toBe(result.reason);
+  expect(forward.calculation).toBe(result.calculation);
+  const cost=forward.costPerKilometer;
+  if(cost===null||cost.status!=='unavailable')throw Error('Esperado custo indisponível');
+  expect(cost.code).toBe('projection-unavailable');
+  expect(cost.reason).toBe(result.reason);
+  expect(cost.calculation).toBeNull();
+  const projection=cost.projection;
+  if (projection === null || projection.status !== 'unavailable') {
+    throw new Error('Esperada projeção indisponível');
+  }
+
+  expect(projection.code).toBe('invalid-input');
+  expect(projection.field).toBe('fixedCosts');
+  expect(projection.calculation).toBeNull();
+  expect(projection.reason).toBe(result.reason);
+  expect(projection).not.toHaveProperty('value');
+});
+
+it('distância zero impede a inversa preservando teto e fixos',()=>{
+  const result=calculateConditionalLinearCostCeiling({...baseInput(),totalDistance:r('0')},policy);
+  if(result.status!=='unavailable')throw Error('Esperada inversa indisponível');
+  expect(result.code).toBe('zero-distance');expect(result.reason).not.toBe('');expect(result.calculation).toBeNull();expect(result).not.toHaveProperty('value');
+  const forward=result.costCeiling;if(forward===null||forward.status!=='conditional')throw Error('Esperado teto condicional');
+  expect(forward.value.maximumCostPerKilometer).toEqual(r('5'));expect(forward.costPerKilometer.value.totalDistance).toEqual(r('0'));expect(forward.costPerKilometer.projection.value.plannedTotalCost).toEqual(r('340'));
+  expect(forward.costPerKilometer.value.costPerKilometer).toMatchObject({status:'unavailable',code:'zero-distance'});expect(forward.value.assessment).toMatchObject({status:'unavailable',code:'cost-per-kilometer-unavailable'});
+});
+
+it("receita extra não altera referência Bzero da inversa", () => {
+    const input=baseInput();
+    expect(Reflect.set(input,'creditedRevenue',r('-1'))).toBe(true);
+    const result=root(input);
+    expect(result.value).toStrictEqual({
+  "operatingCost": {
+    "numerator": "340",
+    "denominator": "1"
+  },
+  "totalDistance": {
+    "numerator": "100",
+    "denominator": "1"
+  },
+  "maximumCostPerKilometer": {
+    "numerator": "5",
+    "denominator": "1"
+  },
+  "revenueCostFactor": {
+    "numerator": "3",
+    "denominator": "20"
+  },
+  "maximumPlannedTotalCost": {
+    "numerator": "500",
+    "denominator": "1"
+  },
+  "signedCostCapacity": {
+    "numerator": "160",
+    "denominator": "1"
+  },
+  "solution": {
+    "case": "maximum",
+    "maximumCreditedRevenue": {
+      "numerator": "3200",
+      "denominator": "3"
+    },
+    "maximumAttained": true
+  }
+});
+  });
 });

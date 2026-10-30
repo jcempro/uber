@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "unit": "FT-003.43.3c",
+  "unit": "FT-003.43.3d",
   "node": "v24.22.1",
   "sourceCommit": "5934f0fc975f8ac4a6d406e225224eae4557c5b9",
   "files": {
     "src/domain/linear-cost-ceiling.ts": "6bfa64314a52cb29b632f53489f2c2787703f40eacaaf6efe743973b81b42a3e",
-    "src/domain/linear-cost-ceiling.test.ts": "fd2ec83f0fc4871077850616d5373802060faa168dc4d1d305f7007e006ec941"
+    "src/domain/linear-cost-ceiling.test.ts": "1866e15cd9ff084f19ec622ccd84a33c646acf1bc2396369aa0759a5f86b4f2b"
   },
   "commands": [
     {
@@ -28,11 +28,11 @@
     }
   ],
   "tests": {
-    "total": 468,
-    "passed": 468,
-    "newSuite": 10
+    "total": 477,
+    "passed": 477,
+    "newSuite": 19
   },
   "protectedFiles": 108,
   "rateAggregate": null,
-  "limits": "Core/degenerate inverse cases only;input/resource/snapshots/intersection/full app pending."
+  "limits": "Input/dependency cases only;arithmetic resources/snapshots/intersection/full app pending."
 }
