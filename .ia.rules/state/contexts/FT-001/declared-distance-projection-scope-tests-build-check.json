@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.3",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "testPath": "src/domain/declared-distance-projection.scope.test.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "testSha256": "97c130e2ee1ffc84f6ed0d78558edc7f4c7ebf6b5bd43bb7ce5b25f4cf9f3419",
+  "limits": "Testes matemáticos/contrato declarativo;revisão semântica do supervisor pendente;sem fatos físicos-financeiros/otimização."
+}

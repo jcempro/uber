@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.3.1",
+  "testPath": "src/domain/declared-distance-projection.scope.test.ts",
+  "testSha256": "97c130e2ee1ffc84f6ed0d78558edc7f4c7ebf6b5bd43bb7ce5b25f4cf9f3419",
+  "scaffoldSha256": "3c6966915506535a3a2fd3b0311734c626010a5ce6979f80137938a07ad2b341",
+  "protectedFiles": 123,
+  "newTests": 1,
+  "cases": 7,
+  "limits": "Um grupo de escopos;5grupos eaplicativo global pendentes."
+}
