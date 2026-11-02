@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.6",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "testPath": "src/domain/declared-distance-projection.budget.test.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "testSha256": "2fc9dbdc43dcbf22d3b3bfbd3e00127cd544af71030fc251bf03e23fe9b48234",
+  "protectedFiles": 126,
+  "newTests": 1,
+  "cases": 2,
+  "limits": "Orçamento inválido antes de K;2grupos eglobal pendentes."
+}

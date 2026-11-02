@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.6",
+  "node": "v24.22.1",
+  "sourceCommit": "71407a0756a2723e7448d12aadf598c04e5f86a0",
+  "files": {
+    "src/domain/declared-distance-projection.ts": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+    "src/domain/declared-distance-projection.budget.test.ts": "2fc9dbdc43dcbf22d3b3bfbd3e00127cd544af71030fc251bf03e23fe9b48234"
+  },
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-distance-projection-invalid-budget-tests-tests.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-distance-projection-invalid-budget-tests-tests.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 557,
+    "passed": 557,
+    "newSuite": 1
+  },
+  "protectedFiles": 126,
+  "rateAggregate": null,
+  "limits": "Orçamento inválido antes de K;2grupos eglobal pendentes."
+}
