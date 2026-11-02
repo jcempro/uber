@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.1r",
+  "previousJob": "98508411-edaf-48c1-b6f7-b4a9a77e2acb",
+  "beforeSha256": "313fc1bab449c2a1ee20f01dd55ee213dad5241a76369e055b27b506d45b6ac9",
+  "afterSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "change": "minimumCalculation:null no ramo de falha do ínfimo"
+}

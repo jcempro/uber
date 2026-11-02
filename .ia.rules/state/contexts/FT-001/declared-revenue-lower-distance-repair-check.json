@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.1r",
+  "sourcePath": "src/domain/declared-revenue-lower-distance.ts",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "previousJob": "98508411-edaf-48c1-b6f7-b4a9a77e2acb",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    }
+  ],
+  "protectedFiles": 129,
+  "newFunctionTested": false,
+  "priorAcceptedTests": 559,
+  "limits": "Somente correção de diagnóstico/tipos/lint; testes funcionais próprios e FT global pendentes."
+}
