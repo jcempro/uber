@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4a.1",
+  "source": "src/domain/linear-revenue-intersection.ts",
+  "sourceSha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+  "roots": [
+    "LinearRevenueIntersectionSolution",
+    "LinearRevenueIntersectionAssessment",
+    "LinearRevenueIntersectionResult"
+  ],
+  "declarations": [
+    {
+      "name": "LinearRevenueIntersectionSolution",
+      "line": 12,
+      "text": "export type LinearRevenueIntersectionSolution=\n |{readonly case:'bounded';readonly lower:IntersectionLower;readonly maximumCreditedRevenue:ExactRational;readonly maximumAttained:true}\n |{readonly case:'unbounded';readonly lower:IntersectionLower;readonly maximumCreditedRevenue:null;readonly maximumAttained:false}\n |{readonly case:'none';readonly lower:null;readonly maximumCreditedRevenue:null;readonly maximumAttained:false};"
+    },
+    {
+      "name": "IntersectionLower",
+      "line": 11,
+      "text": "type IntersectionLower=Exclude<LinearMarginSolution,{case:'none'}>;"
+    },
+    {
+      "name": "LinearRevenueIntersectionAssessment",
+      "line": 19,
+      "text": "export type LinearRevenueIntersectionAssessment=LinearRevenueIntersectionSolveResult\n |{readonly status:'unavailable';readonly code:'dependency-unavailable';readonly reason:string;readonly dependencies:readonly ('margin'|'ceiling')[];readonly calculation:null};"
+    },
+    {
+      "name": "LinearRevenueIntersectionSolveResult",
+      "line": 16,
+      "text": "type LinearRevenueIntersectionSolveResult=\n |{readonly status:'ready';readonly value:LinearRevenueIntersectionSolution}\n |{readonly status:'unavailable';readonly code:'calculation-unavailable';readonly reason:string;readonly calculation:ExactComparisonFailure};"
+    },
+    {
+      "name": "LinearRevenueIntersectionResult",
+      "line": 22,
+      "text": "export type LinearRevenueIntersectionResult=\n |{readonly status:'conditional';readonly kind:'projection';readonly contextId:string;readonly period:BudgetPeriod;readonly model:LinearRevenueIntersectionInput['model'];readonly financialAssessment:'not-evaluated';readonly costCoverage:'not-evaluated';readonly taxAssessment:'not-evaluated';readonly revenueDomain:'strictly-positive';readonly commonInput:Extract<FinancialInputResolution,{status:'ready'}>;readonly margin:LinearMarginThresholdResult;readonly ceiling:LinearCostCeilingResult;readonly value:{readonly assessment:LinearRevenueIntersectionAssessment}}\n |LinearRevenueIntersectionInputFailure;"
+    },
+    {
+      "name": "LinearRevenueIntersectionInput",
+      "line": 10,
+      "text": "export interface LinearRevenueIntersectionInput extends LinearMarginThresholdInput {readonly totalDistance:ExactRational;readonly maximumCostPerKilometer:ExactRational}"
+    },
+    {
+      "name": "LinearRevenueIntersectionInputFailure",
+      "line": 21,
+      "text": "type LinearRevenueIntersectionInputFailure={readonly status:'unavailable';readonly code:'invalid-budget'|'unsupported-model'|'common-input-unavailable';readonly reason:string;readonly commonInput:FinancialInputResolution|null;readonly margin:null;readonly ceiling:null;readonly calculation:ExactProductFailure|null};"
+    }
+  ],
+  "opaqueExternalTypes": [
+    "BudgetPeriod",
+    "ExactComparisonFailure",
+    "ExactProductFailure",
+    "ExactRational",
+    "Exclude",
+    "Extract",
+    "FinancialInputResolution",
+    "LinearCostCeilingResult",
+    "LinearMarginSolution",
+    "LinearMarginThresholdResult"
+  ],
+  "limits": "Somente tipos locais;imports externos/corpos não fornecidos. Não inventar campos/abertura/mínimo/status de contratos opacos."
+}
