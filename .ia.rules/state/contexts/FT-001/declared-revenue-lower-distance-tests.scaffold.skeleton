@@ -1,0 +1,93 @@
+/** MPL-2.0; FT-003.44.3t.1; fixture canonica recuperada e oraculos literais independentes. */
+import {describe,expect,it} from 'vitest';
+import type {DeclaredProportionalDistanceLink} from './declared-distance-link-schema';
+import type {NumericParameter} from './model';
+import {resolveDeclaredProportionalDistanceLink} from './declared-distance-link-resolution';
+import {projectDeclaredRevenueLowerDistance,type RevenueLower} from './declared-revenue-lower-distance';
+import {calculateExactProduct} from './exact-product';
+const limits={maxInputLength:256,maxDigits:64};
+const declaration:DeclaredProportionalDistanceLink={
+  "kind": "declared-proportional-total-distance",
+  "id": " link ",
+  "reason": " hipótese explícita ",
+  "provenance": {
+    "kind": "illustrative-hypothesis",
+    "source": " Premissa sintética, sem prova física ",
+    "date": null,
+    "competence": null,
+    "scope": {
+      "kind": "vehicle",
+      "vehicleId": "v"
+    },
+    "reliability": "conditional"
+  },
+  "creditedRevenuePerTotalKilometerParameterId": "r",
+  "connectedHoursPerTotalKilometerParameterId": "t"
+};
+const parameters:NumericParameter[]=[
+  {
+    "id": "r",
+    "name": "Coeficiente sintético",
+    "unit": "BRL/km",
+    "category": "fixture",
+    "input": {
+      "status": "provided",
+      "value": "1.25"
+    },
+    "provenance": {
+      "kind": "illustrative-hypothesis",
+      "source": " Premissa sintética, sem prova física ",
+      "date": null,
+      "competence": null,
+      "scope": {
+        "kind": "vehicle",
+        "vehicleId": "v"
+      },
+      "reliability": "conditional"
+    },
+    "required": true,
+    "constraints": {
+      "minimum": "0",
+      "maximum": null,
+      "minimumInclusive": true,
+      "maximumInclusive": true
+    },
+    "dependencies": []
+  },
+  {
+    "id": "t",
+    "name": "Coeficiente sintético",
+    "unit": "h/km",
+    "category": "fixture",
+    "input": {
+      "status": "provided",
+      "value": ".5"
+    },
+    "provenance": {
+      "kind": "illustrative-hypothesis",
+      "source": " Premissa sintética, sem prova física ",
+      "date": null,
+      "competence": null,
+      "scope": {
+        "kind": "scenario",
+        "scenarioId": "s"
+      },
+      "reliability": "conditional"
+    },
+    "required": true,
+    "constraints": {
+      "minimum": "0",
+      "maximum": null,
+      "minimumInclusive": true,
+      "maximumInclusive": true
+    },
+    "dependencies": []
+  }
+];
+const context={"vehicleId":"v","scenarioId":"s"};
+describe('Limite inferior de receita em distancia',()=>{
+  it("converte minimo atingido com oraculos racionais independentes",()=>{throw new Error('WORKER_TEST_REQUIRED');});
+  it("preserva infimo zero sem inventar minimo",()=>{throw new Error('WORKER_TEST_REQUIRED');});
+  it("converte receita mesmo com tempo ausente",()=>{throw new Error('WORKER_TEST_REQUIRED');});
+  it("na falha do infimo preserva diagnostico sem calcular minimo",()=>{throw new Error('WORKER_TEST_REQUIRED');});
+});

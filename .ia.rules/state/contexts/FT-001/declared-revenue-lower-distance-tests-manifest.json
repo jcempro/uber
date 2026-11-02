@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.2a",
+  "target": "src/domain/declared-revenue-lower-distance.test.ts",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "scaffold": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-tests.scaffold.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "testReport": ".cache/declared-revenue-lower-distance-tests.json",
+  "testNames": [
+    "converte minimo atingido com oraculos racionais independentes",
+    "preserva infimo zero sem inventar minimo",
+    "converte receita mesmo com tempo ausente",
+    "na falha do infimo preserva diagnostico sem calcular minimo"
+  ],
+  "pins": {
+    "src/domain/declared-revenue-lower-distance.ts": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests.core.fixture.skeleton": "b41bd11b087842e1d20a504182b248cabaed99bd8a5c3c362e2869ec8b256f3d",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-tests-unit.md": "c37a70544b0fa1a04148220f8bedbd474a93b441fdc80224808743e7c726d9a2",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-tests-control.mjs": "4c70603b940eaddc70e3af1a3b56031eede90480222e83d31d206966bc80d9a3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-tests.scaffold.skeleton": "94451ee9f747959f8c862910387732087e2d3c8704485582f8e37c269df548ec",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json": "a11b07c683a20b8ee8ee9f05a791ab9a0accebae01951db1294968607b278f71",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  }
+}
