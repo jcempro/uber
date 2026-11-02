@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t.3 — escopos com helpers aceitos
+
+44.3t.3 preparada após6fb2ef701385dc4ff4aa6996adb100e8effda728/553passados/54a18Q10rev1. UM it/7casos escoposliterais em novo scope.test.ts;globaispositive+vehiclematched/outside/missingcontext/outside+rmissing/scenario' s 'vs's'/K0outside. HelperscopiadosporASTdetestes222a167a/metadata6asserções,oráculosliteraisindependentes efixturescanônicas26abe021. Scaffold3c696691/7663bytes/control2753f709/gate70827c34/baseline553/123pins64suítes/preflightvirtualtypes0 eJS0/arquivoausente. Corrigido apenasvoidlimitsnoharnessvirtualantesdosefeitos;nenhumrerunfuncionalnosupervisor. Briefnormsantesdeprepare emloteseparado→nativeitmin10linhas→verify>=554/1it/123/64/tiposlint0/pending0;nativeescopos não podemeditarhelpers/produção/scaffold. Ainda5gruposposteriores/agregado8arquivos>=559/globalpendentes,nãoconcluiratéresultado real. Commit supervisor/expect_changestrue/requirednewscopefile;semreconsultar54a1846fb8a21anteriores/semreexploração. Latency430.0934sautomática.
+
 ## Revisão54a18 — parciais e correções aceitos
 
 54a18 UMAconsulta/COMPLETEDdeterminístico/applyverify0/553de553/5parciais/tiposlint0/122pins63suítes/Q8S10rev1. Fonte966/central1fb intactos,teste+generated222a167a/helperdepsestritas/reasons12regras16ocorrências/oráculos eDTOprevioconferidos. Gitdeterminístico-live mainahead32HEAD26e626f/listaiguais. Aceite restrito group2/correção,nãoapagar46fbQ5nemressalva8a21Q7. Commit supervisor imediato todosartefatos úteis;próximo44.3t.3 escopos (casamento literal/fora/ausente/combinações),semreexploração. Últimoaceitefuncional553;6grupos/agregaçãofinal8arquivos>=559/ledger/JSON/UI/solver/globalpendentes. Não reconsultar54a18ouanteriores/nãorerodartestessemnovamudança.

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "beforeSha256": "907b8b8dcdb451c936814a9a0f9fad3f866802dfbc4e82b320ba353a6f8ff2fe",
+  "afterSha256": "70827c345e179f7d9655111115c113435a94fa45e16cebb9bc0992d97547ddb4",
+  "patches": [
+    {
+      "before": ",profile=projectionCore||projectionPartial?",
+      "after": ",projectionScope=requestedProfile==='declared-distance-projection-scope',profile=projectionCore||projectionPartial||projectionScope?",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?'declared-distance-projection-partial-tests':'declared-distance-projection-tests')",
+      "after": "(projectionScope?'declared-distance-projection-scope-tests':projectionPartial?'declared-distance-projection-partial-tests':'declared-distance-projection-tests')",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?'FT-003.44.3t.2.1':",
+      "after": "(projectionScope?'FT-003.44.3t.3':projectionPartial?'FT-003.44.3t.2.1':",
+      "count": 1
+    },
+    {
+      "before": "requiredNew=profile==='declared-distance-projection'?(projectionPartial?5:projectionCore?1:8):",
+      "after": "requiredNew=profile==='declared-distance-projection'?(projectionScope?1:projectionPartial?5:projectionCore?1:8):",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?548:547)",
+      "after": "(projectionScope?553:projectionPartial?548:547)",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?122:121)",
+      "after": "(projectionScope?123:projectionPartial?122:121)",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?63:62)",
+      "after": "(projectionScope?64:projectionPartial?63:62)",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?'ebaac82d850a76931498a5e1eb0f513a8dcd55aa':'4a987b7b6c4a902000d4a45183bfa8db75e0ed3c')",
+      "after": "(projectionScope?'6fb2ef701385dc4ff4aa6996adb100e8effda728':projectionPartial?'ebaac82d850a76931498a5e1eb0f513a8dcd55aa':'4a987b7b6c4a902000d4a45183bfa8db75e0ed3c')",
+      "count": 1
+    },
+    {
+      "before": "(projectionPartial?'src/domain/declared-distance-projection.partial.test.ts':'src/domain/declared-distance-projection.test.ts')",
+      "after": "(projectionScope?'src/domain/declared-distance-projection.scope.test.ts':projectionPartial?'src/domain/declared-distance-projection.partial.test.ts':'src/domain/declared-distance-projection.test.ts')",
+      "count": 1
+    }
+  ]
+}

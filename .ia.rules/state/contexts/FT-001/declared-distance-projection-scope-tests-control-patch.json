@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "beforeSha256": "5c155d444396b60db034fce0906824bda5749155dac17a83c7ec9e547469d25a",
+  "afterSha256": "2753f70940bda5e437b3a99703232a1df1357f0295ec1a67134a6f5abb884eaf",
+  "patches": [
+    {
+      "before": "prefix='declared-distance-projection-partial-tests'",
+      "after": "prefix='declared-distance-projection-scope-tests'",
+      "count": 1
+    },
+    {
+      "before": "target='src/domain/declared-distance-projection.partial.test.ts'",
+      "after": "target='src/domain/declared-distance-projection.scope.test.ts'",
+      "count": 1
+    },
+    {
+      "before": "baseline.priorTests!==548||Object.keys(baseline.files).length!==122||Object.keys(baseline.testCounts).length!==63",
+      "after": "baseline.priorTests!==553||Object.keys(baseline.files).length!==123||Object.keys(baseline.testCounts).length!==64",
+      "count": 1
+    },
+    {
+      "before": "protectedFiles:122",
+      "after": "protectedFiles:123",
+      "count": 3
+    },
+    {
+      "before": "priorTests:548",
+      "after": "priorTests:553",
+      "count": 1
+    },
+    {
+      "before": "'declared-distance-projection-partial'",
+      "after": "'declared-distance-projection-scope'",
+      "count": 1
+    },
+    {
+      "before": "unit:'FT-003.44.3t.2'",
+      "after": "unit:'FT-003.44.3t.3'",
+      "count": 2
+    },
+    {
+      "before": "if(sf.parseDiagnostics.length||",
+      "after": "let itCount=0;function countIt(n){if(ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&n.expression.text==='it')itCount++;ts.forEachChild(n,countIt);}countIt(sf);if(itCount!==1)throw Error('scope unit requires exactly one it');if(sf.parseDiagnostics.length||",
+      "count": 1
+    }
+  ]
+}
