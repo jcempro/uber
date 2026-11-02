@@ -1,0 +1,7 @@
+# Revisão44.4a.1 — 5eff9915
+
+local_result recebido UMAvez;COMPLETEDinference significa término técnico,não aceite integral. JSONR8V<=180palavras/semferramentas/reads/comandos/edição/testes. Variantes bounded/unbounded/none,campos upper/maximumAttained e códigos de falha descritos corretamente. No fragmento,não existe variante literal singleton;eventual singleton exige avaliação dos limites,não foi demonstrado aqui.
+
+Defeito delimitado:A afirmação de que campos de abertura/mínimo atingido sóocorrem em bounded não é sustentada. Ambas bounded e unbounded têm lower:IntersectionLower;esse alias é Exclude<LinearMarginSolution,{case:'none'}> e LinearMarginSolution estava opaco. maximumAttained é campo do extremo SUPERIOR,não prova mínimo/abertura. Aceitar somente os fatos diretamente presentes no catálogo;sem campos de lower inventados. Q8S6rev1 registrada com recibo após exame,nota não deriva deCOMPLETED. Nenhuma citação livre será normalizada como código canônico.
+
+Git terminal21:50:42.587Z e live:mainahead50/HEADbb6f73b34929e5be10183b22c6198306ce35181b,listasiguais:2Mcheckpoints prévios. Fonte/produto/testes intocados,559/44.3agregado65f0b797preservados. Não consultar5eff9915novamente. Próximo:resolver a dependência de tipos deterministicamente no compilador/AST canônicos antes do contrato de conversão,sem nova inferência para fatos sintáticos e sem refazer exploração. Questões2-4/contrato/implementação/FTglobalpendentes. Falha anterior5d644Q2preservada,não reclassificar/não reabrir.

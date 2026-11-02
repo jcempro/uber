@@ -1,0 +1,17 @@
+/** MPL-2.0; FT-003.44.4b.1; limite inferior matemático sob vínculo declarado, sem avaliar teto/custos/ótimo real. */
+import {inspectExactLimits,type ExactLimits} from './exact-budget';
+import type {ExactRational} from './exact';
+import {calculateExactProduct,type ExactProductResult} from './exact-product';
+import type {LinearMarginSolution} from './linear-margin-threshold';
+import type {DeclaredDistanceLinkResolution} from './declared-distance-link-resolution';
+export type RevenueLower=Exclude<LinearMarginSolution,{case:'none'}>;
+type ReadyProduct=Extract<ExactProductResult,{status:'ready'}>;
+type LowerDependency='link'|'link-scope'|'credited-revenue-rate';
+type LowerMetadata={readonly kind:'projection';readonly boundKind:'lower-only';readonly revenueDomain:'strictly-positive';readonly financialAdmission:'not-evaluated';readonly physicalAdmission:'not-evaluated';readonly distanceBasis:'total-distance';readonly units:{readonly sourceLower:'BRL';readonly minimumTotalDistance:'km';readonly infimumTotalDistance:'km'}};
+export type DeclaredRevenueLowerDistance=LowerMetadata & {readonly sourceLower:RevenueLower;readonly link:DeclaredDistanceLinkResolution} & (
+ |{readonly status:'conditional';readonly dependencies:null;readonly minimumTotalDistance:ExactRational|null;readonly infimumTotalDistance:ExactRational;readonly minimumAttained:boolean;readonly minimumCalculation:ReadyProduct|null;readonly infimumCalculation:ReadyProduct}
+ |{readonly status:'unavailable';readonly code:'invalid-budget'|'dependency-unavailable'|'calculation-unavailable';readonly reason:string;readonly dependencies:readonly LowerDependency[]|null;readonly minimumTotalDistance:null;readonly infimumTotalDistance:null;readonly minimumAttained:null;readonly minimumCalculation:ExactProductResult|null;readonly infimumCalculation:ExactProductResult|null}
+);
+const metadata:LowerMetadata=Object.freeze({kind:'projection',boundKind:'lower-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',units:Object.freeze({sourceLower:'BRL',minimumTotalDistance:'km',infimumTotalDistance:'km'})});
+const dependencyReason='Dependências do vínculo não resolvidas; consulte os diagnósticos preservados.';
+

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.1",
+  "targetPath": "src/domain/declared-revenue-lower-distance.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-unit.md",
+  "preludePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance.prelude.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-unit.md": "a8f2099153d23d7020f6d058fa98e8bbd282af24da84e836de82209d23f240be",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance.prelude.skeleton": "b8fee4341548b7e1d58c8861bf7463813b44473498bb31ead053e1785bd1b5ef",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json": "a11b07c683a20b8ee8ee9f05a791ab9a0accebae01951db1294968607b278f71",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  }
+}
