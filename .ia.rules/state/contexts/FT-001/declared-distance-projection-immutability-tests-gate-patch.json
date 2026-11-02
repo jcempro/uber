@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "beforeSha256": "b7d7bf810e2c5c8dc79849989325901e90841d3cb30ffd35ea4a2b681704b0ae",
+  "afterSha256": "8e0ec254af36cbb2df47c53c5d62a9fd2e658a5e8516d9fb05a1305c946b7363",
+  "patches": [
+    {
+      "before": ",profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance||projectionBudget||projectionResource?",
+      "after": ",projectionImmutability=requestedProfile==='declared-distance-projection-immutability',profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance||projectionBudget||projectionResource||projectionImmutability?",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?'declared-distance-projection-resource-tests':",
+      "after": "(projectionImmutability?'declared-distance-projection-immutability-tests':projectionResource?'declared-distance-projection-resource-tests':",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?'FT-003.44.3t.7':",
+      "after": "(projectionImmutability?'FT-003.44.3t.8':projectionResource?'FT-003.44.3t.7':",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource||projectionBudget||projectionDistance||projectionUnavailable||projectionScope?1:",
+      "after": "(projectionImmutability||projectionResource||projectionBudget||projectionDistance||projectionUnavailable||projectionScope?1:",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?557:",
+      "after": "(projectionImmutability?558:projectionResource?557:",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?127:",
+      "after": "(projectionImmutability?128:projectionResource?127:",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?68:",
+      "after": "(projectionImmutability?69:projectionResource?68:",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?'870a7ced4d106ffba79155bae19dd4fe9af4f1b0':",
+      "after": "(projectionImmutability?'aad933b339266048e056d30ba068a3402601e0ff':projectionResource?'870a7ced4d106ffba79155bae19dd4fe9af4f1b0':",
+      "count": 1
+    },
+    {
+      "before": "(projectionResource?'src/domain/declared-distance-projection.resource.test.ts':",
+      "after": "(projectionImmutability?'src/domain/declared-distance-projection.immutability.test.ts':projectionResource?'src/domain/declared-distance-projection.resource.test.ts':",
+      "count": 1
+    }
+  ]
+}

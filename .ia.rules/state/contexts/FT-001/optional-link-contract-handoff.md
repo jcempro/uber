@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t.8 — imutabilidade
+
+Após aad933b339266048e056d30ba068a3402601e0ff/558passados/1e8dd540Q10rev1. Novo immutability.test.ts1it5casos:sucesso6/4,dependência,negativo,budgetinválido,Kmalformado;wrappers/valores/listasfrozen/JSONroundtrip/repetiçãodeterminística/inputsinalterados e mutáveis/snapshotsapósmutarKlimits. Oráculosliterais3/2,15/8,3/4/deps['link']/rootcodes;metadados5asserções/linkoriginal. Não atribuir congelamento do link ao projetor,pois canônico já vem frozen;cmpfalha não provocada,limitação preservada. Teste3d4188b1/manifest33c4a44b/gate8e0ec254/driverd0874a9a/base558/128pins69suítes;parse+virtualtypes+argv0,sem suíte no supervisor. apply→verify/writeexpect_changestrue/requirednewimmutabilityfile/commit supervisor/exigir>=559/1it5casos/tiposlint0/pending0/preservar128-69. Depois agregar8arquivos/12its(1+5+1+1+1+1+1+1)/>=559 sem reduzir requisito nem repetir testes confiáveis;perfil integral antigo ainda fail-closed espera8na main e precisa reconciliação explícita na próxima unidade. App/FT/globalpendentes. Não reconsultar1e8dd5406ff92baa6948anteriores;latency356.63999sautomática. N7Csemrota nativa/mediçãoautoritativa;registrarimpedimento apósRUNNING/encerrar sempolling.
+
 ## Revisão1e8dd540 — recurso aceito
 
 UMAconsulta/COMPLETEDdeterminístico/applyverify0/558de558/1it2casos/tiposlint0/127pins68suítes/Q8S10rev1. Teste/generated54db conferidos;produtosindependentes9×9resource-budget/1×9ready9 simétricos/rootconditional/diagnósticos/K/metadados/link/inputs preservados;fonte966 intacta. Gitterminal/live mainahead43/HEAD86c60e09082a02b448a2065479ff3ea47d2f3ac3/listaigual(2M+5untracked),semcommitWorker. Commit supervisor imediato;próximo44.3t.8imutabilidade/JSON/determinismo. Restam1grupo/agregação8arquivos>=559/global;semreconsulta1e8dd5406ff92baa6948anteriores/nãorerunsemnovamudança.
