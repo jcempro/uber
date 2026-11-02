@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "repoPath": "D:/trampo/jcem.pro-uber",
+  "unit": "FT-003.44.3t.5",
+  "prefix": "declared-distance-projection-invalid-distance-tests",
+  "profile": "declared-distance-projection-invalid-distance",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-distance-tests-unit.md",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-distance-tests-baseline.json",
+  "skeletonPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-distance-tests.test.skeleton",
+  "testPath": "src/domain/declared-distance-projection.distance.test.ts",
+  "testSha256": "ecdefed05f767e7d054d4838270f43109cf9087eeb2ef98ca44567c40fc1a241",
+  "priorTests": 555,
+  "protectedFiles": 125,
+  "oldSuites": 66,
+  "newTests": 1,
+  "cases": 4,
+  "limits": "K invalido/dominio/diagnosticos;3grupos eglobal pendentes.",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "76893c5063d477126e0d425b1c72a67860c5b771cc51047285f6628fff768493",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-distance-tests-baseline.json": "c24f563f30bbe80749d8e6e068cef7dec2b08050a95f63d5cd143ecfd808cfc4",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-distance-tests.test.skeleton": "ecdefed05f767e7d054d4838270f43109cf9087eeb2ef98ca44567c40fc1a241",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-distance-tests-unit.md": "37126aa7ae08c2dc1a89086d24dd89171dd71925c34abe5ae79bd5b8a1cb538c",
+    ".ia.rules/state/contexts/FT-001/projection-case-unit.mjs": "d0874a9a6e72eec32ab26193ad09d559efda5041fbc620346a0c9b5e47e4e016",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-proposal-unit.md": "16fafb29d3eab89b63c3ff0d68cc410e30be805e3b5351eea5201c0497fbbf63",
+    "src/domain/exact-product.test.ts": "b0861549089c0ff4ef7ef6c80ad7819aa4b87b5b6dda808faf8a7718da823803",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c"
+  }
+}

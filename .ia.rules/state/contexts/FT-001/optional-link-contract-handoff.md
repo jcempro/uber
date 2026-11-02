@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t.5 — K inválido e diagnóstico nativo
+
+44.3t.5 preparada apósfe652168475290d50520a746b9aff023ab030ed6/555passados/036Q10rev1. Novo distance.test.ts1it4casos:K-1 válidoaritmeticamente mas domínioinvalidonormalização/comparaçãoretidas;x/1,1/0,recurso65dígitos preservamdiagNative e reason/codenativos,produtos/Knull semzero/inviabilidadeinventada. SnapshotKcontra mutação/Linkoriginal/metadados5asserções/rootstatusunavailableexplícito;semfalhacomparaçãoartificial(limitaçãoindicada). Primaryoraclesexact-product.test.ts21/36/50-53 b0861549 econtrato44.3,nenhumaexpectativa deRootCode derivadadafunção. Testeecdefed0/driverd0874a9a/manifest0e21b514/gate76893c50/base555/125pins66suítes;parse+virtualtypes0eargs0,semSuiteNoSupervisor. Command_sequenceapply→verify/expect_changestrue/requirednewdistancefile/commit supervisor;exigir>=556/1it4casos/tiposlint0/pending0/preservar125-66. 3gruposposteriores/agregado8arquivos>=559/globalpendentes. CorrigirGit:036terminalsem2M;live2Mcheckpoints20:37:20posterioraoterminal20:36:59,HEAD237aigual;sourceLink5986aceitoemfe652. Não reconsultar03687aa80c54aanteriores. Latency403.18063sautomática.
+
 ## Revisão036 — vínculo indisponível aceito
 
 036 UMAconsulta/COMPLETEDdeterminístico/applyverify0/555de555/1it3casos/tiposlint0/124pins65suítes/Q8S10rev1. Fonte966 intacta/teste+generated5986bd1a eoráculos/normalização/linkidentidade/depsreasonsconferidos. Gitterminal/live mesmoHEAD237a990a98c981f8d767536ff4f55429ff508867/mainahead37;listaLIVE tem2Mcheckpoints posteriores(mtime20:37:20Z>snapshot20:36:59Z),não afirmarlistasiguais nematribuirMaoWorker. Group4aceito,mas555nãoéfim:4grupos/agregado8arquivos>=559/globalpendentes. Commit supervisor imediato;próximo44.3t.5Knegativo/inválido/recurso semtransformarerroemzero/inviabilidadefinanceira. Não reconsultar03687aa80c54aanteriores/nãorerodarsuitesemnovamudança.

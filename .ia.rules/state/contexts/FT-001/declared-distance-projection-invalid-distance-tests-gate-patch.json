@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "beforeSha256": "f91ff9a6a878ed22d6019115b3dcb5137e8d27a25d81a5396f8b188d09b467e9",
+  "afterSha256": "76893c5063d477126e0d425b1c72a67860c5b771cc51047285f6628fff768493",
+  "patches": [
+    {
+      "before": ",profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable?",
+      "after": ",projectionDistance=requestedProfile==='declared-distance-projection-invalid-distance',profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance?",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?'declared-distance-projection-unavailable-link-tests':",
+      "after": "(projectionDistance?'declared-distance-projection-invalid-distance-tests':projectionUnavailable?'declared-distance-projection-unavailable-link-tests':",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?'FT-003.44.3t.4':",
+      "after": "(projectionDistance?'FT-003.44.3t.5':projectionUnavailable?'FT-003.44.3t.4':",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable||projectionScope?1:",
+      "after": "(projectionDistance||projectionUnavailable||projectionScope?1:",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?554:projectionScope?553:projectionPartial?548:547)",
+      "after": "(projectionDistance?555:projectionUnavailable?554:projectionScope?553:projectionPartial?548:547)",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?124:projectionScope?123:projectionPartial?122:121)",
+      "after": "(projectionDistance?125:projectionUnavailable?124:projectionScope?123:projectionPartial?122:121)",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?65:projectionScope?64:projectionPartial?63:62)",
+      "after": "(projectionDistance?66:projectionUnavailable?65:projectionScope?64:projectionPartial?63:62)",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?'0b7d855f886e865dff5e443181cf74b77b87062d':",
+      "after": "(projectionDistance?'fe652168475290d50520a746b9aff023ab030ed6':projectionUnavailable?'0b7d855f886e865dff5e443181cf74b77b87062d':",
+      "count": 1
+    },
+    {
+      "before": "(projectionUnavailable?'src/domain/declared-distance-projection.link.test.ts':",
+      "after": "(projectionDistance?'src/domain/declared-distance-projection.distance.test.ts':projectionUnavailable?'src/domain/declared-distance-projection.link.test.ts':",
+      "count": 1
+    }
+  ]
+}
