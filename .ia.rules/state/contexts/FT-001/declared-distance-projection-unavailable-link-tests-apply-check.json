@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.4",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "testPath": "src/domain/declared-distance-projection.link.test.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "testSha256": "5986bd1aefb4d1c188caacef9f62dbd39bb942fa574f8f45c2aa51190ffc6e38",
+  "protectedFiles": 124,
+  "newTests": 1,
+  "cases": 3,
+  "limits": "Vinculo indisponivel preservado;4grupos eapp global pendentes."
+}

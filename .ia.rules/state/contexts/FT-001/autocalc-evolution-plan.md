@@ -26,3 +26,5 @@ Checkpoint44.3t.2.1/2026-11-02: reparo54a18 aceito/Q8S10rev1/553passados/tiposli
 Checkpoint44.3t.3.1:80c falhou antes deprepare por4paths ENOENT/Q8S2;nenhuma implementação ou validação nova. Continuação será prepare→aplicação do callback literal jáespecificado→gate oficial,sem inferência. Dados/7casos/helperse553aceitos preservados,pré-compilaçãovirtual0/123proteções64suítes,teste554aindapendente. Cinco grupos seguintes/agregado8arquivos>=559/global pendentes.
 
 Checkpoint44.3t.3.1:87aa aceito/Q8S10rev1,554passados/tiposlint0/123proteções64suítes,1it/7casos escoposliterais incluindoK0fora. Tresgrupos cobertos;restamlinkunavailable,Kinválido,budget,recurso,imutabilidade e integração8arquivos>=559/global. Próxima44.3t.4 preservarálinkunavailableporidentidade comKnormalizado,semproduçãoalterada.
+
+Checkpoint44.3t.4/036:555passados/tiposlint0/124proteções65suítes/Q8S10rev1,1it3casosrootlinkunavailableaceitos. Quatrogrupos cobertos,4pendentes(Kinválido,budget,recurso,imutabilidade) e integração8arquivos>=559/global. Git mesmaHEAD mas2Mdecheckpointposterioresaoterminal documentados,nãolistasidênticas. Próxima44.3t.5domínio deK/diagnósticosnativos.
