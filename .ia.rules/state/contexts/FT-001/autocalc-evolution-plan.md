@@ -30,3 +30,5 @@ Checkpoint44.3t.3.1:87aa aceito/Q8S10rev1,554passados/tiposlint0/123proteções6
 Checkpoint44.3t.4/036:555passados/tiposlint0/124proteções65suítes/Q8S10rev1,1it3casosrootlinkunavailableaceitos. Quatrogrupos cobertos,4pendentes(Kinválido,budget,recurso,imutabilidade) e integração8arquivos>=559/global. Git mesmaHEAD mas2Mdecheckpointposterioresaoterminal documentados,nãolistasidênticas. Próxima44.3t.5domínio deK/diagnósticosnativos.
 
 Checkpoint44.3t.5:6948aceito/Q8S10rev1/556passados/tiposlint0/125pins66suítes/4casosKinválido. FalhacompUnavailable não simulada e sórevisãoestruturaldocumentada. Restam3grupos(budget,recurso,imutabilidade)/agregado8arquivos>=559/global. Próxima44.3t.6políticainválidaprecedeK,semdefaults.
+
+44.3t.6 aceito:6ff92baa UMAconsulta,557/557,tiposlint0,126pins67suítes,Q8S10rev1,commit870a7ced4d106ffba79155bae19dd4fe9af4f1b0. Orçamento inválido rejeitado antesdeKgetters e diagnósticos preservados;ordemleituraLinknãoinstrumentada. Próximo44.3t.7 preparado:1it2casos produtos independentes sob recurso,baseline557/127pins68suítes,teste54db21cb;imutabilidade/agregação/globalpendentes.

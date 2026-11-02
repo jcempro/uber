@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t.7 — recurso assimétrico
+
+Após870a7ced4d106ffba79155bae19dd4fe9af4f1b0/557passados/Q8S10rev1. Novo resource.test.ts1it2casos:r9t1 e r1t9,K9,limite1dígito;9×9 falha resource-budget,1×9 pronto9;rootconditional/normalização/comparação/metadados/link/inputs preservados. Oráculo literal aritmético+exact-product.test.ts e contrato44.3;ponte compara somente diagnóstico completo nativo. Teste54db21cb/manifest814c7080/gateb7d7bf81/driverd0874a9a. Baseline557/127pins68suítes;parse/virtualtypes/argv0,sem suíte no supervisor. writeexpect_changestrue/requirednewresourcefile/commit supervisor;apply→verify exige>=558/1it2casos/tiposlint0/pending0/preservar127-68. Restam imutabilidade/agregação8arquivos>=559/global;sem afirmação de cobertura cmpfalha. Latency400.93793sautomática. Não reconsultar6ff92baa/6948/anteriores;N7Csemrota nativa/mediçãoautoritativa,impedimento a registrar apósRUNNING/encerrar sempolling.
+
 ## Revisão6ff92baa — orçamento inválido aceito
 
 UMAconsulta/COMPLETEDdeterminístico/applyverify0/557de557/1it2casos/tiposlint0/126pins67suítes/Q8S10rev1. Teste+generated2fc9/metadados/gettersK0/null/reasonNative/link/inputconferidos;fonte966intacta;limitação ordemleituraLinknãoinstrumentada explícita. Gitterminal/live mainahead41/HEAD9c92d8880e4657e43e35a235ae1e8dff3221c8da/listaigual(2Mcheckpoints+4artefatos+teste),semcommitWorker. Aceitegrupo6/commit supervisor imediato;próximo44.3t.7recursosassimétricosdosprodutos. Restam2grupos/agregação8arquivos>=559/global. Não reconsultar6ff92baa/6948/anteriores,nãorerunsemnova mudança.

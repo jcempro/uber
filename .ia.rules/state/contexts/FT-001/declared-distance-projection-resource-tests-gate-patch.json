@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "beforeSha256": "cf71f72437ccdc0d9c96fafb289be195482cdc62b650a8231a42e8ccee82e3d4",
+  "afterSha256": "b7d7bf810e2c5c8dc79849989325901e90841d3cb30ffd35ea4a2b681704b0ae",
+  "patches": [
+    {
+      "before": ",profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance||projectionBudget?",
+      "after": ",projectionResource=requestedProfile==='declared-distance-projection-resource',profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance||projectionBudget||projectionResource?",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?'declared-distance-projection-invalid-budget-tests':",
+      "after": "(projectionResource?'declared-distance-projection-resource-tests':projectionBudget?'declared-distance-projection-invalid-budget-tests':",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?'FT-003.44.3t.6':",
+      "after": "(projectionResource?'FT-003.44.3t.7':projectionBudget?'FT-003.44.3t.6':",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget||projectionDistance||projectionUnavailable||projectionScope?1:",
+      "after": "(projectionResource||projectionBudget||projectionDistance||projectionUnavailable||projectionScope?1:",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?556:",
+      "after": "(projectionResource?557:projectionBudget?556:",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?126:",
+      "after": "(projectionResource?127:projectionBudget?126:",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?67:",
+      "after": "(projectionResource?68:projectionBudget?67:",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?'71407a0756a2723e7448d12aadf598c04e5f86a0':",
+      "after": "(projectionResource?'870a7ced4d106ffba79155bae19dd4fe9af4f1b0':projectionBudget?'71407a0756a2723e7448d12aadf598c04e5f86a0':",
+      "count": 1
+    },
+    {
+      "before": "(projectionBudget?'src/domain/declared-distance-projection.budget.test.ts':",
+      "after": "(projectionResource?'src/domain/declared-distance-projection.resource.test.ts':projectionBudget?'src/domain/declared-distance-projection.budget.test.ts':",
+      "count": 1
+    }
+  ]
+}
