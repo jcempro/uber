@@ -1,0 +1,8 @@
+/** MPL-2.0; prepara manifesto da correção sem alterar fonte. */
+import fs from 'node:fs';import crypto from 'node:crypto';
+const b='.ia.rules/state/contexts/FT-001/',p=b+'declared-revenue-lower-distance',sha=v=>crypto.createHash('sha256').update(v).digest('hex');
+const original=fs.readFileSync('src/domain/declared-revenue-lower-distance.ts','utf8');if(sha(original)!=='313fc1bab449c2a1ee20f01dd55ee213dad5241a76369e055b27b506d45b6ac9')throw Error('source');
+const oldText='minimumCalculation:infimumCalculation,infimumCalculation',newText='minimumCalculation:null,infimumCalculation';if(original.split(oldText).length!==2)throw Error('occurrences');
+const paths=[p+'-repair-unit.md',p+'-repair-control.mjs',p+'-source-control.mjs',p+'-source-manifest.json',p+'-source-check.json',p+'-prepare-check.json',p+'.prelude.skeleton',b+'declared-distance-projection-aggregate-baseline.json'];const pins=Object.fromEntries(paths.map(x=>[x,sha(fs.readFileSync(x))]));
+const old=JSON.parse(fs.readFileSync(p+'-source-manifest.json'));const m={schema:1,unit:'FT-003.44.4b.1r',previousJob:'98508411-edaf-48c1-b6f7-b4a9a77e2acb',target:'src/domain/declared-revenue-lower-distance.ts',beforeSha256:sha(original),afterSha256:sha(original.replace(oldText,newText)),oldText,newText,baselinePath:old.baselinePath,npmCli:old.npmCli,npmCliSha256:old.npmCliSha256,pins};
+fs.writeFileSync(p+'-repair-manifest.json',JSON.stringify(m,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({afterSha256:m.afterSha256,manifestSha256:sha(fs.readFileSync(p+'-repair-manifest.json')),controlSha256:pins[p+'-repair-control.mjs']}));

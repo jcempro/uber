@@ -1,5 +1,7 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+Revisão98508411/44.4b.1:UMAconsulta/COMPLETEDinferência/Q8S7rev1,source313fc1baeditada/tiposlint0/129pins559históricos,mas minimumCalculation no ramo infimumfailure indevidamente preenchido. Contratoetapa3null;aceiteintegralpendente/testesnovosnãoexecutados/ausênciaderiscodeclaradapeloWorkerrecusada. Gitterminal/live listasiguais3novos/mainahead51HEADd59e90d2. Próxima44.4b.1r:patchdeterminístico1campo→69de2e88/precondiçõeshash/129pins/relatóriooriginalpreservado/control e7ac3e3f/manifest690b281e;apply→verify tiposlint0/relatórionovo/expect_changestrue/requiredsource/commit supervisor. Não reconsultar98508411nemanteriores;funcionaisnovos/horas/upper/contextos/solver/globalpendentes.
+
 ## Preparação44.4b.1 — implementar limite inferior emK
 
 5eff9915 UMAconsulta/COMPLETEDinference/JSON180semferramentas/Q8S6rev1;aceiteparcial:variantsupper/failurecodesfiéis;frase mínimos/aberturasóbounded rejeitada. ASTcanônico e9149bbe esclarece lower:minimum(min+inf,attainedtrue) ou all-positive(minnull,infpresente,attainedfalse) em bounded/unbounded;maximumAttainedéupper. dc941 mostra linkedpartial/revenuepositive permiteK mesmotimeausente. Macrodecisão supervisor:UMafunção projectDeclaredRevenueLowerDistance(lowercanônico,linkcanônico,limits),só B/r limiteinferior,boundKindlower-only;semhoras/upper/teto/custos/ótimoreal/coerênciacontextoscompositionfutura. Não é refazer antiga análise;dependências resolvidas mecanicamente e contrato final é decisão supervisor.

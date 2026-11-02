@@ -1,0 +1,24 @@
+/** MPL-2.0; FT-003.44.4b.1r; correção exata e extensão da verificação oficial de tipos/lint. */
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';
+const root=fs.realpathSync('.'),base='.ia.rules/state/contexts/FT-001/',prefix=base+'declared-revenue-lower-distance-repair',hash=v=>crypto.createHash('sha256').update(v).digest('hex');
+if(root.replaceAll('\\','/').toLowerCase()!=='d:/trampo/jcem.pro-uber')throw Error('root');
+function guard(rel){if(path.isAbsolute(rel)||rel.includes('\\'))throw Error('relative path');let at=root;for(const part of rel.split('/')){if(!part||part==='..')throw Error('path');at=path.join(at,part);if(fs.existsSync(at)){const s=fs.lstatSync(at);if(s.isSymbolicLink()||s.isFile()&&s.nlink!==1||s.isDirectory()&&fs.existsSync(path.join(at,'.git')))throw Error('linked');}}}
+function read(rel){guard(rel);return fs.readFileSync(rel,'utf8');}function save(rel,value){guard(rel);fs.writeFileSync(rel,JSON.stringify(value,null,2)+'\n',{flag:'wx'});}
+read('AGENTS.md');read('.ia.rules/core/authority.md');read(prefix+'-unit.md');
+const m=JSON.parse(read(prefix+'-manifest.json')),phase=process.argv[2];
+if(m.schema!==1||m.unit!=='FT-003.44.4b.1r'||m.target!=='src/domain/declared-revenue-lower-distance.ts')throw Error('manifest');
+function protect(){for(const[p,h]of Object.entries(m.pins))if(hash(read(p))!==h)throw Error('pin:'+p);const b=JSON.parse(read(m.baselinePath));if(Object.keys(b.files).length!==129||b.priorTests!==559)throw Error('baseline');for(const[p,h]of Object.entries(b.files))if(hash(read(p))!==h)throw Error('protected:'+p);if(hash(fs.readFileSync(m.npmCli))!==m.npmCliSha256)throw Error('npm drift');}
+protect();const source=read(m.target),sourceHash=hash(source),receiptPath=prefix+'-apply-check.json',reportPath=prefix+'-check.json';
+if(phase==='--preflight'){
+  if(sourceHash!==m.beforeSha256||source.split(m.oldText).length!==2||hash(source.replace(m.oldText,m.newText))!==m.afterSha256)throw Error('patch preflight');console.log(JSON.stringify({preflight:true,effect:'none',protectedFiles:129,beforeSha256:sourceHash,afterSha256:m.afterSha256}));
+}else if(phase==='apply'){
+  if(sourceHash===m.afterSha256){const r=JSON.parse(read(receiptPath));if(r.beforeSha256!==m.beforeSha256||r.afterSha256!==m.afterSha256)throw Error('receipt');console.log(JSON.stringify({alreadyApplied:true,afterSha256:sourceHash}));process.exit(0);}
+  if(sourceHash!==m.beforeSha256||source.split(m.oldText).length!==2)throw Error('source precondition');
+  const next=source.replace(m.oldText,m.newText);if(hash(next)!==m.afterSha256)throw Error('patch postcondition');
+  guard(receiptPath);if(fs.existsSync(receiptPath))throw Error('receipt exists');fs.writeFileSync(m.target,next);if(hash(read(m.target))!==m.afterSha256)throw Error('disk postcondition');protect();save(receiptPath,{schema:1,unit:m.unit,previousJob:m.previousJob,beforeSha256:m.beforeSha256,afterSha256:m.afterSha256,change:'minimumCalculation:null no ramo de falha do ínfimo'});console.log(JSON.stringify({applied:true,afterSha256:m.afterSha256}));
+}else if(phase==='verify'){
+  if(sourceHash!==m.afterSha256)throw Error('corrected source');const receipt=JSON.parse(read(receiptPath));if(receipt.afterSha256!==m.afterSha256||receipt.beforeSha256!==m.beforeSha256)throw Error('apply receipt');
+  guard(reportPath);if(fs.existsSync(reportPath)){const r=JSON.parse(read(reportPath));if(r.sourceSha256!==sourceHash||r.commands.length!==2||r.commands.some(c=>c.status!==0))throw Error('report drift');console.log(JSON.stringify({alreadyVerified:true,sourceSha256:sourceHash,newFunctionTested:false}));process.exit(0);}
+  const commands=[];for(const[name,script]of [['types','app:typecheck'],['lint','app:lint']]){const r=spawnSync(process.execPath,[m.npmCli,'run',script],{cwd:root,env:{...process.env,PATH:path.dirname(process.execPath)+path.delimiter+process.env.PATH},encoding:'utf8',timeout:90000,maxBuffer:1048576});commands.push({name,status:r.status,stdout:r.stdout,stderr:r.stderr});if(r.error||r.status!==0){console.error(JSON.stringify({stage:name,error:r.error?.message,stdout:r.stdout?.slice(-6000),stderr:r.stderr?.slice(-4000)}));process.exit(r.status||1);}}
+  if(hash(read(m.target))!==sourceHash)throw Error('source drift');protect();save(reportPath,{schema:1,unit:m.unit,sourcePath:m.target,sourceSha256:sourceHash,previousJob:m.previousJob,commands,protectedFiles:129,newFunctionTested:false,priorAcceptedTests:559,limits:'Somente correção de diagnóstico/tipos/lint; testes funcionais próprios e FT global pendentes.'});console.log(JSON.stringify({verified:true,sourceSha256:sourceHash,commands:commands.map(({name,status})=>({name,status})),protectedFiles:129,newFunctionTested:false}));
+}else throw Error('usage apply|verify');

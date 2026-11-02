@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.1",
+  "sourcePath": "src/domain/declared-revenue-lower-distance.ts",
+  "sourceSha256": "313fc1bab449c2a1ee20f01dd55ee213dad5241a76369e055b27b506d45b6ac9",
+  "preludeSha256": "b8fee4341548b7e1d58c8861bf7463813b44473498bb31ead053e1785bd1b5ef",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    }
+  ],
+  "protectedFiles": 129,
+  "newFunctionTested": false,
+  "priorAcceptedTests": 559,
+  "limits": "Aceite fonte/tipos/lint apenas;testes novos/horas/extremo superior/contextos/solver/global pendentes."
+}

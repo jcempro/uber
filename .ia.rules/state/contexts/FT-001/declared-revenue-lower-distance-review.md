@@ -1,0 +1,9 @@
+# Revisão44.4b.1 — aceite parcial e correção pendente
+
+Job98508411-edaf-48c1-b6f7-b4a9a77e2acb: local_result recebido uma vez; COMPLETED de inferência nativa, não command_sequence. Leituras AGENTS/authority/unidade no passo1, prepare2, alvo3, edit4; typecheck inicialmente falhou5, nova edição7, tentativa rejeitada8, verify10 tipos/lint0. Houve implementação real. Prefixo preservado;129pins e559testes anteriores preservados pelo controlador, sem execução de teste funcional novo.
+
+Inspeção do corpo313fc1bab449c2a1ee20f01dd55ee213dad5241a76369e055b27b506d45b6ac9 contra etapa3 canônica encontrou defeito: falha de infimumCalculation retorna o mesmo objeto também em minimumCalculation, embora mínimo ainda não calculado. Exige null; não basta types/lint0. Demais ramos examinados seguem o contrato estreito: budgetprimeiro, dependências ordenadas, receita positiva suficiente com time ausente, mínimo separado/ínfimozero não mínimo, metadados not-evaluated/referências. Avaliação livre 'Nenhum risco' recusada; worker não decide risco/aceite. Q8S7revision1 registrada com recibo, sem nova inferência e sem repetir resultado. Credencial não publicada neste checkpoint.
+
+ESTADO GIT DETERMINÍSTICO terminal22:12:56Z e live da revisão: mainahead51/HEADd59e90d262aade8e5410508431834eae741c92a3/listas iguais: três novos arquivos(prepare-check/source-check/fonte), sem commitsWorker. Não alegar limpeza ou versionamento da implementação. Fonte ainda pendente de correção; supervisor assume commit após correção/revisão.
+
+Novo microjob44.4b.1r: substituição determinística de um campo com hashes/precondições/recibo, seguida tipos/lint oficiais em relatório novo; preserves evidências originais e129pins. Mesmas condições não são repetidas: defeito identificado e patch exato, sem exploração/inferência. Testes funcionais novos, horas/upper/contextos/solver/FT global continuam pendentes.

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.1r",
+  "previousJob": "98508411-edaf-48c1-b6f7-b4a9a77e2acb",
+  "target": "src/domain/declared-revenue-lower-distance.ts",
+  "beforeSha256": "313fc1bab449c2a1ee20f01dd55ee213dad5241a76369e055b27b506d45b6ac9",
+  "afterSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "oldText": "minimumCalculation:infimumCalculation,infimumCalculation",
+  "newText": "minimumCalculation:null,infimumCalculation",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-repair-unit.md": "56ff8e3528dac297215119cf87823d2dd5af2a7cb403dd5742ac73e72a1fc24f",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-repair-control.mjs": "e7ac3e3faaab29556ae33caf9606786207319ddc078b606468a1cbbb1828f37d",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-source-control.mjs": "10826fd2c0809e873c05b9901aa143f226e82ca56e8f4b3b860a7ee99630cea5",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-source-manifest.json": "47915611dd0633b6a6a29039d0aeae3d0cae4a06d1de41365192acd7a1054c09",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-source-check.json": "99ab933c419ed96617f93c519f661e5751a1c46ed9f4dbbb03701bee0a8d4093",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-prepare-check.json": "5bb587a9ffa50558d631a608d620a8d8d494f6af8e3d23dc8131e6fc514c88db",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance.prelude.skeleton": "b8fee4341548b7e1d58c8861bf7463813b44473498bb31ead053e1785bd1b5ef",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json": "a11b07c683a20b8ee8ee9f05a791ab9a0accebae01951db1294968607b278f71"
+  }
+}
