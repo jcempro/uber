@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "stage": "preflight-before-job",
+  "cause": "as const wraps ArrayLiteralExpression; driver counts only direct literal",
+  "correction": "explicit readonly array type, unchanged cases/assertions",
+  "beforeSha256": "f020f7dc3f198fbac0255142c93f3c5f27b0066d693c80712df4e50e1eae56b9",
+  "afterSha256": "2fc9dbdc43dcbf22d3b3bfbd3e00127cd544af71030fc251bf03e23fe9b48234",
+  "manifestSha256": "f65a19ed2c81bce45c0fa36a0ebc46d6cbcfee8859b070d5862a2988bd4822f6"
+}

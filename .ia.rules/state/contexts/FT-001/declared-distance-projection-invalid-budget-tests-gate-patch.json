@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "beforeSha256": "76893c5063d477126e0d425b1c72a67860c5b771cc51047285f6628fff768493",
+  "afterSha256": "cf71f72437ccdc0d9c96fafb289be195482cdc62b650a8231a42e8ccee82e3d4",
+  "patches": [
+    {
+      "before": ",profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance?",
+      "after": ",projectionBudget=requestedProfile==='declared-distance-projection-invalid-budget',profile=projectionCore||projectionPartial||projectionScope||projectionUnavailable||projectionDistance||projectionBudget?",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?'declared-distance-projection-invalid-distance-tests':",
+      "after": "(projectionBudget?'declared-distance-projection-invalid-budget-tests':projectionDistance?'declared-distance-projection-invalid-distance-tests':",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?'FT-003.44.3t.5':",
+      "after": "(projectionBudget?'FT-003.44.3t.6':projectionDistance?'FT-003.44.3t.5':",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance||projectionUnavailable||projectionScope?1:",
+      "after": "(projectionBudget||projectionDistance||projectionUnavailable||projectionScope?1:",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?555:",
+      "after": "(projectionBudget?556:projectionDistance?555:",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?125:",
+      "after": "(projectionBudget?126:projectionDistance?125:",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?66:",
+      "after": "(projectionBudget?67:projectionDistance?66:",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?'fe652168475290d50520a746b9aff023ab030ed6':",
+      "after": "(projectionBudget?'71407a0756a2723e7448d12aadf598c04e5f86a0':projectionDistance?'fe652168475290d50520a746b9aff023ab030ed6':",
+      "count": 1
+    },
+    {
+      "before": "(projectionDistance?'src/domain/declared-distance-projection.distance.test.ts':",
+      "after": "(projectionBudget?'src/domain/declared-distance-projection.budget.test.ts':projectionDistance?'src/domain/declared-distance-projection.distance.test.ts':",
+      "count": 1
+    }
+  ]
+}

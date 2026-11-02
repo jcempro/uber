@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "repoPath": "D:/trampo/jcem.pro-uber",
+  "unit": "FT-003.44.3t.6",
+  "prefix": "declared-distance-projection-invalid-budget-tests",
+  "profile": "declared-distance-projection-invalid-budget",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-budget-tests-unit.md",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-budget-tests-baseline.json",
+  "skeletonPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-budget-tests.test.skeleton",
+  "testPath": "src/domain/declared-distance-projection.budget.test.ts",
+  "testSha256": "2fc9dbdc43dcbf22d3b3bfbd3e00127cd544af71030fc251bf03e23fe9b48234",
+  "priorTests": 556,
+  "protectedFiles": 126,
+  "oldSuites": 67,
+  "newTests": 1,
+  "cases": 2,
+  "limits": "Orçamento inválido antes de K;2grupos eglobal pendentes.",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "cf71f72437ccdc0d9c96fafb289be195482cdc62b650a8231a42e8ccee82e3d4",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-budget-tests-baseline.json": "9fb0b15e926d04c28e4c2cca29f23f600965cf95c68fb9dad507a75ac5c56a77",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-budget-tests.test.skeleton": "2fc9dbdc43dcbf22d3b3bfbd3e00127cd544af71030fc251bf03e23fe9b48234",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-invalid-budget-tests-unit.md": "273148c227d4ff877eb1b14e6ab6e1a00329ca062239511efd02533e3364060f",
+    ".ia.rules/state/contexts/FT-001/projection-case-unit.mjs": "d0874a9a6e72eec32ab26193ad09d559efda5041fbc620346a0c9b5e47e4e016",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-proposal-unit.md": "16fafb29d3eab89b63c3ff0d68cc410e30be805e3b5351eea5201c0497fbbf63",
+    "src/domain/exact-budget.ts": "cd79de54671b518a6101d7d60d38a10cc8ceb1fb630c43fc3d29335e109a4503",
+    "src/domain/exact-budget.test.ts": "f022fb7d8d5647f4af42e80466bc7e1e5a1421ee835e1dee8efa9443f21668ed",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c"
+  }
+}
