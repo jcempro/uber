@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.5",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "testPath": "src/domain/declared-distance-projection.distance.test.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "testSha256": "ecdefed05f767e7d054d4838270f43109cf9087eeb2ef98ca44567c40fc1a241",
+  "protectedFiles": 125,
+  "newTests": 1,
+  "cases": 4,
+  "limits": "K invalido/dominio/diagnosticos;3grupos eglobal pendentes."
+}

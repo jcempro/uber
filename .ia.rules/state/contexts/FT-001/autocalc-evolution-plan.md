@@ -28,3 +28,5 @@ Checkpoint44.3t.3.1:80c falhou antes deprepare por4paths ENOENT/Q8S2;nenhuma imp
 Checkpoint44.3t.3.1:87aa aceito/Q8S10rev1,554passados/tiposlint0/123proteções64suítes,1it/7casos escoposliterais incluindoK0fora. Tresgrupos cobertos;restamlinkunavailable,Kinválido,budget,recurso,imutabilidade e integração8arquivos>=559/global. Próxima44.3t.4 preservarálinkunavailableporidentidade comKnormalizado,semproduçãoalterada.
 
 Checkpoint44.3t.4/036:555passados/tiposlint0/124proteções65suítes/Q8S10rev1,1it3casosrootlinkunavailableaceitos. Quatrogrupos cobertos,4pendentes(Kinválido,budget,recurso,imutabilidade) e integração8arquivos>=559/global. Git mesmaHEAD mas2Mdecheckpointposterioresaoterminal documentados,nãolistasidênticas. Próxima44.3t.5domínio deK/diagnósticosnativos.
+
+Checkpoint44.3t.5:6948aceito/Q8S10rev1/556passados/tiposlint0/125pins66suítes/4casosKinválido. FalhacompUnavailable não simulada e sórevisãoestruturaldocumentada. Restam3grupos(budget,recurso,imutabilidade)/agregado8arquivos>=559/global. Próxima44.3t.6políticainválidaprecedeK,semdefaults.
