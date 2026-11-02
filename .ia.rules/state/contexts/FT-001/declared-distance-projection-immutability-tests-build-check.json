@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.8",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "testPath": "src/domain/declared-distance-projection.immutability.test.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "testSha256": "3d4188b1245e2e170adbd1175c348a4bab4b224a4cbce37e5b7523f3e2e7c3d1",
+  "protectedFiles": 128,
+  "newTests": 1,
+  "cases": 5,
+  "limits": "Imutabilidade/JSON/determinismo;agregado/global pendentes."
+}
