@@ -1,5 +1,7 @@
 # Evolução autorizada — autocalculo e identificabilidade
 
+Estado vigente44.4a:44.3aceito com8arquivos/12its/559passados/70suítes129pins/65f0b797/Q8S10rev1;agregação reutiliza evidênciaa3ec2366,sem novos tipos/lint/testes. Parágrafos e checkpoints anteriores preservam a cronologia. Próxima unidade é levantamento read-only de contratos já existentes para inversão condicional de intervalo de receita emK/horas sob vínculo explícito aplicável,semKfixo/novaA(K)/garantiareal. Supervisor define contrato final;fundamento factual real/identificabilidadecompleta/ledger/solver/JSON/UI/FT/app/globalpendentes. RessalvasQ7normastardias/cmpfalhanãoprovocada/ordemLinknãoinstrumentada preservadas.
+
 Fonte integral: ../../requests/FT-001/autocalc-evolution.md; anexo humano de27/10/2026 neste chat. Evolui o RCF; não autoriza dados arbitrários, redução de aceite ou conclusão parcial. Consumidor da Norma, sem edição do núcleo gerenciado. Índice de recusas ausente: acervo vazio.
 
 FT-010 reaberta para conciliação normativa, anterior aos códigos afetados FT-003/004/006/007/009. Autorização humana explícita cobre RCF e implementação; não criar fase de Norma distribuível neste aplicativo consumidor.

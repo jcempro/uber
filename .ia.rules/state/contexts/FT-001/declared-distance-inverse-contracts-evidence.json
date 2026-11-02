@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4a",
+  "sourceCommit": "65f0b797eb64bff6a1ae99094b8c8099f1297a1f",
+  "modules": [
+    {
+      "source": "src/domain/linear-revenue-intersection.ts",
+      "sha256": "c30b097532355cc9eee2c0062663c0eea515eb76b5a327bd1eaf7f65417a68d6",
+      "extraction": "imports/public declarations and function signatures; no function bodies",
+      "items": [
+        {
+          "kind": "import",
+          "text": "import {inspectExactLimits,type ExactLimits} from './exact-budget';"
+        },
+        {
+          "kind": "import",
+          "text": "import type {ExactRational} from './exact';"
+        },
+        {
+          "kind": "import",
+          "text": "import type {BudgetPeriod} from './model';"
+        },
+        {
+          "kind": "import",
+          "text": "import {resolveFinancialProjectionInput,type FinancialInputResolution} from './financial-input';"
+        },
+        {
+          "kind": "import",
+          "text": "import type {ExactProductFailure} from './exact-product';"
+        },
+        {
+          "kind": "import",
+          "text": "import {compareExactRationals,type ExactComparisonFailure} from './exact-compare';"
+        },
+        {
+          "kind": "import",
+          "text": "import {calculateConditionalLinearMarginThreshold,type LinearMarginThresholdInput,type LinearMarginThresholdResult,type LinearMarginSolution} from './linear-margin-threshold';"
+        },
+        {
+          "kind": "import",
+          "text": "import {calculateConditionalLinearCostCeiling,type LinearCostCeilingResult,type LinearCostCeilingSolution} from './linear-cost-ceiling';"
+        },
+        {
+          "kind": "InterfaceDeclaration",
+          "line": 10,
+          "text": "export interface LinearRevenueIntersectionInput extends LinearMarginThresholdInput {readonly totalDistance:ExactRational;readonly maximumCostPerKilometer:ExactRational}"
+        },
+        {
+          "kind": "TypeAliasDeclaration",
+          "line": 12,
+          "text": "export type LinearRevenueIntersectionSolution=\n |{readonly case:'bounded';readonly lower:IntersectionLower;readonly maximumCreditedRevenue:ExactRational;readonly maximumAttained:true}\n |{readonly case:'unbounded';readonly lower:IntersectionLower;readonly maximumCreditedRevenue:null;readonly maximumAttained:false}\n |{readonly case:'none';readonly lower:null;readonly maximumCreditedRevenue:null;readonly maximumAttained:false};"
+        },
+        {
+          "kind": "TypeAliasDeclaration",
+          "line": 19,
+          "text": "export type LinearRevenueIntersectionAssessment=LinearRevenueIntersectionSolveResult\n |{readonly status:'unavailable';readonly code:'dependency-unavailable';readonly reason:string;readonly dependencies:readonly ('margin'|'ceiling')[];readonly calculation:null};"
+        },
+        {
+          "kind": "TypeAliasDeclaration",
+          "line": 22,
+          "text": "export type LinearRevenueIntersectionResult=\n |{readonly status:'conditional';readonly kind:'projection';readonly contextId:string;readonly period:BudgetPeriod;readonly model:LinearRevenueIntersectionInput['model'];readonly financialAssessment:'not-evaluated';readonly costCoverage:'not-evaluated';readonly taxAssessment:'not-evaluated';readonly revenueDomain:'strictly-positive';readonly commonInput:Extract<FinancialInputResolution,{status:'ready'}>;readonly margin:LinearMarginThresholdResult;readonly ceiling:LinearCostCeilingResult;readonly value:{readonly assessment:LinearRevenueIntersectionAssessment}}\n |LinearRevenueIntersectionInputFailure;"
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 71,
+          "text": "export function calculateConditionalLinearRevenueIntersection(input:LinearRevenueIntersectionInput,limits:ExactLimits):LinearRevenueIntersectionResult;"
+        }
+      ]
+    },
+    {
+      "source": "src/domain/unlinked-distance-time.ts",
+      "sha256": "5a8b6ade87a196501c77c1ee8a96323ed61efa0c48b3a38cad58091affb9edae",
+      "extraction": "imports/public declarations and function signatures; no function bodies",
+      "items": [
+        {
+          "kind": "import",
+          "text": "import type {ExactLimits} from './exact-budget';"
+        },
+        {
+          "kind": "import",
+          "text": "import {calculateConditionalLinearRevenueIntersection,type LinearRevenueIntersectionInput,type LinearRevenueIntersectionResult} from './linear-revenue-intersection';"
+        },
+        {
+          "kind": "InterfaceDeclaration",
+          "line": 5,
+          "text": "export interface UnlinkedDistanceTimeAssessment {\n  readonly kind: \"projection\";\n  readonly linkage: \"not-provided\";\n  readonly physicalFeasibility: \"not-evaluated\";\n  readonly revenue: LinearRevenueIntersectionResult;\n  readonly distance: {\n    readonly status: \"not-identifiable\";\n    readonly code: \"missing-revenue-distance-link\";\n    readonly minimumTotalDistance: null;\n    readonly infimumTotalDistance: null;\n    readonly minimumAttained: null;\n    readonly reason: string;\n  };\n  readonly hours: {\n    readonly status: \"not-identifiable\";\n    readonly code: \"missing-revenue-time-link\";\n    readonly minimumConnectedHours: null;\n    readonly infimumConnectedHours: null;\n    readonly minimumAttained: null;\n    readonly reason: string;\n  };\n}"
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 28,
+          "text": "export function calculateUnlinkedDistanceTimeAssessment(input:LinearRevenueIntersectionInput,limits:ExactLimits):UnlinkedDistanceTimeAssessment;"
+        }
+      ]
+    },
+    {
+      "source": "src/domain/declared-distance-link-resolution.ts",
+      "sha256": "dc941256016717be99e1010f9d1e2c4863ebc4eff5ab7b1e946c8e891c31e7ae",
+      "extraction": "imports/public declarations and function signatures; no function bodies",
+      "items": [
+        {
+          "kind": "import",
+          "text": "import {safeParse} from 'valibot';"
+        },
+        {
+          "kind": "import",
+          "text": "import type {NumericParameter} from './model';"
+        },
+        {
+          "kind": "import",
+          "text": "import {inspectExactLimits,type ExactLimits} from './exact-budget';"
+        },
+        {
+          "kind": "import",
+          "text": "import {matchParameterScope,type ScopeMatchContext,type ScopeMatchResult} from './scope-match';"
+        },
+        {
+          "kind": "import",
+          "text": "import {resolvePositiveScopedCoefficient,type PositiveScopedCoefficientResult} from './positive-scoped-coefficient';"
+        },
+        {
+          "kind": "import",
+          "text": "import {DECLARED_PROPORTIONAL_DISTANCE_LINK_STRUCTURE_SCHEMA,type DeclaredProportionalDistanceLink} from './declared-distance-link-schema';"
+        },
+        {
+          "kind": "InterfaceDeclaration",
+          "line": 8,
+          "text": "export interface LinkIssue {readonly path:readonly string[];readonly message:string}"
+        },
+        {
+          "kind": "TypeAliasDeclaration",
+          "line": 9,
+          "text": "export type LinkDependency='link-scope'|'credited-revenue-rate'|'connected-time-rate';"
+        },
+        {
+          "kind": "TypeAliasDeclaration",
+          "line": 13,
+          "text": "export type DeclaredDistanceLinkResolution=NotAdmitted & (\n |{readonly status:'unavailable';readonly code:'invalid-budget'|'invalid-link';readonly reason:string;readonly issues:readonly LinkIssue[];readonly link:null;readonly scopeMatch:null;readonly revenue:null;readonly time:null;readonly dependencies:null}\n |(Linked & {readonly status:'parameters-checked';readonly revenue:Positive;readonly time:Positive;readonly dependencies:readonly LinkDependency[];readonly reason:null})\n |(Linked & {readonly status:'partial';readonly revenue:PositiveScopedCoefficientResult;readonly time:PositiveScopedCoefficientResult;readonly dependencies:readonly LinkDependency[];readonly reason:string})\n);"
+        },
+        {
+          "kind": "FirstStatement",
+          "line": 18,
+          "text": "export const DECLARED_DISTANCE_LINK_UNITS:{readonly revenue:'BRL/km';readonly time:'h/km'}=Object.freeze({revenue:'BRL/km',time:'h/km'});"
+        },
+        {
+          "kind": "FunctionDeclaration",
+          "line": 24,
+          "text": "export function resolveDeclaredProportionalDistanceLink(input:unknown,parameters:readonly NumericParameter[],limits:ExactLimits,context?:ScopeMatchContext):DeclaredDistanceLinkResolution;"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "source": "RCF.md§8.4",
+      "sha256": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+      "text": "### 8.4 Margem mínima, teto de custo e identificabilidade\n\n- **Margem mínima configurável:** o sistema DEVE exigir L% finito e não negativo, admitindo 0, e definir m = L%/100; essa margem não substitui Lmin absoluto nem Lucro%RotaPro; preserva equilíbrio, Lmin, 15%/100% SM e matriz 18. Não impor teto artificial m < 1: condições degeneradas devem ser resolvidas. T ≥ 0 finito explícito em BRL/km total; ausente não vira 0 ou kRP. Inputs ausentes suspendem somente derivados. [PENDENTE-CODIGO]\n\n- **Custo real por km:** o sistema DEVE definir C_real/km para decisão principal como C_total_planejado(B)/K da mesma base gerencial/competência/cenário: F + V + E + Tfix + qB + τB, todas incidências materiais, fixos independentes de K. Projeção permanece estimada, palavra \"real\" não certifica realização/evidência. Econômico alternativo é distinto, sem parcela integral + depreciação duplicadas. T se aplica exclusivamente à mesma base; não confundir com custo operacional, variável ou kRP. K = 0: custo/km indefinido, fixos calculáveis. [PENDENTE-CODIGO]\n\n- **Modelo linear completo:** o sistema DEVE usar A(K) = C_oper(K) ≥ 0 e p = q + τ ≥ 0 (q = 0,10 quando ativo, 0 explicitamente desligado; τ opcional, simulação declarada ou legal comprovada), C = A + pB. Margem para B > 0: LLF/B. Equilíbrio/absolutos preservados. Margem ≥ m equivale (1 − p − m)B ≥ A; quociente Bmin = A/(1 − p − m) só com denominador positivo e A estável em B. Denominador zero/negativo exige resolver inequação, não NaN/não impossibilidade universal: A = 0, p = 0, m = 1 admite 100% com B > 0; A = 0 com denominador positivo pode ter ínfimo 0 sem mínimo positivo atingido. B = 0 nunca possui margem definida. [PENDENTE-CODIGO]\n\n- **Teto para K > 0:** o sistema DEVE satisfazer A(K) + pB ≤ T × K. Avaliar interseção das restrições, não resolver margem/teto isoladamente; se p > 0 há limite superior B ≤ (TK − A)/p; p = 0 trata T independente B, sem divisão por 0. Custos não lineares/por hora/viagem/extraordinários exigem modelo real, não impor F + cK ou quociente falso. Preservar incidências legítimas/ajustes que mudam custos. [PENDENTE-CODIGO]\n\n- **Identificabilidade e limites:** o sistema NÃO DEVE derivar demanda/receita/velocidade/relação K ↔ h de T, custos, jornada. Sem vínculo fundamentado B(K)/tempo, K e horas ótimos não são identificáveis; derivar limiares/faixas/condições/sensibilidade demonstráveis e pedir só parâmetro indispensável. Com vínculo válido, minimizar K e horas sob conjunto de restrições/limites fundamentados; expor conflito/compromisso sem prioridade inventada. Separar solução analítica, inviabilidade demonstrada, resultado condicional e dados insuficientes. Identificar mínimo atingido versus ínfimo quando domínio K > 0 impedir menor positivo. Nunca garantir demanda/resultado físico por álgebra. [PENDENTE-CODIGO]"
+    },
+    {
+      "source": ".ia.rules/state/requests/FT-001/autocalc-evolution.md§2/objetivo+teto",
+      "sha256": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c",
+      "text": "Determinar, **quando matematicamente possível**, a menor quilometragem diária **K** e as horas trabalhadas necessárias para **(a)** cobrir integralmente os custos, **(b)** obter a **margem mínima de lucro líquido real** `L%` (obrigatória, admitindo zero) e **(c)** observar o teto máximo de custo real por km `T`. **Lucro líquido real = receita creditada − custos fixos alocados − custos por km − custos proporcionais à receita**; a margem percentual é referida à receita creditada. Calcular também os mínimos de **R$/km, R$/hora, R$/dia, R$/semana e R$/mês**, e a distância entre resultado projetado, equilíbrio e meta, conforme os dados disponíveis.\n\n**O teto T, os custos e a jornada, isoladamente, NÃO determinam receita alcançável, demanda real, velocidade média nem horas mínimas.** Quando essas relações não forem identificáveis, derivar **limiares, faixas, condições e sensibilidade** do que for demonstrável; marcar explicitamente o restante como **indeterminado/condicional**, solicitando apenas o parâmetro adicional indispensável ou admitindo premissas opcionais transparentes. **PROIBIDO fabricar médias urbanas, demanda, viagens, velocidade, rendimentos ou afirmar viabilidade física não demonstrada.** Se minimizar K e minimizar horas produzir objetivos conflitantes, expor o compromisso ou critério normativo existente; não inventar prioridade."
+    }
+  ],
+  "limits": "Declarações públicas não provam lógica interna; somente insumos contratuais,sem admissão/risco/implementação."
+}

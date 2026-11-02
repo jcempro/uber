@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.4a — insumos contratuais da inversão
+
+Após65f0b797/f771Q10rev1/8grupos12its559/70suítes129pins,semnovoteste. Próximojobread-only:4leiturasexatasAGENTS/authority/unit/evidence;3módulos aceitos extraídos porAST(imports/declaraçõespúblicas/assinaturassemcorpos),semreabrirprojeção. Fontesc30b/5a8b/dc941 conferidas;catálogo13383bytes/e8551a2eaae57aed31c3ee4de98a15f656d4767e6b917a769da33221aa28ba47+RCF8.4/anexo§2objetivo+teto;original19208bytes0f5383c0preservado. Preflightredução corrigiu referênciaaModoAutônomo deoutraseção,sem efeito antesdaguarda. Worker4insumos<=300palavras:variantes/limites/coeficientes/parciais/obrigações/lacunas;nãoDTO/código/risco/qualidade/admissão. Contexto~13KBcatálogo+normas/unidade/saída,semexploraçãoextra/testes/escrita. Macroescolhas/contratofinalsupervisor;fundamentofactualreal/FT/app/globalpendentes. Não reconsultarf771a3ec1e8d6ff926948anteriores. Latency286.48114sautomática;N7Csemrota nativa/mediçãoautoritativa,impedimentoapósRUNNING/encerrar sempolling.
+
 ## Agregação44.3 aceita — f771db85
 
 UMAconsulta/COMPLETEDdeterminístico/applyverify0/Q8S10rev1. GateumaLinha1f37/agregado8grupos12its559/559/70suítes129pins/failedpendingtodo0 conferidos;fonte966intacta/evidênciafinala3ec2366hashes9840/f3cf. Sem novos tipos/lint/testesApp;evidenceOnlyexplícito. Gitterminal21:18:32live mesmoHEAD0af494a3/mainahead47,mas2Mcheckpoints21:18:40 posteriores ao snapshot,nãolistasiguais. Commit supervisor imediato;44.3aceite matemático condicional apenas. Próximo:fundamento factual/otimização em unidades pequenas conformeplano,com levantamento focal secontrato ainda não preparado. FT/app/globalpendentes;ressalvasQ7normastardias/cmpfalhanãoprovocada/ordemLinknãoinstrumentada/Linkjáfrozenpeloresolver preservadas. Não reconsultarf771a3ec1e8d6ff926948anteriores/nãoreruntestesporexcesso.
