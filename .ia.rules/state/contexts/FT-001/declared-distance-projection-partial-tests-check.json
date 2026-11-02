@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.2.1",
+  "node": "v24.22.1",
+  "sourceCommit": "ebaac82d850a76931498a5e1eb0f513a8dcd55aa",
+  "files": {
+    "src/domain/declared-distance-projection.ts": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+    "src/domain/declared-distance-projection.partial.test.ts": "222a167a6c4a877c52d6e48d32e820de2de732686b13a0c080b44820fe57f2a8"
+  },
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-distance-projection-partial-tests-tests.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-distance-projection-partial-tests-tests.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 553,
+    "passed": 553,
+    "newSuite": 5
+  },
+  "protectedFiles": 122,
+  "rateAggregate": null,
+  "limits": "Cinco parciais;oraculos preservados,diagnosticos explicitos,sem mudanca de producao;6grupos/global pendentes."
+}

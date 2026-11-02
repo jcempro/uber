@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.2.1",
+  "sourcePath": "src/domain/declared-distance-projection.ts",
+  "testPath": "src/domain/declared-distance-projection.partial.test.ts",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "testSha256": "222a167a6c4a877c52d6e48d32e820de2de732686b13a0c080b44820fe57f2a8",
+  "protectedFiles": 122,
+  "newTests": 5,
+  "repairRules": 12,
+  "limits": "Cinco parciais;oraculos preservados,diagnosticos explicitos,sem mudanca de producao;6grupos/global pendentes."
+}
