@@ -1,5 +1,13 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Revisão1e8dd540 — recurso aceito
+
+UMAconsulta/COMPLETEDdeterminístico/applyverify0/558de558/1it2casos/tiposlint0/127pins68suítes/Q8S10rev1. Teste/generated54db conferidos;produtosindependentes9×9resource-budget/1×9ready9 simétricos/rootconditional/diagnósticos/K/metadados/link/inputs preservados;fonte966 intacta. Gitterminal/live mainahead43/HEAD86c60e09082a02b448a2065479ff3ea47d2f3ac3/listaigual(2M+5untracked),semcommitWorker. Commit supervisor imediato;próximo44.3t.8imutabilidade/JSON/determinismo. Restam1grupo/agregação8arquivos>=559/global;semreconsulta1e8dd5406ff92baa6948anteriores/nãorerunsemnovamudança.
+
+## RUNNING44.3t.7 — 1e8dd540-0868-4ddd-8bfc-da342cbadd28
+
+RUNNING/R8Vv1 recebido;mesmochat/repo comprovadosviaDesktop. command_sequence apply_projection_resource→verify_projection_resource,sem inferência/writeexpect_changestrue/requirednewresource.test.ts/commit supervisor. Preparo86c60e09082a02b448a2065479ff3ea47d2f3ac3;teste54db21cb/manifest814c7080/gateb7d7bf81/driverd0874a9a/base557/127pins68suítes/1it2casos. Retomada UMlocal_result1e8dd540→conferir execução/código/pins/oráculos/diagnósticos/Git e>=558/tiposlint0/pending0→Q8Scomrecibo→commitimediato→imutabilidade/agregação8arquivos>=559/global. 6ff92baaUMAconsulta/Q10rev1/557passados/870a7cedaceito;Gitterminal/live9c92/listaigual. Não reconsultar6ff92baa6948anteriores/nãorerunsemnova mudança/nãopolling. Monitor http://127.0.0.1:49767/job/1e8dd540-0868-4ddd-8bfc-da342cbadd28 eíndice http://127.0.0.1:49767/;linksautenticadosnochat. N7Cimpedida:sem ferramenta nativa ligada ao contexto vivo/semmediçãoautoritativabarata;checkpointnãoécompactação;semUI/SQLite/reinício. Latency400.93793sautomática. Nenhuma manutenção própria ou escrita externa.
+
 ## Preparação44.3t.7 — recurso assimétrico
 
 Após870a7ced4d106ffba79155bae19dd4fe9af4f1b0/557passados/Q8S10rev1. Novo resource.test.ts1it2casos:r9t1 e r1t9,K9,limite1dígito;9×9 falha resource-budget,1×9 pronto9;rootconditional/normalização/comparação/metadados/link/inputs preservados. Oráculo literal aritmético+exact-product.test.ts e contrato44.3;ponte compara somente diagnóstico completo nativo. Teste54db21cb/manifest814c7080/gateb7d7bf81/driverd0874a9a. Baseline557/127pins68suítes;parse/virtualtypes/argv0,sem suíte no supervisor. writeexpect_changestrue/requirednewresourcefile/commit supervisor;apply→verify exige>=558/1it2casos/tiposlint0/pending0/preservar127-68. Restam imutabilidade/agregação8arquivos>=559/global;sem afirmação de cobertura cmpfalha. Latency400.93793sautomática. Não reconsultar6ff92baa/6948/anteriores;N7Csemrota nativa/mediçãoautoritativa,impedimento a registrar apósRUNNING/encerrar sempolling.
