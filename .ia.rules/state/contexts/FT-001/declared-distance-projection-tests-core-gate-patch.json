@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "beforeSha256": "9b99df55485f63876cfa31e9bb1fc8d830591122ae55937ef690a66d5c723f38",
+  "afterSha256": "dd6aec40cf2ada426767b6749f5fa757ff2169bb5908364ccc6f748158b612f0",
+  "patches": [
+    {
+      "before": ",profile=positiveCoefficientCorrection?",
+      "after": ",projectionCore=requestedProfile==='declared-distance-projection-core',profile=projectionCore?'declared-distance-projection':positiveCoefficientCorrection?",
+      "count": 1
+    },
+    {
+      "before": "unit=profile==='declared-distance-projection'?'FT-003.44.3t':",
+      "after": "unit=profile==='declared-distance-projection'?(projectionCore?'FT-003.44.3t.1':'FT-003.44.3t'):",
+      "count": 1
+    },
+    {
+      "before": "requiredNew=profile==='declared-distance-projection'?8:",
+      "after": "requiredNew=profile==='declared-distance-projection'?(projectionCore?1:8):",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+(positiveCoefficientCorrection?",
+      "after": "base+prefix+(projectionCore?'-core-unit.md':positiveCoefficientCorrection?",
+      "count": 1
+    }
+  ]
+}

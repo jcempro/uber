@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": "src/domain/declared-distance-link-resolution.test.ts",
+  "sourceSha256": "26abe0211e3baebc638b4cc30d507060d61464c79567c33a8af20ef6b2657f9d",
+  "extraction": "AST catalog.snapshot input/parameters/context only; historical code not executed",
+  "declaration": {
+    "kind": "declared-proportional-total-distance",
+    "id": " link ",
+    "reason": " hipótese explícita ",
+    "provenance": {
+      "kind": "illustrative-hypothesis",
+      "source": " Premissa sintética, sem prova física ",
+      "date": null,
+      "competence": null,
+      "scope": {
+        "kind": "vehicle",
+        "vehicleId": "v"
+      },
+      "reliability": "conditional"
+    },
+    "creditedRevenuePerTotalKilometerParameterId": "r",
+    "connectedHoursPerTotalKilometerParameterId": "t"
+  },
+  "parameters": [
+    {
+      "id": "r",
+      "name": "Coeficiente sintético",
+      "unit": "BRL/km",
+      "category": "fixture",
+      "input": {
+        "status": "provided",
+        "value": "1.25"
+      },
+      "provenance": {
+        "kind": "illustrative-hypothesis",
+        "source": " Premissa sintética, sem prova física ",
+        "date": null,
+        "competence": null,
+        "scope": {
+          "kind": "vehicle",
+          "vehicleId": "v"
+        },
+        "reliability": "conditional"
+      },
+      "required": true,
+      "constraints": {
+        "minimum": "0",
+        "maximum": null,
+        "minimumInclusive": true,
+        "maximumInclusive": true
+      },
+      "dependencies": []
+    },
+    {
+      "id": "t",
+      "name": "Coeficiente sintético",
+      "unit": "h/km",
+      "category": "fixture",
+      "input": {
+        "status": "provided",
+        "value": ".5"
+      },
+      "provenance": {
+        "kind": "illustrative-hypothesis",
+        "source": " Premissa sintética, sem prova física ",
+        "date": null,
+        "competence": null,
+        "scope": {
+          "kind": "scenario",
+          "scenarioId": "s"
+        },
+        "reliability": "conditional"
+      },
+      "required": true,
+      "constraints": {
+        "minimum": "0",
+        "maximum": null,
+        "minimumInclusive": true,
+        "maximumInclusive": true
+      },
+      "dependencies": []
+    }
+  ],
+  "context": {
+    "vehicleId": "v",
+    "scenarioId": "s"
+  }
+}

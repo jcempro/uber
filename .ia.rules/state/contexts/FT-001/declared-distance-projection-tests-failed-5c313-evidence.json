@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "source": "C:/Users/admin/.codex-local-worker/jobs/5c313b54-fc9b-4ff5-bc74-335f58fb1500/",
+  "state": {
+    "job_id": "5c313b54-fc9b-4ff5-bc74-335f58fb1500",
+    "status": "FAILED",
+    "created_at": "2026-10-30T13:33:14.374Z",
+    "pid": 2769812,
+    "heartbeat_at": "2026-10-30T13:40:14.938Z",
+    "started_at": "2026-10-30T13:33:14.794Z",
+    "last_event_at": "2026-10-30T13:40:15.591Z",
+    "phase": "failed",
+    "step": 5,
+    "event_count": 56,
+    "completed_tools": 12,
+    "failed_tools": 2,
+    "prompt_tokens_observed": 58797,
+    "output_tokens_observed": 463,
+    "generation_ms_observed": 82917,
+    "context_compactions": 2,
+    "context_limit_tokens": 32768,
+    "tool": "read_file",
+    "resource": "src/domain/declared-distance-link-schema.ts",
+    "cpu_user_ms": 921,
+    "cpu_system_ms": 1687,
+    "rss_bytes": 56283136,
+    "error_kind": "WORKER_INCOMPLETE",
+    "completed_at": "2026-10-30T13:40:16.030Z"
+  },
+  "actions": [
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia/rules/state/contexts/FT-001/declared-distance-projection-tests-unit.md"
+      },
+      "outcome": "error"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-projection.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-link-resolution.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/model.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-link-schema.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/positive-scoped-coefficient.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia/rules/state/contexts/FT-001/declared-distance-projection-proposal-unit.md"
+      },
+      "outcome": "error"
+    },
+    {
+      "step": 2,
+      "tool": "list_dir",
+      "args": {
+        "path": ".ia.rules/state/contexts/FT-001"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 3,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests-unit.md"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 4,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia.rules/core/authority.md"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-projection.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-link-resolution.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/model.ts"
+      },
+      "outcome": "ok"
+    },
+    {
+      "step": 5,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-link-schema.ts"
+      },
+      "outcome": "ok"
+    }
+  ]
+}

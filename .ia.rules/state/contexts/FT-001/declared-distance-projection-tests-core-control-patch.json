@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "beforeSha256": "3736206dc507c8d27632ce9403f343e254c066bae92e66fe655754047741c99a",
+  "afterSha256": "7a5828ebad135ccde131bdb9e0311e9e67a414a382a2099823f3dca36f287e3f",
+  "patches": [
+    {
+      "before": "base+prefix+'-unit.md'",
+      "after": "base+prefix+'-core-unit.md'",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+'-control-config.json'",
+      "after": "base+prefix+'-core-control-config.json'",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+'-prepare-check.json'",
+      "after": "base+prefix+'-core-prepare-check.json'",
+      "count": 1
+    },
+    {
+      "before": "save(prep,JSON.stringify(",
+      "after": "const scaffold=read(base+prefix+'.core.fixture.skeleton');if(ts.createSourceFile(target,scaffold,ts.ScriptTarget.Latest,true).parseDiagnostics.length)throw Error('scaffold syntax');save(target,scaffold);save(prep,JSON.stringify(",
+      "count": 1
+    },
+    {
+      "before": "const code=read(target),sf=",
+      "after": "const code=read(target),scaffold=read(base+prefix+'.core.fixture.skeleton'),marker=scaffold.indexOf('// ADICIONAR_TESTE');if(marker<0||code===scaffold||!code.startsWith(scaffold.slice(0,marker))||!code.endsWith('\\n});\\n'))throw Error('core scaffold preservation');const sf=",
+      "count": 1
+    },
+    {
+      "before": "'maintenance-adoption-schema-verify.mjs','declared-distance-projection'",
+      "after": "'maintenance-adoption-schema-verify.mjs','declared-distance-projection-core'",
+      "count": 1
+    },
+    {
+      "before": "timeout:480000",
+      "after": "timeout:240000",
+      "count": 1
+    },
+    {
+      "before": "unit:'FT-003.44.3t'",
+      "after": "unit:'FT-003.44.3t.1'",
+      "count": 2
+    }
+  ]
+}
