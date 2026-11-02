@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "source": "C:/Users/admin/.codex-local-worker/jobs/80c666f7-d4b2-4303-904b-144072ba095a/",
+  "state": {
+    "job_id": "80c666f7-d4b2-4303-904b-144072ba095a",
+    "status": "FAILED",
+    "created_at": "2026-11-02T20:12:14.890Z",
+    "pid": 62520,
+    "heartbeat_at": "2026-11-02T20:14:15.299Z",
+    "started_at": "2026-11-02T20:12:15.274Z",
+    "last_event_at": "2026-11-02T20:14:26.333Z",
+    "phase": "failed",
+    "step": 1,
+    "event_count": 14,
+    "completed_tools": 0,
+    "failed_tools": 4,
+    "prompt_tokens_observed": 7931,
+    "output_tokens_observed": 145,
+    "generation_ms_observed": 7502,
+    "context_compactions": 0,
+    "context_limit_tokens": null,
+    "tool": "read_file",
+    "resource": "src/domain/declared-distance-projection.scope.test.ts",
+    "cpu_user_ms": 375,
+    "cpu_system_ms": 343,
+    "rss_bytes": 52768768,
+    "error_kind": "WORKER_INCOMPLETE",
+    "completed_at": "2026-11-02T20:14:26.748Z"
+  },
+  "actions": [
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia/rules/core/authority.md"
+      },
+      "outcome": "error"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia/rules/state/contexts/FT-001/declared-distance-projection-scope-tests-unit.md"
+      },
+      "outcome": "error"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": ".ia/rules/state/contexts/FT-001/declared-distance-projection-scope-tests.fixture.skeleton"
+      },
+      "outcome": "error"
+    },
+    {
+      "step": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "src/domain/declared-distance-projection.scope.test.ts"
+      },
+      "outcome": "error"
+    }
+  ]
+}

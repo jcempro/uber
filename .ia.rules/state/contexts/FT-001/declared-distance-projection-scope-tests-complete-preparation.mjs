@@ -1,0 +1,12 @@
+/** MPL-2.0; FT-003.44.3t.3.1; preservação e manifesto de sequência exata. */
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+const root=fs.realpathSync('.'),base='.ia.rules/state/contexts/FT-001/',prefix='declared-distance-projection-scope-tests',hash=v=>crypto.createHash('sha256').update(v).digest('hex');
+if(root.replaceAll('\\','/').toLowerCase()!=='d:/trampo/jcem.pro-uber')throw Error('root');
+function guard(rel){let p=root;for(const a of rel.split('/')){if(!a||a==='..')throw Error('path');p=path.join(p,a);if(fs.existsSync(p)){const s=fs.lstatSync(p);if(s.isSymbolicLink()||s.isFile()&&s.nlink!==1||s.isDirectory()&&fs.existsSync(path.join(p,'.git')))throw Error('linked');}}}
+function read(p){guard(p);return fs.readFileSync(p,'utf8');}function save(p,s){guard(p);if(fs.existsSync(p))throw Error('exists:'+p);fs.writeFileSync(p,s);}
+for(const p of ['AGENTS.md','.ia.rules/core/authority.md',base+prefix+'-complete-unit.md'])read(p);
+const scaffold=read(base+prefix+'.fixture.skeleton'),raw=read(base+prefix+'.callback.txt'),callback=raw.endsWith('\n')?raw.slice(0,-1):raw;if(hash(scaffold)!=='3c6966915506535a3a2fd3b0311734c626010a5ce6979f80137938a07ad2b341'||scaffold.split('// ADICIONAR_TESTE').length!==2)throw Error('scaffold pin');const code=scaffold.replace('// ADICIONAR_TESTE',callback);
+const pins={};for(const p of [base+prefix+'.fixture.skeleton',base+prefix+'.callback.txt',base+prefix+'-complete-unit.md',base+prefix+'-control.mjs',base+prefix+'-control-config.json',base+prefix+'-baseline.json',base+'maintenance-adoption-schema-verify.mjs',base+'verification-diagnostics.mjs'])pins[p]=hash(read(p));
+save(base+prefix+'-complete-manifest.json',JSON.stringify({schema:1,unit:'FT-003.44.3t.3.1',scaffoldSha256:hash(scaffold),testSha256:hash(code),pins},null,2)+'\n');
+const job='C:/Users/admin/.codex-local-worker/jobs/80c666f7-d4b2-4303-904b-144072ba095a/',state=JSON.parse(fs.readFileSync(job+'state.json','utf8')),actions=fs.readFileSync(job+'evidence.jsonl','utf8').trim().split(/\r?\n/).map(x=>JSON.parse(x)).map(x=>({step:x.step,tool:x.tool,args:x.args,outcome:x.outcome}));save(base+prefix+'-failed-80c-evidence.json',JSON.stringify({schema:1,source:job,state,actions},null,2)+'\n');console.log(JSON.stringify({scaffoldSha256:hash(scaffold),testSha256:hash(code),driverSha256:hash(read(base+prefix+'-complete.mjs')),cases:7,previousActions:actions.length}));
+

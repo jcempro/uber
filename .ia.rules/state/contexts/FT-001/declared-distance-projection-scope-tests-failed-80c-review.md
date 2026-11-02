@@ -1,0 +1,10 @@
+# FT-003.44.3t.3 — falha antes de efeitos e mudança de estratégia
+
+80c UMAconsulta/WORKER_INCOMPLETE/Q8S2rev1:4read_file ENOENT no step1(3paths .ia/rules errados+alvo não preparado),sembrief/prepare/write/teste. Gitterminal/live mainahead34HEADfe9d08b1843168f95da1d2f2cbc21572c440bd50/listaiguais;553aceitos/produção efixtures intactos. Correção44.3t.3.1 troca orquestração livre por command_sequence prepare→applycallbackpinado→verify,reaproveitando scaffold3c696691/helpers/7oráculos jáespecificados. Callback10linhas mecânico/pós97c130e2/driverd2b8ee9a/normasantesefeitos/123pins64suítes/um it/forof7casos/preflightparse+tiposvirtual0. Source scope.test.ts aindaausente,nenhuma suíte executada nosupervisor. Novojobwriteexpect_changestrue/requiredscope/commit supervisor/exigir>=554/1novo/tiposlint0/pending0/123-64. Falha80c preservadaevidência4ações,semreplay/alias/instalação/manutençãolocalWorker. Cinco grupos/agregado8arquivos>=559/globalpendentes;latency403.06518sautomática.
+
+Recebido local_result uma vez;nota2 registrada após revisão, não pelo FAILED. Evidência mostra apenas read_file, todos outcomeerror. Não houve comando autorizado nem falta comprovada de capacidade/ambiente;classificação persistida WORKER_INCOMPLETE mantida. Sem reconsultar/reiniciar este job,sem nova exploração.
+
+A sequência já estava integralmente especificada:prepare existente cria arquivo;callback percorre cases,resolvedeclaração,conferefixture.link,projetaK,chamahelpers aceitos,confereK/link. Traduzir esse pequeno callback emtemplate determinístico remove a classe de erro de paths/orquestração,sem substituir trabalho volumoso delegado por inferência paga. Dados ehelpers permanecem os mesmos,depois de pré-compilação TypeScript somente virtual.
+
+O wrappernovo chama os mecanismos prepare/verify anteriores sem criar fluxo de teste paralelo;insere uma única ocorrência do marcador,checa pins/antes/depois/recibos/reconhece estado aplicado e preserva123arquivos. Comandos sem inferência são liberados em ordem fixa;errointerrompe. O perfil/gate e as expectativas não são alterados. Cinco grupos seguintes e integração final ainda pendentes.
+

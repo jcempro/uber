@@ -1,0 +1,12 @@
+it('escopos literais respeitam contexto e bloqueiam fora da hipótese',()=>{
+    for(const fixture of cases){
+      const link=resolveDeclaredProportionalDistanceLink(fixture.declaration,fixture.parameters,limits,fixture.context);
+      expect(link,fixture.id).toMatchObject(fixture.link);
+      const result=projectDeclaredDistance(link,fixture.k,limits);
+      checkProjection(result);
+      expect(result.totalKilometers,fixture.id).toStrictEqual(fixture.k);
+      checkProduct(result.creditedRevenue,fixture.revenue);
+      checkProduct(result.connectedHours,fixture.hours);
+      expect(Object.is(result.link,link),fixture.id).toBe(true);
+    }
+  });

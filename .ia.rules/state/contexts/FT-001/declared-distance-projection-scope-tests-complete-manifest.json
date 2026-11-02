@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.3.1",
+  "scaffoldSha256": "3c6966915506535a3a2fd3b0311734c626010a5ce6979f80137938a07ad2b341",
+  "testSha256": "97c130e2ee1ffc84f6ed0d78558edc7f4c7ebf6b5bd43bb7ce5b25f4cf9f3419",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-scope-tests.fixture.skeleton": "3c6966915506535a3a2fd3b0311734c626010a5ce6979f80137938a07ad2b341",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-scope-tests.callback.txt": "43b29851ca0e871bae4e6e8a07b9474a4c124b9c525e2bb60c0d3769a614cf9c",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-scope-tests-complete-unit.md": "54b1576ae819df551c4b91cb6074c679f433d5352340c821f6292c0b27c9c2ad",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-scope-tests-control.mjs": "2753f70940bda5e437b3a99703232a1df1357f0295ec1a67134a6f5abb884eaf",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-scope-tests-control-config.json": "b0f3c2c025f52e61fedd6cfc45d7032082d5354c3db9acd46c1dbfb9819e51e0",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-scope-tests-baseline.json": "362980ea2891653317382185d7e5cd5d3a06d210aace8e196e6c4da004abdbd2",
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "70827c345e179f7d9655111115c113435a94fa45e16cebb9bc0992d97547ddb4",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5"
+  }
+}
