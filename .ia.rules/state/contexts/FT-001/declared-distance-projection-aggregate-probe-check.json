@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "positiveControl": "synthetic70suites/559passed built from pinned independent baseline",
+  "negativeControlsRejected": [
+    "missingGroup",
+    "missingSuite",
+    "badCount",
+    "failedAssertion",
+    "pending",
+    "duplicateSuite",
+    "unknownGroup"
+  ],
+  "appTestsExecuted": false,
+  "semanticTruthClaim": false
+}

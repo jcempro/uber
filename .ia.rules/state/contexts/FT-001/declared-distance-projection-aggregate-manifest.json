@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.9",
+  "repoPath": "D:/trampo/jcem.pro-uber",
+  "sourceCommit": "cf0ba0df1e5aa6cd9f5673f1406bf41715c46522",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-unit.md",
+  "gatePath": ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs",
+  "beforeSha256": "8e0ec254af36cbb2df47c53c5d62a9fd2e658a5e8516d9fb05a1305c946b7363",
+  "afterSha256": "1f37a42d2806650c347b0a780197e4cee23d39295e71af05f436066d9456fc2a",
+  "skeletonPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate.gate.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
+  "originalBaselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests-baseline.json",
+  "finalCheckPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-immutability-tests-check.json",
+  "finalVitestPath": ".cache/declared-distance-projection-immutability-tests-tests.json",
+  "reportPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-check.json",
+  "applyReceiptPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-apply-check.json",
+  "groups": [
+    {
+      "testPath": "src/domain/declared-distance-projection.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.partial.test.ts",
+      "itCount": 5
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.scope.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.link.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.distance.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.budget.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.resource.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.immutability.test.ts",
+      "itCount": 1
+    }
+  ],
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json": "a11b07c683a20b8ee8ee9f05a791ab9a0accebae01951db1294968607b278f71",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate.gate.skeleton": "1f37a42d2806650c347b0a780197e4cee23d39295e71af05f436066d9456fc2a",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-unit.md": "09fbdd20fdfce06490fb6cddf649f63ccca05dafa7cc4aa02af02999bfd7ca74",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate.mjs": "b8ce5410ac7ac8e4f14c570df9d994230abf693e90c18f2f7ea952d5384a0c9f",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-control.mjs": "d94dd921745ebd8872ca5795923bbfcfc4c174d75f2848fa271e984e93c481b4",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests-baseline.json": "d7bedbd74db37bcad2f1b01c76ddc2af9ea12e9632c594a146570324a4c3716d",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-immutability-tests-baseline.json": "4d79937e6e421c9a1f910166e49fb330fc2bc0c92cf25764a4548c91efed99ef",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-immutability-tests-check.json": "984074f77298210f69f475adfcd668beb3489f326f9faa1c7695dc40d4cced2f",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-immutability-tests-apply-check.json": "73826484f339d3d8483afc2d8065b53b5c458d3b1c1e727b3bbfebc2f38ef962",
+    ".cache/declared-distance-projection-immutability-tests-tests.json": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    "tsconfig.json": "6d6c686b221e8f28042a705995476d6c0412d5e0306490189374f590111cbc82",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c"
+  },
+  "limits": [
+    "Agregação mecânica de evidência já executada; não executa tipos/lint/testes novamente.",
+    "Aceite semântico pertence ao supervisor; hashes/contagens não são verificador de verdade.",
+    "Falha de comparação não provocada; apenas ordem de leitura de K instrumentada.",
+    "Link já congelado pelo resolver; ressalva Q7/AGENTS posterior à edição permanece.",
+    "FT/app/global/solver/ledger/JSON/UI pendentes."
+  ]
+}
