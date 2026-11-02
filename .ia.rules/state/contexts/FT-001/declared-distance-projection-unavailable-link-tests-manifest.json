@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "repoPath": "D:/trampo/jcem.pro-uber",
+  "unit": "FT-003.44.3t.4",
+  "prefix": "declared-distance-projection-unavailable-link-tests",
+  "profile": "declared-distance-projection-unavailable-link",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-unavailable-link-tests-unit.md",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-unavailable-link-tests-baseline.json",
+  "skeletonPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-unavailable-link-tests.test.skeleton",
+  "testPath": "src/domain/declared-distance-projection.link.test.ts",
+  "testSha256": "5986bd1aefb4d1c188caacef9f62dbd39bb942fa574f8f45c2aa51190ffc6e38",
+  "priorTests": 554,
+  "protectedFiles": 124,
+  "oldSuites": 65,
+  "newTests": 1,
+  "cases": 3,
+  "limits": "Vinculo indisponivel preservado;4grupos eapp global pendentes.",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "f91ff9a6a878ed22d6019115b3dcb5137e8d27a25d81a5396f8b188d09b467e9",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-unavailable-link-tests-baseline.json": "4ba902369842377d01875c0df2d648fca7e36293b4ba3174e4094bbe2f51531b",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-unavailable-link-tests.test.skeleton": "5986bd1aefb4d1c188caacef9f62dbd39bb942fa574f8f45c2aa51190ffc6e38",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-unavailable-link-tests-unit.md": "d68320077d18fa04d43ca03599556abd9dfd26ec316761fb155e868ae7f78fa9",
+    ".ia.rules/state/contexts/FT-001/projection-case-unit.mjs": "d0874a9a6e72eec32ab26193ad09d559efda5041fbc620346a0c9b5e47e4e016",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c"
+  }
+}

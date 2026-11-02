@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t.4 — vínculo indisponível com K conhecido
+
+44.3t.4 preparada após0b7d855f886e865dff5e443181cf74b77b87062d/554passados/87aaQ10rev1. Novo link.test.ts contém1it3oráculos rootinvalid-linkK12/rootinvalid-budgetK12(rootpolicy0,projetorprópriovalid)/rootinvalid-linkK0:K conhecido,produtosdependência['link'],motivosnão-vazios eidentidadeslink/normalização/metadadospreservados. Teste5986bd1a/helperscopiadosAST97c/fixtures26ab/contrato44.3;nenhumexpectedderivadoda função. Driverparamd0874a9a/manifest7555d7c2/gatef91ff9a6/base554/124pins65suítes/preflightparse,virtualtypes0eargumentos0;sem suíte nosupervisor. Command_sequence apply→verify/expect_changestrue/requirednewlinkfile/commit supervisor;copiatemplatefechadareutilizagateoficial,nãousainferênciaorquestradora. Exigir>=555/1it3casos/pending0/tiposlint0/preservar124-65. Atingir555nãoconcluibateria:4gruposposteriores/agregado8arquivos>=559/globalpendentes. Não reconsultar87aa80c54a18anteriores. Latency403.13353sautomática.
+
 ## Revisão87aa — escopos aceitos
 
 87aa UMAconsulta/COMPLETEDdeterminístico/prepareapplyverify0/554de554/1it7casos/tiposlint0/123pins64suítes/Q8S10rev1. Arquivo+generated97c130e2/loop/helpers7oráculosconferidos;produção966/central1fb/partial222intactos. Gitterminal/live mainahead35HEAD1f081b5e76708a219ef5c1ef335b01c2215977eb/listaiguais. Group3escoposaceito;80cQ2preservado,nãoreconsultar/reescreverhistória. Commit supervisor imediato;próximo44.3t.4 rootlinkunavailable/invalid-link/invalid-budgetcomKválidoeK0semzeroinventado. Últimofuncional554;5grupos/agregado8arquivos>=559/globalpendentes.
