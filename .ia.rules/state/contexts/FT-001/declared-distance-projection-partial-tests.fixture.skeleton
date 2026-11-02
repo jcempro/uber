@@ -1,0 +1,98 @@
+/** MPL-2.0; FT-003.44.3t.1; fixture canonica recuperada e oraculos literais independentes. */
+import {describe,expect,it} from 'vitest';
+import type {ExactRational} from './exact';
+import type {DeclaredProportionalDistanceLink} from './declared-distance-link-schema';
+import type {NumericParameter} from './model';
+import {resolveDeclaredProportionalDistanceLink} from './declared-distance-link-resolution';
+import {projectDeclaredDistance} from './declared-distance-projection';
+const limits={maxInputLength:256,maxDigits:64};
+const declaration:DeclaredProportionalDistanceLink={
+  "kind": "declared-proportional-total-distance",
+  "id": " link ",
+  "reason": " hipótese explícita ",
+  "provenance": {
+    "kind": "illustrative-hypothesis",
+    "source": " Premissa sintética, sem prova física ",
+    "date": null,
+    "competence": null,
+    "scope": {
+      "kind": "vehicle",
+      "vehicleId": "v"
+    },
+    "reliability": "conditional"
+  },
+  "creditedRevenuePerTotalKilometerParameterId": "r",
+  "connectedHoursPerTotalKilometerParameterId": "t"
+};
+const parameters:NumericParameter[]=[
+  {
+    "id": "r",
+    "name": "Coeficiente sintético",
+    "unit": "BRL/km",
+    "category": "fixture",
+    "input": {
+      "status": "provided",
+      "value": "1.25"
+    },
+    "provenance": {
+      "kind": "illustrative-hypothesis",
+      "source": " Premissa sintética, sem prova física ",
+      "date": null,
+      "competence": null,
+      "scope": {
+        "kind": "vehicle",
+        "vehicleId": "v"
+      },
+      "reliability": "conditional"
+    },
+    "required": true,
+    "constraints": {
+      "minimum": "0",
+      "maximum": null,
+      "minimumInclusive": true,
+      "maximumInclusive": true
+    },
+    "dependencies": []
+  },
+  {
+    "id": "t",
+    "name": "Coeficiente sintético",
+    "unit": "h/km",
+    "category": "fixture",
+    "input": {
+      "status": "provided",
+      "value": ".5"
+    },
+    "provenance": {
+      "kind": "illustrative-hypothesis",
+      "source": " Premissa sintética, sem prova física ",
+      "date": null,
+      "competence": null,
+      "scope": {
+        "kind": "scenario",
+        "scenarioId": "s"
+      },
+      "reliability": "conditional"
+    },
+    "required": true,
+    "constraints": {
+      "minimum": "0",
+      "maximum": null,
+      "minimumInclusive": true,
+      "maximumInclusive": true
+    },
+    "dependencies": []
+  }
+];
+const context={"vehicleId":"v","scenarioId":"s"};
+type ExpectedProduct={status:'ready';value:ExactRational}|{status:'unavailable';code:'dependency-unavailable';dependencies:readonly string[]};
+const cases:readonly {id:string;k:ExactRational;parameters:NumericParameter[];revenue:ExpectedProduct;hours:ExpectedProduct}[]=[
+{"id":"r-ausente","k":{"numerator":"12","denominator":"1"},"revenue":{"status":"unavailable","code":"dependency-unavailable","dependencies":["credited-revenue-rate"]},"hours":{"status":"ready","value":{"numerator":"6","denominator":"1"}},parameters:parameters.filter(p=>p.id!=='r')},
+{"id":"t-ausente","k":{"numerator":"12","denominator":"1"},"revenue":{"status":"ready","value":{"numerator":"15","denominator":"1"}},"hours":{"status":"unavailable","code":"dependency-unavailable","dependencies":["connected-time-rate"]},parameters:parameters.filter(p=>p.id!=='t')},
+{"id":"ambos-ausentes","k":{"numerator":"12","denominator":"1"},"revenue":{"status":"unavailable","code":"dependency-unavailable","dependencies":["credited-revenue-rate"]},"hours":{"status":"unavailable","code":"dependency-unavailable","dependencies":["connected-time-rate"]},parameters:[]},
+{"id":"zero-k-r-ausente","k":{"numerator":"0","denominator":"1"},"revenue":{"status":"unavailable","code":"dependency-unavailable","dependencies":["credited-revenue-rate"]},"hours":{"status":"ready","value":{"numerator":"0","denominator":"1"}},parameters:parameters.filter(p=>p.id!=='r')},
+{"id":"r-zero-confirmado","k":{"numerator":"12","denominator":"1"},"revenue":{"status":"unavailable","code":"dependency-unavailable","dependencies":["credited-revenue-rate"]},"hours":{"status":"ready","value":{"numerator":"6","denominator":"1"}},parameters:parameters.map((p):NumericParameter=>p.id==='r'?{...p,input:{status:'confirmed-zero',value:'0'}}:p)}
+];
+describe('Projecao declarada - parciais preservados',()=>{
+  // ADICIONAR_TESTE
+});

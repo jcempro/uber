@@ -1,5 +1,9 @@
 # FT-003.44.2a — inventário focal para contrato opcional
 
+## Preparação44.3t.2 — parciais em arquivo próprio
+
+44.3t.2 preparada após ebaac82d850a76931498a5e1eb0f513a8dcd55aa/548passados/8a21Q7rev1(com ressalvas). Próximo arquivo separado declared-distance-projection.partial.test.ts:1it/5casos r/t ausentes,ambos,K0semr,rzero;fixtures recuperadas/oráculos literais. Scaffold942117ea4318bytes/control5c155d44/gate03c7fee7;baseline548/122pins63suítes;préflightJS0/arquivoausente/proteções122. Novo brief entregaAGENTS/authority/unit SEMescrita,antes deprepare/edição e emturno de ferramenta separado; requiredreads nativos+nãorereadprod. Não alegar que scaffoldtemit;relatar edit_file fielmente. Gateparcial>=549/1novo;6gruposposteriores e agregaçãofinal8arquivos>=555/8gruposcontinuampendentes(fail-closed até integração),semreduziraceite. Os perfis históricos preservados;catálogo/análise/produção não reabertos. Commit supervisor/expect_changestrue/requirednewtest. Não repetir8a21/5c313/828a. Globalpendente.
+
 ## Revisão44.3t.1 — técnico aceito, processo ressalvado
 
 44.3t.1/8a21 recebidoUMAvez/Q8S7rev1/aceite técnico restrito:teste1fb82971/3oráculos,548/548,tiposlint0,121pins62suítes. Fonte9662711a intacta/Gitdeterminístico-live mainahead29/HEADbbdc1be/listaiguais. CorrigirrelatoWorker: houve edit_file4,scaffoldb41incompleto;semnova implementação artificial. AGENTSnativo7apósedit4:ressalva processual não convalidada porprepare/readpaths/verde. Preservar evidências/commit técnico imediato. Próxima44.3t.2 parciais/K0nãoinventacoeficiente,novounitmenor/normaslidasantesefeitos. Perfilintegral555/8gruposrestapendente7grupos;globalpendente.

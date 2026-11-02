@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "03c7fee7813e2f8e956d174f3cf3416a5269a70a80e0d7eb222fab40dd96de00",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests-baseline.json": "5828ff5dd82afab988462f89e91e720ea6734bf5c3e0de050292852e47a9dbe7",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests.fixture.skeleton": "942117ea711bcbe894d4386c1e9f8695f2b165c533a78050b22cc23600a1df4c",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests-unit.md": "819626b3c7945b2f625f1b8dcfb01197f3bcd3dbfb8cf5c3d444c5fcd69accd0",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c"
+  }
+}

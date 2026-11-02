@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "beforeSha256": "7a5828ebad135ccde131bdb9e0311e9e67a414a382a2099823f3dca36f287e3f",
+  "afterSha256": "5c155d444396b60db034fce0906824bda5749155dac17a83c7ec9e547469d25a",
+  "patches": [
+    {
+      "before": "prefix='declared-distance-projection-tests'",
+      "after": "prefix='declared-distance-projection-partial-tests'",
+      "count": 1
+    },
+    {
+      "before": "target='src/domain/declared-distance-projection.test.ts'",
+      "after": "target='src/domain/declared-distance-projection.partial.test.ts'",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+'-core-unit.md'",
+      "after": "base+prefix+'-unit.md'",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+'-core-control-config.json'",
+      "after": "base+prefix+'-control-config.json'",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+'-core-prepare-check.json'",
+      "after": "base+prefix+'-prepare-check.json'",
+      "count": 1
+    },
+    {
+      "before": "'.core.fixture.skeleton'",
+      "after": "'.fixture.skeleton'",
+      "count": 2
+    },
+    {
+      "before": "baseline.priorTests!==547||Object.keys(baseline.files).length!==121||Object.keys(baseline.testCounts).length!==62",
+      "after": "baseline.priorTests!==548||Object.keys(baseline.files).length!==122||Object.keys(baseline.testCounts).length!==63",
+      "count": 1
+    },
+    {
+      "before": "if(phase==='--preflight')",
+      "after": "if(phase==='brief'){for(const p of ['AGENTS.md','.ia.rules/core/authority.md',base+prefix+'-unit.md'])console.log(JSON.stringify({path:p,content:read(p)}));process.exit(0);}\nif(phase==='--preflight')",
+      "count": 1
+    },
+    {
+      "before": "protectedFiles:121",
+      "after": "protectedFiles:122",
+      "count": 3
+    },
+    {
+      "before": "priorTests:547",
+      "after": "priorTests:548",
+      "count": 1
+    },
+    {
+      "before": "'declared-distance-projection-core'",
+      "after": "'declared-distance-projection-partial'",
+      "count": 1
+    },
+    {
+      "before": "unit:'FT-003.44.3t.1'",
+      "after": "unit:'FT-003.44.3t.2'",
+      "count": 2
+    }
+  ]
+}

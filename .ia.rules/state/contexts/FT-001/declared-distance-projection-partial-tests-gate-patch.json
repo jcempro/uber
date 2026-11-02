@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "beforeSha256": "dd6aec40cf2ada426767b6749f5fa757ff2169bb5908364ccc6f748158b612f0",
+  "afterSha256": "03c7fee7813e2f8e956d174f3cf3416a5269a70a80e0d7eb222fab40dd96de00",
+  "patches": [
+    {
+      "before": ",projectionCore=requestedProfile==='declared-distance-projection-core',profile=projectionCore?",
+      "after": ",projectionCore=requestedProfile==='declared-distance-projection-core',projectionPartial=requestedProfile==='declared-distance-projection-partial',profile=projectionCore||projectionPartial?",
+      "count": 1
+    },
+    {
+      "before": "prefix=profile==='declared-distance-projection'?'declared-distance-projection-tests':",
+      "after": "prefix=profile==='declared-distance-projection'?(projectionPartial?'declared-distance-projection-partial-tests':'declared-distance-projection-tests'):",
+      "count": 1
+    },
+    {
+      "before": "(projectionCore?'FT-003.44.3t.1':'FT-003.44.3t')",
+      "after": "(projectionPartial?'FT-003.44.3t.2':projectionCore?'FT-003.44.3t.1':'FT-003.44.3t')",
+      "count": 1
+    },
+    {
+      "before": "requiredNew=profile==='declared-distance-projection'?(projectionCore?1:8):",
+      "after": "requiredNew=profile==='declared-distance-projection'?(projectionCore||projectionPartial?1:8):",
+      "count": 1
+    },
+    {
+      "before": "snapshot.priorTests!==547||Object.keys(snapshot.files).length!==121||Object.keys(snapshot.testCounts).length!==62||snapshot.sourceCommit!=='4a987b7b6c4a902000d4a45183bfa8db75e0ed3c'",
+      "after": "snapshot.priorTests!==(projectionPartial?548:547)||Object.keys(snapshot.files).length!==(projectionPartial?122:121)||Object.keys(snapshot.testCounts).length!==(projectionPartial?63:62)||snapshot.sourceCommit!==(projectionPartial?'ebaac82d850a76931498a5e1eb0f513a8dcd55aa':'4a987b7b6c4a902000d4a45183bfa8db75e0ed3c')",
+      "count": 1
+    },
+    {
+      "before": "generated.testPath!=='src/domain/declared-distance-projection.test.ts'",
+      "after": "generated.testPath!==(projectionPartial?'src/domain/declared-distance-projection.partial.test.ts':'src/domain/declared-distance-projection.test.ts')",
+      "count": 1
+    },
+    {
+      "before": "base+'declared-distance-projection-tests.generated.test.skeleton'",
+      "after": "base+prefix+'.generated.test.skeleton'",
+      "count": 1
+    }
+  ]
+}
