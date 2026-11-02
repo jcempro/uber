@@ -1,0 +1,12 @@
+# FT-003.44.3t.2.1 — corrigir asserções recuperadas, sem nova inferência
+
+46fb6abd recebido UMAvez/WORKER_INCOMPLETE/Q8S5rev1. Houve brief→prepare→edições e testes reais. Resultado553total/548passados/5falhas,tiposlint0. As5falhas são units: o Worker inventou distance/revenue/time. Contrato anterior à implementação em declared-distance-projection.skeleton define units {totalKilometers:'km',creditedRevenue:'BRL',connectedHours:'h'}. Fonte9662711a e central1fb82971 não mudam.
+
+Preservar5its entregues e suas fixtures (sem recriar/regroupar/descartar). Aplicação determinística por repairs.json: substituir5literais deunits por nomes do contrato; acrescentar helper test-only checkProduct que mantém toMatchObject e exige deps exatas e reason não vazia nas dependências; ligar10asserções de produtos aohelper. Nenhum valor esperado numérico muda. Isso completa as asserções solicitadas, não altera produção nem converte falha de negócio em sucesso. Expect_changestrue/requiredtest; commit supervisor.
+
+Gate oficial recebe diagnóstico limitado paraTODOSos perfis quando tipos/lint/testes falham, preservando status/relatório/guards/sequência. O retorno anterior não expunha mensagensJSONaoWorker; tentativa run_command rejeitada só imprimiria frase, não verificaria testes. Nova correção usa command_sequence sem inferência e sem comandos extras: apply_projection_partial_assertions→verify_projection_partial_assertions. NÃO executar prepare antigo;ele exige arquivo ausente e já cumpriu sua função. Aplicador checa pré/pós-imagem,12regras/16ocorrências,baseline122pins63suítes e normas antesdos efeitos,recibo idempotente. Verify exige553/553,5itsdoarquivo,pending0,tiposlint0,122pins/63suítes preservados.
+
+Origem dos oráculos: unidade original44.3t e RCF8.4 para B=rK/h=tK;fixturecaller26abe021;DTO depreâmbulo b6594274 para nomes do envelope. Nenhuma expectativa aritmética deriva da função. Parciais cobrem K12 semr (h6),semt(B15),semambos;K0semr(Rindisponível/h0);rzero(K12/h6). Produtos bloqueados preservam papel,reason e linkoriginal. K0 não inventa coeficiente ausente.
+
+Preflightapenasparse/tiposvirtuais/proteções,semrerunfuncionalno supervisor. Um novo job diferente do46fb corrige fonte deasserção e entrega diagnóstico real;não reabre exploração nemrefaz trabalho volumoso. Emfalha,parar comcausa explícita/efeitos preservados,semretryinfinito. Perfilpartial agora exige5itsexistentes;outrosperfispermanecem;agregação8grupos/8arquivos finalpendente (com5itsnestegrupo,total esperado>=559).6grupos seguintes/global/ledger/JSON/UI/solver pendentes.
+

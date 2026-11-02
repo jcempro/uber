@@ -1,0 +1,62 @@
+[
+  {
+    "before": "{ distance: 'km', revenue: 'BRL', time: 'h' }",
+    "after": "{ totalKilometers: 'km', creditedRevenue: 'BRL', connectedHours: 'h' }",
+    "count": 5
+  },
+  {
+    "before": "describe('Projecao declarada - parciais preservados',()=>{\n",
+    "after": "describe('Projecao declarada - parciais preservados',()=>{\n  function checkProduct(actual:ReturnType<typeof projectDeclaredDistance>['creditedRevenue'],expected:ExpectedProduct):void {\n    expect(actual).toMatchObject(expected);\n    if(expected.status==='unavailable'){\n      if(actual===null||actual.status!=='unavailable'||actual.code!=='dependency-unavailable')throw Error('Dependencia esperada nao preservada.');\n      expect(actual.dependencies).toStrictEqual(expected.dependencies);\n      expect(actual.reason.trim().length).toBeGreaterThan(0);\n    }\n  }\n",
+    "count": 1
+  },
+  {
+    "before": "expect(result.creditedRevenue).toMatchObject(cases[0].revenue);",
+    "after": "checkProduct(result.creditedRevenue,cases[0].revenue);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.connectedHours).toMatchObject(cases[0].hours);",
+    "after": "checkProduct(result.connectedHours,cases[0].hours);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.creditedRevenue).toMatchObject(cases[1].revenue);",
+    "after": "checkProduct(result.creditedRevenue,cases[1].revenue);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.connectedHours).toMatchObject(cases[1].hours);",
+    "after": "checkProduct(result.connectedHours,cases[1].hours);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.creditedRevenue).toMatchObject(cases[2].revenue);",
+    "after": "checkProduct(result.creditedRevenue,cases[2].revenue);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.connectedHours).toMatchObject(cases[2].hours);",
+    "after": "checkProduct(result.connectedHours,cases[2].hours);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.creditedRevenue).toMatchObject(cases[3].revenue);",
+    "after": "checkProduct(result.creditedRevenue,cases[3].revenue);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.connectedHours).toMatchObject(cases[3].hours);",
+    "after": "checkProduct(result.connectedHours,cases[3].hours);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.creditedRevenue).toMatchObject(cases[4].revenue);",
+    "after": "checkProduct(result.creditedRevenue,cases[4].revenue);",
+    "count": 1
+  },
+  {
+    "before": "expect(result.connectedHours).toMatchObject(cases[4].hours);",
+    "after": "checkProduct(result.connectedHours,cases[4].hours);",
+    "count": 1
+  }
+]

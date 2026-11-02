@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.2.1",
+  "inputSha256": "fe4be68f57f86a93da7fa1b9b25e12efaed3e0f27637f648c1479b6efc3e87ff",
+  "outputSha256": "222a167a6c4a877c52d6e48d32e820de2de732686b13a0c080b44820fe57f2a8",
+  "repairRules": 12,
+  "repairOccurrences": 16,
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "907b8b8dcdb451c936814a9a0f9fad3f866802dfbc4e82b320ba353a6f8ff2fe",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests.failed-46fb.test.ts.txt": "fe4be68f57f86a93da7fa1b9b25e12efaed3e0f27637f648c1479b6efc3e87ff",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests.failed-46fb.vitest.json": "be2e0dc59d0068e4701cb8e7e288713132462abb4e7cfd1753c8e213437a8c82",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests.failed-46fb.check.json": "aa459528e1d4b038bc31f574945a69a8accf04c3b6416bef86df857c18d5ff1a",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests.corrected.test.skeleton": "222a167a6c4a877c52d6e48d32e820de2de732686b13a0c080b44820fe57f2a8",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests.assertion-repairs.json": "06b68d1dab0c70698ce337ef01d93fade265c2b59175cf5d094451771554aaf8",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests-diagnostic-gate-patch.json": "c5ee9dff057f9e8a2f3b2cadc24a32fe28b006db489730486d213cbd0c8caad2",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests-baseline.json": "5828ff5dd82afab988462f89e91e720ea6734bf5c3e0de050292852e47a9dbe7",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-partial-tests-correction-unit.md": "ef5694e098a7f2937a777dc7cde3da3c546283f62c48699a3b67468f72a1cc68",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection.skeleton": "b6594274e572166d0bf541d889a38fbfcc28e1da35d026967e7832124cec0acc",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  }
+}

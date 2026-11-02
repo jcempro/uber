@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "beforeSha256": "03c7fee7813e2f8e956d174f3cf3416a5269a70a80e0d7eb222fab40dd96de00",
+  "afterSha256": "907b8b8dcdb451c936814a9a0f9fad3f866802dfbc4e82b320ba353a6f8ff2fe",
+  "patches": [
+    {
+      "before": "const root=fs.realpathSync('.')",
+      "after": "import {summarizeVerificationFailure} from './verification-diagnostics.mjs';\nconst root=fs.realpathSync('.')",
+      "count": 1
+    },
+    {
+      "before": "requiredNew=profile==='declared-distance-projection'?(projectionCore||projectionPartial?1:8):",
+      "after": "requiredNew=profile==='declared-distance-projection'?(projectionPartial?5:projectionCore?1:8):",
+      "count": 1
+    },
+    {
+      "before": "projectionPartial?'FT-003.44.3t.2':",
+      "after": "projectionPartial?'FT-003.44.3t.2.1':",
+      "count": 1
+    },
+    {
+      "before": "base+prefix+(projectionCore?",
+      "after": "base+prefix+(projectionPartial?'-correction-unit.md':projectionCore?",
+      "count": 1
+    },
+    {
+      "before": "fs.writeFileSync(reportPath,JSON.stringify({schema:1,failed:name,commands},null,2)+'\\n');throw Error('failed:'+name);",
+      "after": "fs.writeFileSync(reportPath,JSON.stringify({schema:1,failed:name,commands},null,2)+'\\n');let parsed;if(name==='tests'&&fs.existsSync(testsPath)){try{parsed=JSON.parse(fs.readFileSync(testsPath,'utf8'));}catch(error){console.error(JSON.stringify({diagnostics:'unavailable',reason:String(error).slice(0,300)}));}}console.error(JSON.stringify(summarizeVerificationFailure(name,r,parsed)));throw Error('failed:'+name);",
+      "count": 1
+    }
+  ]
+}
