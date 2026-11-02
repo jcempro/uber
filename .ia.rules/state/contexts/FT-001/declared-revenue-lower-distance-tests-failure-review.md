@@ -1,0 +1,9 @@
+# Revisão0c362854 — testes parciais
+
+UMAconsulta local_result; FAILED/WORKER_INCOMPLETE/CONTRACT_UNFULFILLED com verify pendente. Execução de inferência nativa. Normas lidas passo1 antes efeitos, mas alvo ainda inexistente lido indevidamente1; prepare2/read3; verify4 recusou stubs. Edit7/10/13/16; edit8/11/14 falhou por trecho ausente/não único. verify17 passou guarda estrutural mas types2; lint e testes não executados. Depois leituras extras/search até23 fora do microescopo, sem solução final. Não WORKER_INFRA_ERROR, não falta de autorização. Q8S3revision1 registrada; problemas demonstrados por conteúdo e evidência de execução, não status isolado.
+
+Arquivo parcial conserva4its, mas lower usa kind em vez de case, result.metadata/admissions e result.time/revenue/scope inventados, resultado confundido com linkpartial; falta caso fracionário e referências/freeze; recurso usa limitsnormais em vez de tiny e lacks narrowing/map contextual. Nenhum teste funcional passou ou sequer iniciou;559históricos não rerodados. Produção69de2e88 preservada.
+
+Git terminal23:23:31Z e live iguais: mainahead54/HEADf1294bd148abc63ca58057f0b800eff8121f0ebe;2Mcheckpoints do supervisor e2novos(prepare-check/teste), sem commitWorker. Não declarar trabalho completo nem reconsultar job.
+
+Correção de capacidade/instrução: preservar os4corpos integralmente em partial.skeleton, isolar por AST somente primeiroit e fixture, retirar import aritmético que não é usado nesse teste; worker corrigirá UMcorpo/2casos com esquema ROOT explícito, case/narrowing/oráculos. Controlador derivado do existente preserva guards/scripts oficiais e ajusta contagem1,namespace e precondição do alvoherdado. Os3outroscorpos aguardam unidades separadas. Nenhuma implementação de teste refeita pelo supervisor; apenas segmentação determinística de resultado recuperável. Novojobexpect_changestrue/requiredtest/commit supervisor, sem exploração ou rede/localWorkerautomanutenção.
