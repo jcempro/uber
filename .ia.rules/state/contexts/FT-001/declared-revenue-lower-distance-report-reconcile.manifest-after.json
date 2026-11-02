@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.2a.1r",
+  "target": "src/domain/declared-revenue-lower-distance.test.ts",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "scaffold": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests.scaffold.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "testReport": ".cache/declared-revenue-lower-distance-minimum-repair.json",
+  "testNames": [
+    "converte minimo atingido com oraculos racionais independentes"
+  ],
+  "pins": {
+    "src/domain/declared-revenue-lower-distance.ts": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-tests.core.fixture.skeleton": "b41bd11b087842e1d20a504182b248cabaed99bd8a5c3c362e2869ec8b256f3d",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json": "a11b07c683a20b8ee8ee9f05a791ab9a0accebae01951db1294968607b278f71",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests-unit.md": "cbb40b99582ae0ccb5282b75c9c30db1f1c006634a305313516930f62bb3fa28",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests-control.mjs": "41e09fe2c96215db2d64cd1bfcdd93d1ae698dd7f587a6bcbdb5acaa6675f05b",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests.scaffold.skeleton": "c49a2b1cf7cf28650f5792c2a7fb8eb68499ac798d71969c66b50d1c81827f18",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests-partial.skeleton": "20570841b99eb876ec2a9748068daacba5a8925e27a413a0a6ae503eb342ad21",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-tests-control.mjs": "4c70603b940eaddc70e3af1a3b56031eede90480222e83d31d206966bc80d9a3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-tests-manifest.json": "d1617ff929180187190507c55ea7a1dab6201ad84868a823c3e4be1b20632ef1",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-repair-unit.md": "5ac14bda4f2c0c7529d471baa74e2617d74e0cb1b1f5f9ac919a657c54de83a7",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-repair-apply.mjs": "3b2a564f9cc44885780bb8678907300ddd3c6e90cc2ad0c6c0b6fe14702538f1",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-repair-control.mjs": "b24698dcf4dac71ca7a970d9f0cd5776e166a9f9eb1f63b147d7ece03a520bcf",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests-manifest.json": "4589a8335c9b732d740c93fd9d9d7627585f3679f140bc6ab29b18e222aad355",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests-prepare-check.json": "482dd626f32b2d7a51d68d79c81b3114f806012014191840ae29c72a894f43e2"
+  },
+  "partialSha256": "20570841b99eb876ec2a9748068daacba5a8925e27a413a0a6ae503eb342ad21",
+  "partialPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests-partial.skeleton",
+  "beforeSha256": "c49a2b1cf7cf28650f5792c2a7fb8eb68499ac798d71969c66b50d1c81827f18",
+  "afterSha256": "1fef087a71387b1e2a0645986ba12a1862ffc5df1b5ceaa53372ae7588daa2cc",
+  "edits": [
+    [
+      "kind:\"minimum\",",
+      "case:\"minimum\","
+    ],
+    [
+      "expect(result.metadata).toStrictEqual({",
+      "expect(result).toMatchObject({"
+    ],
+    [
+      "admissions:{financial:null,physical:null},",
+      "financialAdmission:\"not-evaluated\",physicalAdmission:\"not-evaluated\","
+    ]
+  ]
+}

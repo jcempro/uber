@@ -1,0 +1,26 @@
+{
+  "sourcePath": "C:/Users/admin/.codex-local-worker/jobs/e4669cab-0a26-4d8d-a409-a2b9c0861d68/command-sequence-result.json",
+  "sourceSha256": "8632be6b845dad1064d8cb74e93af4a1c871cfb248913edd3967ecf0a2727728",
+  "receiptsSha256": "8632be6b845dad1064d8cb74e93af4a1c871cfb248913edd3967ecf0a2727728",
+  "receipts": {
+    "schema": "localworker-command-receipts/v1",
+    "commands": [
+      {
+        "id": "apply_lower_minimum_shape",
+        "exit_code": 0,
+        "receipt": "Comando apply_lower_minimum_shape; exit_code=0\nstdout:\n{\"applied\":true,\"afterSha256\":\"1fef087a71387b1e2a0645986ba12a1862ffc5df1b5ceaa53372ae7588daa2cc\",\"caseCount\":1}\n\nstderr:\n",
+        "receipt_chars": 176,
+        "receipt_sha256": "1ac433c1045b8cc2bf2a56496b30804b76a30a07c0b29bffe88cdea1e7ef670d"
+      },
+      {
+        "id": "verify_lower_minimum_shape",
+        "exit_code": 1,
+        "error_code": null,
+        "signal": null,
+        "receipt": "Comando verify_lower_minimum_shape; exit_code=1\nstdout:\n\nstderr:\nfile:///D:/trampo/jcem.pro-uber/.ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-repair-control.mjs:21\r\n if(name==='tests'){const results=report?.testResults??[],assertions=results.flatMap(s=>s.assertionResults??[]);if(report.success!==true||report.numTotalTests!==1||report.numPassedTests!==1||report.numFailedTests!==0||report.numPendingTests!==0||results.length!==1||assertions.length!==1||assertions.some((a,i)=>a.status!=='passed'||a.title!==m.testNames[i]))throw Error('test count/identity');tests={scope:'single-new-file',total:1,passed:1,failed:0,pending:0,titles:assertions.map(a=>a.title),reportSha256:hash(read(m.testReport))};}}\r\n                                                                                                                          ^\r\n\r\nTypeError: Cannot read properties of null (reading 'success')\r\n    at file:///D:/trampo/jcem.pro-uber/.ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-repair-control.mjs:21:123\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\r\n    at async node:internal/modules/esm/loader:647:26\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\r\n\r\nNode.js v24.22.1\r\n",
+        "receipt_chars": 1285,
+        "receipt_sha256": "52ec61db883fb7be481d1191ebba11f3c23cfebe2a86ae6579aef0a05c90c28d"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "unit": "FT-003.44.4b.2a.1r",
+  "previousJob": "f9cf2f1b-ab9a-4163-a897-937f525f0b67",
+  "beforeSha256": "c49a2b1cf7cf28650f5792c2a7fb8eb68499ac798d71969c66b50d1c81827f18",
+  "afterSha256": "1fef087a71387b1e2a0645986ba12a1862ffc5df1b5ceaa53372ae7588daa2cc",
+  "edits": 3,
+  "caseCount": 1,
+  "remaining": "fraction/ref/freeze/additionalgroups/global"
+}
