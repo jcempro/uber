@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.3t.9",
+  "mode": "persisted-evidence",
+  "sourceCommit": "cf0ba0df1e5aa6cd9f5673f1406bf41715c46522",
+  "sourceSha256": "9662711a9efda1e9bc40b813214fd3954613b46a58e13344e7a66b422876081a",
+  "tests": {
+    "total": 559,
+    "passed": 559,
+    "newAssertions": 12,
+    "groups": 8,
+    "suites": 70,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0
+  },
+  "protectedFiles": 129,
+  "groups": [
+    {
+      "testPath": "src/domain/declared-distance-projection.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.partial.test.ts",
+      "itCount": 5
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.scope.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.link.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.distance.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.budget.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.resource.test.ts",
+      "itCount": 1
+    },
+    {
+      "testPath": "src/domain/declared-distance-projection.immutability.test.ts",
+      "itCount": 1
+    }
+  ],
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "evidenceOnly": true
+    }
+  ],
+  "evidence": {
+    "jobId": "a3ec2366-0687-4de0-a77c-b394dab2bc3a",
+    "finalCheckPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-immutability-tests-check.json",
+    "finalCheckSha256": "984074f77298210f69f475adfcd668beb3489f326f9faa1c7695dc40d4cced2f",
+    "finalVitestPath": ".cache/declared-distance-projection-immutability-tests-tests.json",
+    "finalVitestSha256": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507"
+  },
+  "limits": [
+    "Agregação mecânica de evidência já executada; não executa tipos/lint/testes novamente.",
+    "Aceite semântico pertence ao supervisor; hashes/contagens não são verificador de verdade.",
+    "Falha de comparação não provocada; apenas ordem de leitura de K instrumentada.",
+    "Link já congelado pelo resolver; ressalva Q7/AGENTS posterior à edição permanece.",
+    "FT/app/global/solver/ledger/JSON/UI pendentes."
+  ]
+}
