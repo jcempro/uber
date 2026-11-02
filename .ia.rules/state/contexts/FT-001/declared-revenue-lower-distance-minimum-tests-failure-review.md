@@ -1,0 +1,7 @@
+# Revisãof9cf2f1b — estagnação antes da edição
+
+local_result UMAvez:FAILED/WORKER_INCOMPLETE por ausência de progresso, não infra. Passo1 usou .ia/rules incorreto para authority/unidade, embora caminhos exatos constassem no contrato;nenhuma leitura correta dessas normas pelo modelo. Prepare2 executou segmentação governada(scaffold1it),script leu normas corretas antes efeitos;read3;verify4types2 porque corpo continuoukind/metadata. Não houve edit_file. Leituras repetidas5–20/produçãoforaescopo, guard de estagnação encerrou. Não atribuir implementação aoWorker nem convalidar leitura equivocada do modelo por script. Q8S2revision1 registrada com recibo;produção69de2e88 intacta.
+
+Git terminal23:50:05Z e live iguais mainahead55/HEAD8f316e0fe2cb8018844046c29568ba6fe4a68bd9;2Mcheckpoints supervisor e2novos(preparecheck/teste),semcommitWorker. Teste atualc49a2b1c é exatamente scaffold preparado;nenhumaediçãodecorpo/nenhumtestefuncional/lint. Partial4its20570841preservado. 559históricospreservados,nãorerodados.
+
+Novo44.4b.2a.1r é sequência SEM inferência de três substituições literais conhecidas:case mínimo,metadados ROOT/toMatchObject,admissõesnot-evaluated. Fonteindependente contrato canônico;semredesenho/testenovo. Verify reaproveita controlador comnamespace/limitaçãocorrigida1caso(antes2). Aceite futuro é somente smoke15→12;casofracionário/ref/freeze/demaisgrupos continuam OBRIGATORIAMENTE pendentes,sem redução silenciosa da tarefa. Não refazer trabalho volumoso no supervisor,nãoreconsultar/reiniciarjob,semmanutençãolocalWorker.
