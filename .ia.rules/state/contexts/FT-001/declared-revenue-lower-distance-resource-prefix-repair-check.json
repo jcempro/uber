@@ -1,0 +1,10 @@
+{
+  "unit": "FT-003.44.4b.2a.5r",
+  "previousJob": "66e8e2b7-65dd-4ed8-af13-c47a4292141d",
+  "beforeSha256": "898c6b4627c501c9f02101a581a34a9805ea6e7f1bbfc4abfa839a835eeda6a9",
+  "afterSha256": "27133eb9a6e2f8f10ec4025f42a49aea7472c020ffe1096be55c65399e523d04",
+  "newScaffold": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-resource.postimage.skeleton",
+  "testUnchanged": true,
+  "testSha256": "7b743639300d96d564a4b02d8407e97f80f01558d86ac8314bba9c5ac047ccb5",
+  "protectedFiles": 130
+}

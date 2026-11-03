@@ -3,7 +3,7 @@
   "unit": "FT-003.44.4b.2a.5",
   "target": "src/domain/declared-revenue-lower-distance.test.ts",
   "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
-  "scaffold": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-tests.scaffold.skeleton",
+  "scaffold": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-resource.postimage.skeleton",
   "baselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
   "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
   "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
