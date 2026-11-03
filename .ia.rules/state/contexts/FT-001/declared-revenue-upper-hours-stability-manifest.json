@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2d",
+  "prefix": "declared-revenue-upper-hours-stability",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability-unit.md",
+  "target": "src/domain/declared-revenue-upper-hours.test.ts",
+  "beforeSha256": "1bc3784067bcdbbc3a5f2ad4924fe8851f94d395a718b204acd11e855aa90bb6",
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability.test.skeleton",
+  "testSha256": "a2538e2dca1783c44a6654168739caed1e77032d535a39c4c2c6ee9e2863e0fa",
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+      "cases": 8
+    },
+    {
+      "title": "preserva falha anterior do teto em distância antes de acessar o LINK",
+      "cases": 4
+    },
+    {
+      "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+      "cases": 2
+    },
+    {
+      "title": "preserva snapshots superiores e evita leitura de máximo unbounded",
+      "cases": 5
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    "src/domain/declared-revenue-upper-hours.ts": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+    "src/domain/declared-revenue-upper-distance.test.ts": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+    ".ia.rules/state/contexts/FT-001/upper-hours-test-unit.mjs": "20dc442650b03599c8554790d38889b16bb2e7baa95cb21a25fadd1e36ff7807",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds.test.skeleton": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds-unit.md": "9dd4e68a78dca9e8fbf1f2653fb8bd8b5787b3ce7889082eafea247b86068e37",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json": "23af894229bd864844819a2e71f0945d04fb295f05e33eae3916226f3e729524",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency-unit.md": "77f744e20e673472cb586f83088e655ea497d632d76428ad13254bc3752fffd3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency.test.skeleton": "420d643b1aab31ea5e712911856eaed07c0720e46cc4390f89c19121e3f471a4",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds-manifest.json": "cebf2c3ba0768efadf45499b50b05877e2dbe87fb942f6721ed6f36e1d70527b",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-dependency-unit.md": "a1634045ea3685bdb31b772b86aa80e926d8a6e6d934ca6bdd8ed9998eb8a4b0",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-dependency.test.skeleton": "cca0c2c970d8bab3f13d59fd5f72d6222011aedbece509f8b871c65b14cf43b9",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency-manifest.json": "7687dc7d166120e7ad04464d70b4a717e0bba330fa014c20da8b6941b46ecea3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency.append.skeleton": "3091d794c1051b3162443846085e9a1e25a0d13008a2d8d87329ccf534882a61",
+    "src/domain/declared-revenue-lower-hours.test.ts": "6f168e4c91fd58dce4328fc6fb4cfd080095e7de31c59f447f3111596ce70112",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-budget-resource-unit.md": "2cfbd4528bea99a971c6a4b1beee6ca07437e6fff7feff201ccf55b4b8bde526",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-budget-resource.test.skeleton": "1bc3784067bcdbbc3a5f2ad4924fe8851f94d395a718b204acd11e855aa90bb6",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-dependency-manifest.json": "bf9cfad8a8226a2f72bf8616fdf5a34f02423ee6be59791fdc89dc1ee4e4b385",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-budget-resource.append.skeleton": "85468eaa52dc14e3b010d0fab8953899edf2ee3907c4f54524928e6e54d89f27",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability-unit.md": "5bf5d1e93214b5a1d91919cf1a2047f57c23d3133ca98b2fd9a0f43197c7ae74",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability.test.skeleton": "a2538e2dca1783c44a6654168739caed1e77032d535a39c4c2c6ee9e2863e0fa",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-budget-resource-manifest.json": "675f0b8a7d761b9993a5f100f7ef902feb8b4df1952dca0ac42eeb56dad78531",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-stability.append.skeleton": "faff043d55ea945effc0f0c882bd0fc0ae554f7fc44aac35c8276c9996ee07dd"
+  },
+  "replacements": [
+    {
+      "from": "preserva entradas e snapshots de horas com JSON determinístico",
+      "to": "preserva snapshots superiores e evita leitura de máximo unbounded",
+      "count": 1
+    },
+    {
+      "from": "const lower:RevenueLower=mode==='zero'?{case:'all-positive',minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:'0',denominator:'1'},minimumAttained:false}:{case:'minimum',minimumCreditedRevenue:amount,infimumCreditedRevenue:amount,minimumAttained:true};",
+      "to": "const lower:RevenueUpper['lower']={case:'all-positive',minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:'0',denominator:'1'},minimumAttained:false};\n  const upper:RevenueUpper=mode==='zero'?{case:'unbounded',lower,maximumCreditedRevenue:null,maximumAttained:false}:{case:'bounded',lower,maximumCreditedRevenue:amount,maximumAttained:true};",
+      "count": 1
+    },
+    {
+      "from": "'minimum'",
+      "to": "'finite'",
+      "count": 2
+    },
+    {
+      "from": "'zero'",
+      "to": "'unbounded'",
+      "count": 3
+    },
+    {
+      "from": "mode==='resource'?parameters.map",
+      "to": "(mode==='resource'||mode==='unbounded')?parameters.map",
+      "count": 1
+    },
+    {
+      "from": "const distance=projectDeclaredRevenueLowerDistance(lower,link,limits);",
+      "to": "const produced=projectDeclaredRevenueUpperDistance(upper,link,limits);\n  let maximumReads=0;const distance=new Proxy(produced,{get(target,key,receiver){if(key==='maximumTotalDistance')maximumReads++;return Reflect.get(target,key,receiver);}});",
+      "count": 1
+    },
+    {
+      "from": "mode==='budget'?0:mode==='resource'?1:64",
+      "to": "mode==='budget'?0:(mode==='resource'||mode==='unbounded')?1:64",
+      "count": 1
+    },
+    {
+      "from": "{lower,link,distance,policy}",
+      "to": "{upper,link,distance,policy}",
+      "count": 2
+    },
+    {
+      "from": "const before=JSON.stringify({upper,link,distance,policy});",
+      "to": "const before=JSON.stringify({upper,link,distance,policy});maximumReads=0;",
+      "count": 1
+    },
+    {
+      "from": "projectDeclaredRevenueLowerHours",
+      "to": "projectDeclaredRevenueUpperHours",
+      "count": 3
+    },
+    {
+      "from": "expect(first).toStrictEqual(second);",
+      "to": "if(mode==='unbounded'){expect(maximumReads).toBe(0);expect(first.upperBound).toBe('unbounded');expect(first.calculation).toBeNull();}\n  expect(first).toStrictEqual(second);",
+      "count": 1
+    },
+    {
+      "from": "first.sourceDistance.sourceLower).toBe(lower)",
+      "to": "first.sourceDistance.sourceUpper).toBe(upper)",
+      "count": 1
+    },
+    {
+      "from": "[first.minimumCalculation,first.infimumCalculation]",
+      "to": "[first.calculation]",
+      "count": 1
+    }
+  ],
+  "limits": "UpperHours7its24casos/snapshots5estadosJSONrefsownedfreezes/ownedexcluiSourceDistance/unboundedMaximumReads0antesJSON;580históricosnão rerodados/coerênciaexternacustossolverFTglobalpendentes."
+}

@@ -1,0 +1,7 @@
+# FT-003.44.4e.2d — estabilidade e ausência de leitura de máximo unbounded
+
+Append1it5casos preservando6its19aceitos1bc37840/5b3c87b. TransporLowerHoursstabilityfragmentcontidonoteste6f168aceito:minimum→finite/zero→unbounded/produtorUpperK/sourceUpperref/calcsingular. Estadosfinite,unbounded,time-dependency,ownbudget,ownresource. Unboundedt8 comconsumermaxDigits1 permanececonditional/unbounded/calcnulo;Proxyoriginal conta maximumTotalDistanceReads0somente nas duas chamadas consumidoras,reset apósJSONinputantes e assertantesJSONoutputs. Prova ausência de leitura desse campo,não spy universal daAPIprodutos.
+
+Duaschamadas iguaisantesmutação/JSONroundtrip/JSONinputsinalterado/statuscodesporestado/sourceDistanceref/sourceUpperref/ownedrootunitsdepscalcvalorfreeze/amountpolicyunfrozen. Ownedexclui sourceDistance;apósamount99/policy2/32ownedestável,semnovachamada. Referências-fonte não são snapshots;amountunbounded não anexadoàentrada,semclaimalias. Somente entradas canônicas produzidasnativamente.
+
+Total7its24casos,cap22000segmenteantesjobseexceder. Driver20dc/baseline136/580históricosnão rerodados. PreflightvirtualtypeSEMefeitos;apply_upper_hours_stability_test→verify_upper_hours_stability_test/oficiaistiposlint+somenteUpperHours/nativeJSON/136pins,command_sequenceSEM inferência/expect_changestrue/requiredtest/commit supervisor. Apósaceite agregar580+7=587conhecidos/74testfiles/137pinsSEMfreshfullsuite. Coerênciaexternacustossolver/FTglobalpendentes. Sem rede/manutençãoWorker/GitWorker.
