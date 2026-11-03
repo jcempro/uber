@@ -1,0 +1,9 @@
+# FT-003.44.4b.2a.2 — completar cobertura de mínimos
+
+Sequência determinística SEM inferência:apply_lower_minimum_coverage→verify_lower_minimum_coverage. Reutilizar o corpo smoke aceito1fef087a;somente transformações exatas enumeradas,sem reescrita livre. Parametrizar em loop local os2casos independentes:receita15/1→distância12/1;receita3/2→distância6/5,sob parâmetrofixture r=5/4. Fonte:contrato B/r da unidade44.4b.1 e mínimo canônico LinearMarginSolution(e9149bbe);oráculo não vem do projetor. Metadados ROOT/not-evaluated efixturecanônica atuaispreservados.
+
+Mudanças preparadas:doisliteraisdeinput→fixture.revenue;quatroexpectativas12/1→fixture.distance;loop2casosliteral;asserções de linkparameters-checked/escopomatched/revenuepositive;guardconditional e guardminimumCalculationnull antes.value;refs valores→nativevalues;rootObject.isFrozen. Não congelarinputs/nãoalterarprodução/não mudar mínimos parazero. Primeirocaso continua12 e segundoé6/5(3/2×4/5). Todos os campos e diagnósticos anteriores mantidos. Tabela e outputparametrizados não são expectedgeradospelaimplementação.
+
+Apply exigehashpreimage1fef087a/anchors com contagens fixas/sha pós/precondições/recibo;idempotência só com recibo. Verifyconfere fonte pós exata e130pins/scripts oficiais tipos/lint+app:testSOMENTE alvo1it2casos;reportJSONabsoluto/guardnull já reparados e verificadosa443. Novaexecuçãojustificadaporasserçõesnovas,nãorepetiçãoporprecaução. Sematualizar559históricosnemdeclaração de suíteglobal. expect_changestrue/requiredsrc/domain/declared-revenue-lower-distance.test.ts/commit supervisor.
+
+Contexto zero inferência;doiscomandos preparados. Normas lidas pelos scripts antes efeitos. Allpositive/partialtime/resource/dependências/budget/imutabilidadecompleta/horas/upper/contextos/solver/globalcontinuampendentes. Não reconsultar/reexecutarjobsanteriores nem editarlocalWorker/rede/GitWorker.
