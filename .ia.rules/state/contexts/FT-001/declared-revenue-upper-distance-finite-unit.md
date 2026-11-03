@@ -1,0 +1,9 @@
+# FT-003.44.4c.2a — primeiro teste Upper finito
+
+Sequência determinísticaSEM inferência:apply_upper_finite_test→verify_upper_finite_test. ReutilizarporASTprimeiroitLower33a/fixturecanônica,adaptando input/saídaparaUpper SEMreescritalivre. 2oráculosindependentesBmax/r sob r=5/4:15/1→12/1 e3/2→6/5. InputUppercanonicalbounded:maxattainedtrue/lowerallpositiveinf0minnullfalse;Bmaxpositivoassegura intervalonãovazio. NãoéJSONarbitrário nemprova decustos/contextos/horas.
+
+ConferirLINKchecked/scopematched/rpositive;ROOTconditional/upperBoundfinite/maxExact/maximumAttainedtrue/calculationready+valuealias/depsnull/sourceUpper/linkrefs/ROOTmetadataupper-only/not-evaluated/unidades/frozenroot/upperinputnotfrozen. Guard finite antesdecalculation.value. Primeiroloweritantesindependentee531filelowerpinnedenãoalterados. RetirarimportsLower/aritméticabudgetinutilizadosnoprefixo,nãoadicionarhelperproduto.
+
+Targetnovo src/domain/declared-revenue-upper-distance.test.ts;baseline132=131loweraceitos+Upper549,todosprotegidos. Driverdecriação/appendnovo estritamenteparaUppertest(estendeadaptadoresanteriores,semalterarprotocolos/arquivosLowerpinados). Preconditiontargetausente/sha pós/recibo/idempotênciaexata;verifytiposlint+app:testSOMENTE1it2casos/reportABSguardnull/títulos/hashpost. expect_changestrue/requiredUppertest/commit supervisor. Normasantesefeitos/semrede/exploração/GitWorker/localWorker.
+
+566conhecidosdisjuntosanterioresnãorerodados;novo1testesóestecaminhodeUpper. Unbounded/partialtime/deps/budget/recurso/imutabilidadeUpperseguempendentes,assimcomohoras/custos/contextossolver/FTglobal. Não reconsultar7c/cbf/a777anteriores.
