@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2c",
+  "testSha256": "e9e2f1c9dbbf1826d190a5c593fc398615bb444c4aca4cef7e6bede5f63cf275",
+  "beforeSha256": "0d7887a222aa2b3140639cdfd4d645f1f83dad609b1c02c7854031c14f991c78",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "projeta limites superiores mesmo com tempo ausente",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar teto",
+      "cases": 8
+    }
+  ],
+  "protectedFiles": 132
+}

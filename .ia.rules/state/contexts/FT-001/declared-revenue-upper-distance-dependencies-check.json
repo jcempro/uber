@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2c",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "sourceSha256": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+  "testPath": "src/domain/declared-revenue-upper-distance.test.ts",
+  "testSha256": "e9e2f1c9dbbf1826d190a5c593fc398615bb444c4aca4cef7e6bede5f63cf275",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-upper-distance.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-upper-distance-dependencies.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-upper-distance-dependencies.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 4,
+    "passed": 4,
+    "caseCount": 14,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte teto finito com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+        "cases": 2
+      },
+      {
+        "title": "projeta limites superiores mesmo com tempo ausente",
+        "cases": 2
+      },
+      {
+        "title": "preserva dependências do vínculo sem materializar teto",
+        "cases": 8
+      }
+    ],
+    "reportSha256": "fdc4f528516a255c095448e915fb07537691c7215b6d6f4828d0dd642df9d430"
+  },
+  "protectedFiles": 132,
+  "priorAcceptedTests": 566,
+  "priorSuiteRerun": false,
+  "limits": "Upper4its14casosfinito/unbounded/partialtime/deps;566históricosnão rerodados/budget,recurso,imutabilidadecompletaUpper/horascustoscontextossolverFTglobalpendentes."
+}
