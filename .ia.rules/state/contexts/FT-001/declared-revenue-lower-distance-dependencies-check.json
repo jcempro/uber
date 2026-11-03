@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.2c",
+  "testPath": "src/domain/declared-revenue-lower-distance.test.ts",
+  "testSha256": "4ea4a9deea73fe5bd95ff4e10548479a370d9c3322b02308d5fbddbd1d3c5fb7",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-distance.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-distance-dependencies.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-distance-dependencies.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "scope": "single-new-file",
+    "total": 6,
+    "passed": 6,
+    "caseCount": 15,
+    "failed": 0,
+    "pending": 0,
+    "titles": [
+      "converte minimo atingido com oraculos racionais independentes",
+      "preserva infimo zero sem inventar minimo",
+      "converte receita mesmo com tempo ausente",
+      "na falha do infimo preserva diagnostico sem calcular minimo",
+      "rejeita orçamento inválido antes de acessar limite inferior",
+      "preserva dependências do vínculo sem materializar receita"
+    ],
+    "reportSha256": "be10a009a1889233ed3f9641c904281a31a1947c9b464591bbe6f8db60e0130b"
+  },
+  "protectedFiles": 130,
+  "priorAcceptedTests": 559,
+  "priorSuiteRerun": false,
+  "limits": "Somente6its15casos(core+budget+deps);LINKbudgetnãoinstrumentado;outrosgrupospendentes;dependências/budget/imutabilidade/global pendentes."
+}
