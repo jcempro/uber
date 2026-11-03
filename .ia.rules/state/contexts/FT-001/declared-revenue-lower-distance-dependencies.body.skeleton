@@ -1,0 +1,39 @@
+  it('preserva dependências do vínculo sem materializar receita',()=>{
+    const globalParameters=parameters.map((p):NumericParameter=>({...p,provenance:{...p.provenance,scope:{kind:'global'}}}));
+    const zeroRevenue=parameters.map((p):NumericParameter=>p.id==='r'?{...p,input:{status:'provided',value:'0'}}:p);
+    type Case={id:string;link:ReturnType<typeof resolveDeclaredProportionalDistanceLink>;native:object;deps:readonly string[]};
+    const cases:readonly Case[]=[
+      {id:'invalid-link',link:resolveDeclaredProportionalDistanceLink(null,parameters,limits,context),native:{status:'unavailable',code:'invalid-link'},deps:['link']},
+      {id:'producer-budget-only',link:resolveDeclaredProportionalDistanceLink(declaration,parameters,{maxInputLength:0,maxDigits:64},context),native:{status:'unavailable',code:'invalid-budget'},deps:['link']},
+      {id:'scope-outside-only',link:resolveDeclaredProportionalDistanceLink(declaration,globalParameters,limits,{vehicleId:'other',scenarioId:'s'}),native:{status:'partial',scopeMatch:{status:'outside-scope'},revenue:{status:'positive'}},deps:['link-scope']},
+      {id:'scope-context-missing',link:resolveDeclaredProportionalDistanceLink(declaration,globalParameters,limits),native:{status:'partial',scopeMatch:{status:'unavailable',code:'missing-context-id'},revenue:{status:'positive'}},deps:['link-scope']},
+      {id:'revenue-missing',link:resolveDeclaredProportionalDistanceLink(declaration,parameters.filter(p=>p.id!=='r'),limits,context),native:{status:'partial',scopeMatch:{status:'scope-matched'},revenue:{status:'unavailable'},time:{status:'positive'}},deps:['credited-revenue-rate']},
+      {id:'revenue-zero',link:resolveDeclaredProportionalDistanceLink(declaration,zeroRevenue,limits,context),native:{status:'partial',scopeMatch:{status:'scope-matched'},revenue:{status:'unavailable',code:'non-positive'}},deps:['credited-revenue-rate']},
+      {id:'outside-and-revenue-missing',link:resolveDeclaredProportionalDistanceLink(declaration,globalParameters.filter(p=>p.id!=='r'),limits,{vehicleId:'other',scenarioId:'s'}),native:{status:'partial',scopeMatch:{status:'outside-scope'},revenue:{status:'unavailable'}},deps:['link-scope','credited-revenue-rate']},
+      {id:'revenue-and-time-missing',link:resolveDeclaredProportionalDistanceLink(declaration,[],limits,context),native:{status:'partial',scopeMatch:{status:'scope-matched'},revenue:{status:'unavailable'},time:{status:'unavailable'}},deps:['credited-revenue-rate']},
+    ];
+    for(const fixture of cases){
+      expect(fixture.link,fixture.id).toMatchObject(fixture.native);
+      const before=JSON.stringify(fixture.link);
+      let reads=0;
+      const lower:RevenueLower={
+        get case():'minimum'{reads++;return 'minimum';},
+        get minimumCreditedRevenue(){reads++;return {numerator:'9',denominator:'1'};},
+        get infimumCreditedRevenue(){reads++;return {numerator:'9',denominator:'1'};},
+        get minimumAttained():true{reads++;return true;},
+      };
+      const result=projectDeclaredRevenueLowerDistance(lower,fixture.link,limits);
+      expect(reads,fixture.id).toBe(0);
+      expect(result,fixture.id).toMatchObject({status:'unavailable',code:'dependency-unavailable',dependencies:fixture.deps,minimumTotalDistance:null,infimumTotalDistance:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
+      if(result.status!=='unavailable')throw Error('Dependências pendentes não deveriam permitir cálculo.');
+      expect(result.reason.trim().length,fixture.id).toBeGreaterThan(0);
+      expect(result.dependencies,fixture.id).toStrictEqual(fixture.deps);
+      expect(Object.isFrozen(result),fixture.id).toBe(true);
+      expect(Object.isFrozen(result.dependencies),fixture.id).toBe(true);
+      expect(result.sourceLower,fixture.id).toBe(lower);
+      expect(result.link,fixture.id).toBe(fixture.link);
+      expect(Object.isFrozen(lower),fixture.id).toBe(false);
+      expect(JSON.stringify(fixture.link),fixture.id).toBe(before);
+      expect(result).toMatchObject({kind:'projection',boundKind:'lower-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',units:{sourceLower:'BRL',minimumTotalDistance:'km',infimumTotalDistance:'km'}});
+    }
+  });

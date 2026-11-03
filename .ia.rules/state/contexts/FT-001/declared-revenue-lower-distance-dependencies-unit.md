@@ -1,0 +1,9 @@
+# FT-003.44.4b.2c — dependências e escopo do vínculo
+
+Sequência determinísticaSEM inferência:apply_lower_dependencies→verify_lower_dependencies. Append1it com8vetores literais independentes. Origens:contrato44.4b.1etapa2(depslink/escopo/r,semtempoparaB/r);fixturescanônicas scope97c130e link5986bd(escopo literal/global e produtorbudgetindisponível). Não gerar expectedpelaimplementação. Dadosdeentrada usamresolvercanônico,sem mock/fabricar statuses.
+
+Vetores(expecteddeps):linknull['link'];resolverbudgetinválido masprojetorbudgetválido['link'];declscopefora+coefglobaisrpositivo['link-scope'];declscopefaltacontexto+coefglobaisrpositivo['link-scope'];rmissing['credited-revenue-rate'];rzero(canoncoefnon-positive)['credited-revenue-rate'];scopefora+rmissing['link-scope','credited-revenue-rate']nessaordem;retmissingcomscopeválido['credited-revenue-rate']SEMincluirt. Conferirprecondiçõesnativasroot/scope/r/time/codepeloobjeto literal de cadavetor.
+
+Para cada:Lower minimum9comgetterscanônicoscontados,leituras0(não materializar receita/aritiméticacomdependênciapendente);ROOTunavailable/dependency-unavailable/depsarrayliteralordenada,frozenROOT+deps,reasonsnãovazias/KsattainedcalcsNULL/metadadosnot-evaluated;sourceLower/linkmesmasrefs/lowernãofrozen/snapshotlinkinalterado. Não confundir budgetinválido do produtor com budgetpróprio;ownbudgeté256/64em todos. Semmínimozero/impossibilidaderealporlacuna.
+
+Apply:hashb8a30b6f/EOFúnico/postsha/recibo;preservar5itsanterioresbytes/pins130/produção69. Verifyoficiaistiposlint+app:testSOMENTE6its15casos(0failedpending),reportABSguardnull/sha/títulos. expect_changestrue/requiredtest/commit supervisor. Normasantesefeitos;semrede/exploração/GitWorker/localWorker. 559históricosnão rerodados/semagregadofresco. Imutabilidadecompleta/horasuppercontextossolver/FTglobalpendentes;budgettoLINKnãoinstrumentadoe falhamínimoisoladanãoprovocada permanecemlimitações.
