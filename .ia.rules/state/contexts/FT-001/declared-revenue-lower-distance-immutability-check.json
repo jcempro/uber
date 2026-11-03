@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.2d",
+  "testPath": "src/domain/declared-revenue-lower-distance.test.ts",
+  "testSha256": "33a2afe5fbb736b01ded438c9aa86c2aa0a970eb85afb45e1f1e1f73f8d020f1",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-distance.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-distance-immutability.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-distance-immutability.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "scope": "single-new-file",
+    "total": 7,
+    "passed": 7,
+    "caseCount": 20,
+    "failed": 0,
+    "pending": 0,
+    "titles": [
+      "converte minimo atingido com oraculos racionais independentes",
+      "preserva infimo zero sem inventar minimo",
+      "converte receita mesmo com tempo ausente",
+      "na falha do infimo preserva diagnostico sem calcular minimo",
+      "rejeita orçamento inválido antes de acessar limite inferior",
+      "preserva dependências do vínculo sem materializar receita",
+      "preserva entradas e snapshots calculados com JSON determinístico"
+    ],
+    "reportSha256": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032"
+  },
+  "protectedFiles": 130,
+  "priorAcceptedTests": 559,
+  "priorSuiteRerun": false,
+  "limits": "Somente7its20casos(core+budget+deps+imutabilidade);LINKbudgetnãoinstrumentado;horasuppercontextossolverpendentes;dependências/budget/imutabilidade/global pendentes."
+}

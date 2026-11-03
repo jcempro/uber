@@ -1,0 +1,5 @@
+# Revisãof5ad1cea
+
+UMAconsulta/COMPLETEDcommand_sequenceSEM inferência;applyverify0/diff/hash33a2afe5. 5vetorescomexpectedstatuscodes independentes(minimum/allpositive/dependency/budget/resource),duaschamadasdeterminísticas/JSONequivalente/roundtripantesmutação/inputsnapshotestável. ROOTunitsdeps/nativecalcsreadyvaluesfrozen;lower/amount/policynotfrozen;refs originais. FingerprintOWNEDestávelpósalteraramountepolicyexcluisourceLower(aliasoriginal)/link;nenhumdeepfreezeinputouatribuiçãoindevidadofreezeLINKupstream. Typeslinttest0/7its20casos/JSON080e9599/pins130/fonte69intacta. Q8S10revision1registrada. 559históricosnão rerodados/semagregado566fresco.
+
+Git terminal/live iguais mainahead72/HEAD20a1452532097d85a5ac11390c3e11fc7ee29edd;3M(test+2checkpoints supervisor)+2novosrecibos. NenhumcommitWorker;commitimediato supervisor. Módulomatemáticolower-onlyB/r pronto para aceite agregado,semalegarcoerênciacontextos/horas/upper/custos/ótimo/FTglobal. Limitações:LINKbudgetnãoinstrumentado,falhamínimoisoladanãoprovocada. Texto genérico legado ao fim de check.limits não substitui esta cobertura examinada;agregado deve nomear claramente grupos aceitos e pendências reais.
