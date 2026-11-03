@@ -1,0 +1,11 @@
+{
+  "unit": "FT-003.44.4b.2a.1r.1",
+  "previousJob": "e4669cab-0a26-4d8d-a409-a2b9c0861d68",
+  "controllerBefore": "a43a824705defb836a1384f77bfec1bb34c953b5207762c256f53df1070ab9fa",
+  "controllerAfter": "b24698dcf4dac71ca7a970d9f0cd5776e166a9f9eb1f63b147d7ece03a520bcf",
+  "manifestBefore": "3ee3dd987de258237d9d8ac7980287ebac0ab151d03bce2f89761a5b3e2e9ac6",
+  "manifestAfter": "4fbac15989c7d28f724fcfb3d49763250dee48ac083caec6d11b7417eb6d4b5b",
+  "nativeArchive": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-report-reconcile-native-report.json",
+  "nativeSha256": "96a13a46665c8b33ab2b78fb1caf31f71bec148a325fe06ba3d4d87c6a978144",
+  "testsReexecuted": false
+}

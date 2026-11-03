@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.2a.1r.1",
+  "previousJob": "e4669cab-0a26-4d8d-a409-a2b9c0861d68",
+  "previousVerificationExit": 1,
+  "testSha256": "1fef087a71387b1e2a0645986ba12a1862ffc5df1b5ceaa53372ae7588daa2cc",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "tests": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "caseCount": 1,
+    "scope": "single-file-smoke",
+    "title": "converte minimo atingido com oraculos racionais independentes",
+    "reportSha256": "96a13a46665c8b33ab2b78fb1caf31f71bec148a325fe06ba3d4d87c6a978144"
+  },
+  "commandsPreviouslyCompleted": {
+    "types": 0,
+    "lint": 0,
+    "tests": 0,
+    "evidence": "Fluxo do controlador original pinado atingiu parse do relatório após cada subprocesso0; não stdout novo."
+  },
+  "nativeArchive": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-report-reconcile-native-report.json",
+  "controllerSha256": "b24698dcf4dac71ca7a970d9f0cd5776e166a9f9eb1f63b147d7ece03a520bcf",
+  "manifestSha256": "4fbac15989c7d28f724fcfb3d49763250dee48ac083caec6d11b7417eb6d4b5b",
+  "protectedFiles": 130,
+  "testsReexecuted": false,
+  "priorSuiteRerun": false,
+  "priorAcceptedTests": 559,
+  "limits": "Somente1caso15→12;frac/ref/freeze/assertlink/outrosgrupos/global pendentes."
+}
