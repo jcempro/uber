@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.3",
+  "sourceCommit": "ee827cf9ed095dc3fa7f8e71e21269525321c730",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-aggregate-unit.md",
+  "oldBaselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-baseline.json",
+  "oldReportPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-check.json",
+  "sourceBaselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json",
+  "newCheckPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability-check.json",
+  "newVitestPath": ".cache/declared-revenue-upper-hours-stability.json",
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "testPath": "src/domain/declared-revenue-upper-hours.test.ts",
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+      "cases": 8
+    },
+    {
+      "title": "preserva falha anterior do teto em distância antes de acessar o LINK",
+      "cases": 4
+    },
+    {
+      "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+      "cases": 2
+    },
+    {
+      "title": "preserva snapshots superiores e evita leitura de máximo unbounded",
+      "cases": 5
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-aggregate-baseline.json",
+  "reportPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-aggregate-check.json",
+  "pins": {
+    "AGENTS.md": "d8e94f943d916af502a5e7f20810420dce6d5efb3b3bc233dfd8187fa71b18e5",
+    ".ia.rules/core/authority.md": "1e376c1931c48cade6da4612264df5501e1199bce1724da793baefca9c5138b6",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-aggregate-unit.md": "0ed34331bf6d3eeb646cf775b4c51360669c6efcd50a52868228671cdf6f6f03",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-baseline.json": "86f877cd452e765524d11be41bfbf90658e440b6baff58f6597e8000f0283e42",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-check.json": "06da7190afa97eb65ef9e5085ae85269eced8208b7cf24a897b072b387fa04fa",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json": "23af894229bd864844819a2e71f0945d04fb295f05e33eae3916226f3e729524",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability-check.json": "cbefdb049130a6b207d64e93914610f06a526a9741a016548bd52879d072642a",
+    ".cache/declared-revenue-upper-hours-stability.json": "a7646f2bfbb15206cedcdb612f0f0676990ee5b7ac6f4213bc4813fb1570226e",
+    "src/domain/declared-revenue-upper-hours.ts": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+    "src/domain/declared-revenue-upper-hours.test.ts": "a2538e2dca1783c44a6654168739caed1e77032d535a39c4c2c6ee9e2863e0fa",
+    ".cache/declared-distance-projection-immutability-tests-tests.json": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507",
+    ".cache/declared-revenue-lower-distance-immutability.json": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032",
+    ".cache/declared-revenue-upper-distance-stability.json": "e0a81c2971dcd9fc937a63f551c9a8e24deada0804d431ac65ff92707492c917",
+    ".cache/declared-revenue-lower-hours-stability.json": "c68cc9589173b90eec7a1dc4858bd772332785577c827d5576c266396fa26757",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-stability-review.md": "c2b5012a1e32d0d68e5a8daa7a682de597115df5b8e12a64be8fb3aca497a6f1",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-review.md": "180c27eeb68d5c0c6435af0d143f8732dff01a53a1c93c77f4d8afbb738fe1d4",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "node_modules/typescript/lib/typescript.js": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "limits": "587 testes conhecidos por partições persistidas559+7LowerK+7UpperK+7LowerHours+7UpperHours;nenhumaexecuçãointegralnova.UpperHours7its24casoscanônicosaceitos/SourceDistanceref/maximumReadsprovasócampo/coerênciaexternacustossolverFTglobalpendentes."
+}
