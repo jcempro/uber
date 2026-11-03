@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.1",
+  "targetPath": "src/domain/declared-revenue-upper-distance.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-unit.md",
+  "preludePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance.prelude.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-unit.md": "9019ec04d1c3e4dacb7c02bbb5c9ffe3b5799900f185bf5255c63a9d50bb761d",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance.prelude.skeleton": "3ffc83075c78251a921fa73e6d77e72c87918246c9a826fbda213fdb657885f3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json": "75bde2028c10de13f673e8d44a841be3508fe27bdfee7a59058225bd195c1d95",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  }
+}
