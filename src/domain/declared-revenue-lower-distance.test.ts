@@ -160,4 +160,44 @@ describe('Limite inferior de receita em distancia',()=>{
     expect(Object.isFrozen(lower)).toBe(false);
     expect(result.infimumTotalDistance).toBe(result.infimumCalculation.value);
   });
+  it("converte receita mesmo com tempo ausente",()=>{
+    const lower:RevenueLower={
+      case:"minimum",
+      minimumCreditedRevenue:{numerator:"15",denominator:"1"},
+      infimumCreditedRevenue:{numerator:"15",denominator:"1"},
+      minimumAttained:true
+    };
+    const parametersWithoutT=parameters.filter(p=>p.id!=='t');
+    const link=resolveDeclaredProportionalDistanceLink(declaration,parametersWithoutT,limits,context);
+    expect(link.status).toBe("partial");
+    if(link.status!=="partial")throw new Error("expected partial link");
+    expect(link.time.status).toBe("unavailable");
+    expect(link.revenue.status).toBe("positive");
+    expect(link.scopeMatch.status).toBe("scope-matched");
+    expect(link.dependencies).toStrictEqual(["connected-time-rate"]);
+    const result=projectDeclaredRevenueLowerDistance(lower,link,limits);
+    expect(result.status).toBe("conditional");
+    if(result.status!=="conditional")throw new Error("expected conditional projection");
+    expect(result.minimumAttained).toBe(true);
+    expect(result.minimumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
+    expect(result.infimumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
+    expect(result.minimumCalculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
+    expect(result.infimumCalculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
+    expect(result.dependencies).toBeNull();
+    expect(result.sourceLower).toBe(lower);
+    expect(result.link).toBe(link);
+    expect(result).toMatchObject({
+      kind:"projection",
+      boundKind:"lower-only",
+      revenueDomain:"strictly-positive",
+      financialAdmission:"not-evaluated",physicalAdmission:"not-evaluated",
+      distanceBasis:"total-distance",
+      units:{sourceLower:"BRL",minimumTotalDistance:"km",infimumTotalDistance:"km"}
+    });
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(result.minimumCalculation).not.toBeNull();
+    if(result.minimumCalculation===null)throw new Error("expected minimum calculation");
+    expect(result.minimumTotalDistance).toBe(result.minimumCalculation.value);
+    expect(result.infimumTotalDistance).toBe(result.infimumCalculation.value);
+  });
 });

@@ -1,0 +1,5 @@
+# Revisão28fba5a0
+
+UMAconsulta/COMPLETEDcommand_sequenceSEM inferência;applyverify0. Append7737787f/diff/hash conferidos,2itsanteriorespreservadosbyteabyte. Teste removeapenas t,LINKpartial comtimeunavailable/rpositive/scopematched/deps['connected-time-rate'];ROOTprojetorconditional Kmininf12/minattainedtrue/depsnull. Oráculoindependente15÷1.25=12 sem coeficientetempo;refs sourceLower/link/nativevalues,frozenroot/ROOTnot-evaluated mantidos. Typeslinttest0/3its4casos/JSONf47e1c05/pins130/produção69de2e88intacta. Q8S10revision1 registrada após exame;559históricosnão rerodados/semagregadofresco562.
+
+Git terminal/live iguais mainahead63/HEAD63f7e08b6a286a4b55fbe63d24c1f5aba01ab241;3M(test+2checkpoints supervisor)+2novosrecibos. NenhumcommitWorker;supervisor commitimediato do aceite. Próximorecuperarquarto corpo recurso205partial,correçõescase/ROOT/maptipado/guards/calltiny/reasonnative e preservar minCalculationnull em falhainfimum;depsbudgetimmutabilidade/horasuppercontextossolverglobalcontinuampendentes.
