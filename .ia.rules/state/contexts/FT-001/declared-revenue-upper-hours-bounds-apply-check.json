@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2a",
+  "testSha256": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+  "beforeSha256": null,
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    }
+  ],
+  "protectedFiles": 136
+}

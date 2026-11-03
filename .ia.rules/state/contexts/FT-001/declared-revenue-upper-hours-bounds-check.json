@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2a",
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "sourceSha256": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+  "testPath": "src/domain/declared-revenue-upper-hours.test.ts",
+  "testSha256": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-upper-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-upper-hours-bounds.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-upper-hours-bounds.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 2,
+    "passed": 2,
+    "caseCount": 4,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte teto finito em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+        "cases": 2
+      }
+    ],
+    "reportSha256": "2541910084b364619af02dd61164358f02fb4c117318f50c450b2631581c470a"
+  },
+  "protectedFiles": 136,
+  "priorAcceptedTests": 580,
+  "priorSuiteRerun": false,
+  "limits": "UpperHours2its4casosfinito6h3/5h/unbounded2lowerscanônicos;580históricosnão rerodados/depsbudgetrecursoestabilidade/coerênciaexternacustossolverFTglobalpendentes."
+}
