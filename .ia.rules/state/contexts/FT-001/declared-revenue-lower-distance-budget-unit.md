@@ -1,0 +1,9 @@
+# FT-003.44.4b.2b — orçamento antes do limite inferior
+
+Sequência determinísticaSEM inferência:apply_lower_budget→verify_lower_budget. Reusar porAST teste canônico declarado-distance-projection.budget.test.ts(2fc9dbdc) e tabela2políticas(maxInputLength0,maxDigits0);adaptar sentinela K para RevenueLower minimum9 com gettersque retornam valorescanônicos econtamleituras. Essesgetters NÃOlançamerro:nãoconfundir lowerarbitrárioinválido comvalidação de orçamento. Inserir tabela no próprio it,guardarprefixos/corpos4itsanteriores. ImportinspectExactLimitsautorizado;scaffoldnovo=postimagepinadoincluiimport(nãorepetirfalhadeprefixo66).
+
+Oráculo independente:contratoExactLimits exigeinteirospositivosseguros;0inválido. inspectExactLimits dapolíticaplana fornece reasonnativo;projetor recebe objeto policy com gettersdosMESMOSdoisvalores,cadaqualcontador. ExigirreadsmaxInputLength=1/readsmaxDigits=1 e lowerreads=0. Isso prova capturaUMAvez e rejeição antesdelower;LINKcanônicoépreservado mas **leituras do LINK não são instrumentadas**,nãodeclararprovadessaordempor esse teste.
+
+ROOTunavailable/invalid-budget/reasonIGUALnative/nãovazia;minimumTotalDistance,infimumTotalDistance,minimumAttained,dependencies,minimumCalculation,infimumCalculationNULL;sourceLower/link referênciasoriginais/ROOTnot-evaluated/unidades/frozenroot/inputs lowerpolicynotfrozen/políticaplanainalterada. Nãofabricarzero ou inviabilidadeeconômica. Preservar produção69de2e88/130pins.
+
+Applyhash7b/anchors2(import/EOF)/postsha/recibo;verifytiposlint+app:testSOMENTEalvo5its7casos(0failedpending)/reportABSguardnull/testpostexato/títulos. Execuçãonecessáriaporasserçõesnovas;559históricosnãorerodados. expect_changestrue/requiredtest/commit supervisor. Normasantesefeitos/semrede/exploração/GitWorker/localWorker. Deps/imutabilidadecompleta/horasuppercontextossolverFTglobalpendentes;falhamínimoisoladanãoprovocada.
