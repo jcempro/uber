@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2a",
+  "prefix": "declared-revenue-upper-hours-bounds",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds-unit.md",
+  "target": "src/domain/declared-revenue-upper-hours.test.ts",
+  "beforeSha256": null,
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds.test.skeleton",
+  "testSha256": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    "src/domain/declared-revenue-upper-hours.ts": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+    "src/domain/declared-revenue-upper-distance.test.ts": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+    ".ia.rules/state/contexts/FT-001/upper-hours-test-unit.mjs": "20dc442650b03599c8554790d38889b16bb2e7baa95cb21a25fadd1e36ff7807",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds.test.skeleton": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds-unit.md": "9dd4e68a78dca9e8fbf1f2653fb8bd8b5787b3ce7889082eafea247b86068e37",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json": "23af894229bd864844819a2e71f0945d04fb295f05e33eae3916226f3e729524",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  },
+  "replacements": [
+    {
+      "from": "const result=projectDeclaredRevenueUpperDistance(upper,link,limits);",
+      "to": "const distance=projectDeclaredRevenueUpperDistance(upper,link,limits);\n expect(distance.status).toBe(\"conditional\");\n if(distance.status!==\"conditional\")throw new Error(\"expected conditional distance\");\n const result=projectDeclaredRevenueUpperHours(distance,limits);",
+      "count": 1
+    },
+    {
+      "from": "expect(result.sourceUpper).toBe(upper);",
+      "to": "expect(result.sourceDistance).toBe(distance);\n expect(result.sourceDistance.sourceUpper).toBe(upper);",
+      "count": 1
+    },
+    {
+      "from": "expect(result.link).toBe(link);",
+      "to": "expect(result.sourceDistance.link).toBe(link);",
+      "count": 1
+    },
+    {
+      "from": "expect(link.revenue.status).toBe(\"positive\");",
+      "to": "expect(link.revenue.status).toBe(\"positive\");\n expect(link.time.status).toBe(\"positive\");\n expect(link.time.value).toStrictEqual({numerator:\"1\",denominator:\"2\"});",
+      "count": 1
+    },
+    {
+      "from": "units:{sourceMaximum:\"BRL\",maximumTotalDistance:\"km\"}",
+      "to": "timeBasis:\"connected-time\",units:{sourceDistance:\"km\",maximumConnectedHours:\"h\"}",
+      "count": 1
+    },
+    {
+      "from": "distance:{numerator:\"12\",denominator:\"1\"}",
+      "to": "hours:{numerator:\"6\",denominator:\"1\"}",
+      "count": 1
+    },
+    {
+      "from": "distance:{numerator:\"6\",denominator:\"5\"}",
+      "to": "hours:{numerator:\"3\",denominator:\"5\"}",
+      "count": 1
+    },
+    {
+      "from": "fixture.distance",
+      "to": "fixture.hours",
+      "count": 2
+    },
+    {
+      "from": "converte teto finito com oráculos racionais independentes",
+      "to": "converte teto finito em horas com oráculos racionais independentes",
+      "count": 1
+    },
+    {
+      "from": "expect(Object.isFrozen(result)).toBe(true);",
+      "to": "expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(result.units)).toBe(true);",
+      "count": 1
+    },
+    {
+      "from": "const result=projectDeclaredRevenueUpperDistance(upper,link,limits);",
+      "to": "const distance=projectDeclaredRevenueUpperDistance(upper,link,limits);\n expect(distance.status).toBe(\"conditional\");\n if(distance.status!==\"conditional\")throw new Error(\"expected conditional distance\");\n const result=projectDeclaredRevenueUpperHours(distance,limits);",
+      "count": 1
+    },
+    {
+      "from": "expect(result.sourceUpper).toBe(upper);",
+      "to": "expect(result.sourceDistance).toBe(distance);\n expect(result.sourceDistance.sourceUpper).toBe(upper);",
+      "count": 1
+    },
+    {
+      "from": "expect(result.link).toBe(link);",
+      "to": "expect(result.sourceDistance.link).toBe(link);",
+      "count": 1
+    },
+    {
+      "from": "expect(link.revenue.status).toBe(\"positive\");",
+      "to": "expect(link.revenue.status).toBe(\"positive\");\n expect(link.time.status).toBe(\"positive\");\n expect(link.time.value).toStrictEqual({numerator:\"1\",denominator:\"2\"});",
+      "count": 1
+    },
+    {
+      "from": "units:{sourceMaximum:\"BRL\",maximumTotalDistance:\"km\"}",
+      "to": "timeBasis:\"connected-time\",units:{sourceDistance:\"km\",maximumConnectedHours:\"h\"}",
+      "count": 1
+    },
+    {
+      "from": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "to": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "count": 1
+    }
+  ],
+  "limits": "UpperHours2its4casosfinito6h3/5h/unbounded2lowerscanônicos;580históricosnão rerodados/depsbudgetrecursoestabilidade/coerênciaexternacustossolverFTglobalpendentes."
+}
