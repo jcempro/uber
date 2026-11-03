@@ -86,23 +86,35 @@ const parameters:NumericParameter[]=[
 const context={"vehicleId":"v","scenarioId":"s"};
 describe('Limite inferior de receita em distancia',()=>{
   it("converte minimo atingido com oraculos racionais independentes",()=>{
+    const cases=[{revenue:{numerator:"15",denominator:"1"},distance:{numerator:"12",denominator:"1"}},{revenue:{numerator:"3",denominator:"2"},distance:{numerator:"6",denominator:"5"}}];
+    for(const fixture of cases){
     const lower:RevenueLower={
       case:"minimum",
-      minimumCreditedRevenue:{numerator:"15",denominator:"1"},
-      infimumCreditedRevenue:{numerator:"15",denominator:"1"},
+      minimumCreditedRevenue:fixture.revenue,
+      infimumCreditedRevenue:fixture.revenue,
       minimumAttained:true
     };
     const link=resolveDeclaredProportionalDistanceLink(declaration,parameters,limits,context);
+    expect(link.status).toBe("parameters-checked");
+    if(link.status!=="parameters-checked")throw new Error("expected checked link");
+    expect(link.scopeMatch.status).toBe("scope-matched");
+    expect(link.revenue.status).toBe("positive");
     const result=projectDeclaredRevenueLowerDistance(lower,link,limits);
     expect(result.status).toBe("conditional");
+    if(result.status!=="conditional")throw new Error("expected conditional");
     expect(result.minimumAttained).toBe(true);
-    expect(result.minimumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
-    expect(result.infimumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
-    expect(result.minimumCalculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
-    expect(result.infimumCalculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
+    expect(result.minimumTotalDistance).toStrictEqual(fixture.distance);
+    expect(result.infimumTotalDistance).toStrictEqual(fixture.distance);
+    expect(result.minimumCalculation).toStrictEqual({status:"ready",value:fixture.distance});
+    expect(result.infimumCalculation).toStrictEqual({status:"ready",value:fixture.distance});
     expect(result.dependencies).toBeNull();
     expect(result.sourceLower).toBe(lower);
     expect(result.link).toBe(link);
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(result.minimumCalculation).not.toBeNull();
+    if(result.minimumCalculation===null)throw new Error("expected minimum calculation");
+    expect(result.minimumTotalDistance).toBe(result.minimumCalculation.value);
+    expect(result.infimumTotalDistance).toBe(result.infimumCalculation.value);
     expect(result).toMatchObject({
       kind:"projection",
       boundKind:"lower-only",
@@ -111,6 +123,6 @@ describe('Limite inferior de receita em distancia',()=>{
       distanceBasis:"total-distance",
       units:{sourceLower:"BRL",minimumTotalDistance:"km",infimumTotalDistance:"km"}
     });
-    if(result.status!=="conditional")throw new Error("narrowing");
+    }
   });
 });

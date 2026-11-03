@@ -1,0 +1,7 @@
+# Revisãof1215d01
+
+local_result UMAvez/COMPLETEDcommand_sequenceSEM inferência. Applyverify0;9transformaçõesexatas/teste a570f0f0/hashreal/diff conferidos. Oráculos canônicos independentes15÷(5/4)=12 e3/2÷(5/4)=6/5 na tabela literal do loop executado. Expectativas não calculadas por projetor. Asserções linkchecked/scope/rpositive,conditional,minimumAttainedtrue/depsnull,mininf valores e cálculos,references native.values/sourceLower/link,frozenroot/metadados confirmadas. Tipos/lint/testdirecionado0/1it2casos/JSONb040795c/protected130/produção69de2e88intacta. Q8S10revision1 registrada após exame. Sem suíte antiga559 rerodada nem totalfresco560.
+
+Git terminal00:03:39Z/live iguais:mainahead59/HEAD3050d72f46c74b214b4b36334a9c6e2594b91bce;3M(test+2checkpoints supervisor datados00:03:22–24antesnapshot)+2novosrecibos. Nenhum commitWorker. Supervisor assume commit imediato da cobertura aceita;não listar como Gitlimpo antes commit.
+
+Próximo recuperar segundo corpo all-positive do parcial20570841:case/ROOT/admissõescorrigidos por transformação exata,sem inventar mínimo0;adicionar como segundo it preservando primeiro byte a byte. Oráculo contrato:domínio receita estritamente positiva e rpositivo implica ínfimo0 nãoatingido,mínimonull. Novoverificador derivado reparado valida2its3casos/outputABS. Demais2corpos(time/recurso)/dependências/budget/imutabilidade completa/horasuppercontextossolver/FTglobal pendentes.
