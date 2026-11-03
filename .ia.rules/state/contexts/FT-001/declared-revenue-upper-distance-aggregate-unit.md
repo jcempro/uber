@@ -1,0 +1,5 @@
+# FT-003.44.4c.3 — consolidação Upper
+
+Compor evidências persistidas aceitas: Lower566/71testfiles/131pins mais Upper7its22casos. Conferir integridade atual, relação exata baseline Lower→Upper132→união133, relatório nativo Upper e títulos/casos AST. Aceite esperado:573conhecidos/72testfiles/133pins, três partições559+7+7, fullSuiteRerun=false. Não executar suítes, modificar fonte/testes/gate nem reconsultar jobs anteriores. Origem:commit90ab2e089572287a8f6d154931fa9b183ad5cd39; Upper ea50714a já revisado/Q8S10rev1; Lower agregado aceito d74f8dc. Oráculos e limitações permanecem nos respectivos reviews; integridade não prova verdade semântica.
+
+Executar somente aggregate_upper_distance_evidence com driver/manifest fixados por SHA; criar exclusivamente baseline e check declarados, wx/idempotência por conteúdo exato. Preflight somente lê e valida sem gerar resultado. Ler AGENTS/authority/unidade antes dos efeitos. Commit supervisor. FTglobal/coerênciaexterna/horascustos/solver continuam pendentes; refs de entrada não são snapshots. Nenhuma manutenção localWorker/rede/GitWorker.

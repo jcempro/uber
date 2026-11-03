@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.3",
+  "sourceCommit": "90ab2e089572287a8f6d154931fa9b183ad5cd39",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-unit.md",
+  "oldBaselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json",
+  "oldReportPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-check.json",
+  "sourceBaselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-baseline.json",
+  "newCheckPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability-check.json",
+  "newVitestPath": ".cache/declared-revenue-upper-distance-stability.json",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "testPath": "src/domain/declared-revenue-upper-distance.test.ts",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "projeta limites superiores mesmo com tempo ausente",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar teto",
+      "cases": 8
+    },
+    {
+      "title": "preserva diagnóstico nativo quando o teto excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento inválido antes de acessar Upper ou LINK",
+      "cases": 2
+    },
+    {
+      "title": "preserva entradas e snapshots Upper com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json",
+  "reportPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-check.json",
+  "pins": {
+    "AGENTS.md": "d8e94f943d916af502a5e7f20810420dce6d5efb3b3bc233dfd8187fa71b18e5",
+    ".ia.rules/core/authority.md": "1e376c1931c48cade6da4612264df5501e1199bce1724da793baefca9c5138b6",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-unit.md": "959be0e7cb6d569b7aa22a8a2f2ba5eb984860a64e3c302064dd071bd30204e2",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json": "75bde2028c10de13f673e8d44a841be3508fe27bdfee7a59058225bd195c1d95",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-check.json": "e0b939a16fc72a3ed72a388368db3f11757eb5bada3874cf5c45be8ad6cff065",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-baseline.json": "362b41b44c6e9c0bbded53179b383be54b68c884e50c0cf61cef7d376d4f2c1f",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability-check.json": "4429ba5991e6022148041012c832a8562ad32a6b1a3c5516e9b862d8d429064d",
+    ".cache/declared-revenue-upper-distance-stability.json": "e0a81c2971dcd9fc937a63f551c9a8e24deada0804d431ac65ff92707492c917",
+    "src/domain/declared-revenue-upper-distance.ts": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+    "src/domain/declared-revenue-upper-distance.test.ts": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+    ".cache/declared-distance-projection-immutability-tests-tests.json": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507",
+    ".cache/declared-revenue-lower-distance-immutability.json": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability-review.md": "ef52889979c92f57240581fa3503beb212e3ef6958bd90f80e9c25a2424e6428",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-review.md": "d52cad08358d7b8f0b5f88e7897dd620971fcc8b2ad33906dc79a5b7a72bf3ec",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "node_modules/typescript/lib/typescript.js": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  },
+  "limits": "573 testes conhecidos por partições persistidas559+7Lower+7Upper; nenhuma execução integral nova. Upper7its22casos canônicos aceitos. Não prova JSON arbitrário/coerênciaexterna/horascustos/solver/FTglobal."
+}
