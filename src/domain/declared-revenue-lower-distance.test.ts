@@ -5,6 +5,7 @@ import type {NumericParameter} from './model';
 import {resolveDeclaredProportionalDistanceLink} from './declared-distance-link-resolution';
 import {projectDeclaredRevenueLowerDistance,type RevenueLower} from './declared-revenue-lower-distance';
 import {calculateExactProduct} from './exact-product';
+import {inspectExactLimits} from './exact-budget';
 const limits={maxInputLength:256,maxDigits:64};
 const declaration:DeclaredProportionalDistanceLink={
   "kind": "declared-proportional-total-distance",
@@ -245,5 +246,43 @@ describe('Limite inferior de receita em distancia',()=>{
     expect(Object.isFrozen(result)).toBe(true);
     expect(Object.isFrozen(lower)).toBe(false);
     expect(Object.isFrozen(tiny)).toBe(false);
+  });
+  it("rejeita orçamento inválido antes de acessar limite inferior",()=>{
+    const cases:readonly {id:string;policy:{maxInputLength:number;maxDigits:number}}[]=[
+  {id:'invalid-input-length',policy:{maxInputLength:0,maxDigits:64}},
+  {id:'invalid-digit-budget',policy:{maxInputLength:256,maxDigits:0}},
+];
+    const link=resolveDeclaredProportionalDistanceLink(declaration,parameters,limits,context);
+    expect(link.status).toBe('parameters-checked');
+    for(const fixture of cases){
+      const before=JSON.stringify(fixture.policy);
+      const native=inspectExactLimits(fixture.policy);
+      expect(native.valid,fixture.id).toBe(false);
+      if(native.valid)throw Error('Orçamento deveria ser inválido.');
+      let reads=0;
+      const sentinel:RevenueLower={
+        get case():'minimum'{reads++;return 'minimum';},
+        get minimumCreditedRevenue(){reads++;return {numerator:'9',denominator:'1'};},
+        get infimumCreditedRevenue(){reads++;return {numerator:'9',denominator:'1'};},
+        get minimumAttained():true{reads++;return true;},
+      };
+      let lengthReads=0,digitReads=0;
+      const policy={get maxInputLength(){lengthReads++;return fixture.policy.maxInputLength;},get maxDigits(){digitReads++;return fixture.policy.maxDigits;}};
+      const result=projectDeclaredRevenueLowerDistance(sentinel,link,policy);
+      expect(reads,fixture.id).toBe(0);
+      expect(lengthReads,fixture.id).toBe(1);
+      expect(digitReads,fixture.id).toBe(1);
+      expect(result,fixture.id).toMatchObject({status:'unavailable',code:'invalid-budget',minimumTotalDistance:null,infimumTotalDistance:null,minimumAttained:null,dependencies:null,minimumCalculation:null,infimumCalculation:null});
+      if(result.status!=='unavailable')throw Error('Projeção deveria estar indisponível.');
+      expect(result.reason,fixture.id).toBe(native.reason);
+      expect(result.reason.trim().length).toBeGreaterThan(0);
+      expect(result).toMatchObject({kind:'projection',boundKind:'lower-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',units:{sourceLower:'BRL',minimumTotalDistance:'km',infimumTotalDistance:'km'}});
+      expect(result.sourceLower).toBe(sentinel);
+      expect(Object.isFrozen(result)).toBe(true);
+      expect(Object.isFrozen(policy)).toBe(false);
+      expect(Object.is(result.link,link),fixture.id).toBe(true);
+      expect(Object.isFrozen(sentinel),fixture.id).toBe(false);
+      expect(JSON.stringify(fixture.policy),fixture.id).toBe(before);
+    }
   });
 });

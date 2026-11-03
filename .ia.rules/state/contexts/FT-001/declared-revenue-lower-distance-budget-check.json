@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.2b",
+  "testPath": "src/domain/declared-revenue-lower-distance.test.ts",
+  "testSha256": "b8a30b6f1a48d424834b34b2744da270f364c76bf6b01ee60501e3a7c9d69e8a",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-distance.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-distance-budget.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-distance-budget.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "scope": "single-new-file",
+    "total": 5,
+    "passed": 5,
+    "caseCount": 7,
+    "failed": 0,
+    "pending": 0,
+    "titles": [
+      "converte minimo atingido com oraculos racionais independentes",
+      "preserva infimo zero sem inventar minimo",
+      "converte receita mesmo com tempo ausente",
+      "na falha do infimo preserva diagnostico sem calcular minimo",
+      "rejeita orçamento inválido antes de acessar limite inferior"
+    ],
+    "reportSha256": "8d56e4f82f673d9e6e772f04bcf6be1dda88bc6a71538255c955a1556ab93a8b"
+  },
+  "protectedFiles": 130,
+  "priorAcceptedTests": 559,
+  "priorSuiteRerun": false,
+  "limits": "Somente5its7casos(core+budget);LINKnãoinstrumentado;outrosgrupospendentes;dependências/budget/imutabilidade/global pendentes."
+}
