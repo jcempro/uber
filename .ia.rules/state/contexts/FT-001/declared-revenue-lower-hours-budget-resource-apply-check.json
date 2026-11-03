@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2c",
+  "testSha256": "51ddc06df39c7627ff4b64f9e796461b6e78a6351addefc91b25af43d21ff896",
+  "beforeSha256": "610a1b57a8d66ab445f904b6945c57ecfdfcf5eaeccdaebc69b3e85a8f322e2c",
+  "groups": [
+    {
+      "title": "converte mínimo em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ínfimo zero em horas sem inventar mínimo",
+      "cases": 1
+    },
+    {
+      "title": "preserva K disponível e diagnostica dependência temporal nas horas",
+      "cases": 4
+    },
+    {
+      "title": "preserva falha anterior da distância antes de acessar o LINK",
+      "cases": 4
+    },
+    {
+      "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+      "cases": 2
+    }
+  ],
+  "protectedFiles": 134
+}

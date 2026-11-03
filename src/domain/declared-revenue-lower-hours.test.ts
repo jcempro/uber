@@ -1,3 +1,5 @@
+import {calculateExactProduct} from './exact-product';
+import {inspectExactLimits} from './exact-budget';
 import {describe,expect,it} from 'vitest';
 import type {DeclaredProportionalDistanceLink} from './declared-distance-link-schema';
 import type {NumericParameter} from './model';
@@ -275,6 +277,54 @@ it('preserva falha anterior da distância antes de acessar o LINK',()=>{
   expect(result.sourceDistance.minimumCalculation).toBe(distance.minimumCalculation);
   expect(result.sourceDistance.infimumCalculation).toBe(distance.infimumCalculation);
   expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(result.dependencies)).toBe(true);
+ }
+});
+
+it('preserva diagnóstico próprio quando o produto temporal excede recursos',()=>{
+ const lower:RevenueLower={case:'minimum',minimumCreditedRevenue:{numerator:'9',denominator:'1'},infimumCreditedRevenue:{numerator:'9',denominator:'1'},minimumAttained:true};
+ const configured:NumericParameter[]=parameters.map(p=>p.id==='r'?{...p,input:{status:'provided',value:'1'}}:p.id==='t'?{...p,input:{status:'provided',value:'8'}}:p);
+ const link=resolveDeclaredProportionalDistanceLink(declaration,configured,limits,context);
+ expect(link.status).toBe('parameters-checked');
+ if(link.status!=='parameters-checked')throw new Error('expected checked temporal link');
+ expect(link.time.value).toStrictEqual({numerator:'8',denominator:'1'});
+ const distance=projectDeclaredRevenueLowerDistance(lower,link,limits);
+ expect(distance.status).toBe('conditional');
+ if(distance.status!=='conditional')throw new Error('expected available source distance');
+ expect(distance.infimumTotalDistance).toStrictEqual({numerator:'9',denominator:'1'});
+ const policy={...limits,maxDigits:1};
+ const native=calculateExactProduct('multiply',{numerator:'9',denominator:'1'},{numerator:'8',denominator:'1'},policy);
+ expect(native.status).toBe('unavailable');
+ if(native.status!=='unavailable')throw new Error('expected native temporal resource failure');
+ expect(native.code).toBe('resource-budget');expect(native.reason.length).toBeGreaterThan(0);
+ const result=projectDeclaredRevenueLowerHours(distance,policy);
+ expect(result.status).toBe('unavailable');
+ if(result.status!=='unavailable')throw new Error('expected unavailable hours calculation');
+ expect(result.code).toBe('calculation-unavailable');expect(result.reason).toBe(native.reason);
+ expect(result.infimumCalculation).toStrictEqual(native);expect(result.minimumCalculation).toBeNull();
+ expect(result.minimumConnectedHours).toBeNull();expect(result.infimumConnectedHours).toBeNull();expect(result.minimumAttained).toBeNull();expect(result.dependencies).toBeNull();
+ expect(result.sourceDistance).toBe(distance);expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(policy)).toBe(false);
+});
+it('rejeita orçamento próprio antes de acessar propriedades da distância',()=>{
+ const lower:RevenueLower={case:'minimum',minimumCreditedRevenue:{numerator:'15',denominator:'1'},infimumCreditedRevenue:{numerator:'15',denominator:'1'},minimumAttained:true};
+ const link=resolveDeclaredProportionalDistanceLink(declaration,parameters,limits,context);
+ const distance=projectDeclaredRevenueLowerDistance(lower,link,limits);
+ expect(distance.status).toBe('conditional');
+ const cases=[{maxInputLength:0,maxDigits:64},{maxInputLength:256,maxDigits:0}];
+ for(const fixture of cases){
+  const expected=inspectExactLimits(fixture);
+  expect(expected.valid).toBe(false);
+  if(expected.valid)throw new Error('expected invalid own budget');
+  let lengthReads=0,digitReads=0,sourceReads=0;
+  const policy={get maxInputLength(){lengthReads++;return fixture.maxInputLength;},get maxDigits(){digitReads++;return fixture.maxDigits;}};
+  const guarded=new Proxy(distance,{get(target,key,receiver){sourceReads++;return Reflect.get(target,key,receiver);}});
+  const result=projectDeclaredRevenueLowerHours(guarded,policy);
+  expect(sourceReads).toBe(0);expect(lengthReads).toBe(1);expect(digitReads).toBe(1);
+  expect(result.status).toBe('unavailable');
+  if(result.status!=='unavailable')throw new Error('expected invalid own budget result');
+  expect(result.code).toBe('invalid-budget');expect(result.reason).toBe(expected.reason);
+  expect(result.minimumConnectedHours).toBeNull();expect(result.infimumConnectedHours).toBeNull();expect(result.minimumAttained).toBeNull();
+  expect(result.minimumCalculation).toBeNull();expect(result.infimumCalculation).toBeNull();expect(result.dependencies).toBeNull();
+  expect(result.sourceDistance).toBe(guarded);expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(policy)).toBe(false);
  }
 });
 });

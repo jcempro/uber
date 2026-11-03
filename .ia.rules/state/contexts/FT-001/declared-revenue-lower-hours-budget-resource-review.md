@@ -1,0 +1,5 @@
+# Aceite FT-003.44.4d.2c
+
+3cfbebd7 recebido uma vez;command_sequenceapply0/verify0. Diff examinado:produtorKconditional9 eLINKt8 sobbudgetnormal distinguem falha própria9*8=72/maxDigits1(resource-budget) de falha anterior;horascalculation-unavailable/reasonnativo/cálculoínfimopróprioretido/mincalcnull/horasnull/depsnull/refsource. Igualdade estrutural ao cálculo nativo separado, não identidade entre chamadas. Duas políticas inválidas acessam0propriedadesSourceProxy e1vezcadacampopolicy;reasoninspectnativo/invalid-budget/nulls/ref/wrappersfreeze/policynãofreeze.
+
+Teste51ddc06d/fonte28fa2f2f;6its14casos/tiposlinttestes0/134pins/JSON41ceeef300a5285c35e8728b4ffd0d67a278d0861aa1bdfe0739f670661b8d36. Q8S10rev1 confirmado após revisão. Gitterminal/live iguais mainahead102/continueMsupervisor/testM/2novosrecibos,sem commitsWorker.573históricosnão rerodados. Falha isolada do mínimo não provocada porque mínimo=ínfimo canônico;source refs não são snapshots. Próxima unidade estabilidadeJSON/ownedfreezes5casos;FTglobalpendente.
