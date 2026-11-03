@@ -159,4 +159,60 @@ it("preserva ausência de teto em horas com os dois limites inferiores canônico
       expect(result).toMatchObject({kind:"projection",boundKind:"upper-only",revenueDomain:"strictly-positive",financialAdmission:"not-evaluated",physicalAdmission:"not-evaluated",distanceBasis:"total-distance",timeBasis:"connected-time",units:{sourceDistance:"km",maximumConnectedHours:"h"}});
     }
   });
+
+it("diagnostica dependência temporal antes de converter teto finito ou ausente",()=>{
+const lower:RevenueUpper["lower"]={case:"all-positive",minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:"0",denominator:"1"},minimumAttained:false};
+
+const configurations:NumericParameter[][]=[
+ parameters.filter(p=>p.id!=='t'),
+ parameters.map(p=>p.id==='t'?{...p,input:{status:'provided',value:'0'}}:p),
+ parameters.map(p=>p.id==='t'?{...p,input:{status:'provided',value:'-1'}}:p),
+ parameters.map(p=>p.id==='t'?{...p,unit:'BRL/km'}:p)
+];
+const cases=[{index:0,bounded:true},{index:0,bounded:false},{index:1,bounded:true},{index:1,bounded:false},{index:2,bounded:true},{index:2,bounded:false},{index:3,bounded:true},{index:3,bounded:false}];
+for(const fixture of cases){
+ const configured=configurations[fixture.index];if(configured===undefined)throw new Error('missing temporal fixture');
+ const upper:RevenueUpper=fixture.bounded?{case:'bounded',lower,maximumCreditedRevenue:{numerator:'15',denominator:'1'},maximumAttained:true}:{case:'unbounded',lower,maximumCreditedRevenue:null,maximumAttained:false};
+ const link=resolveDeclaredProportionalDistanceLink(declaration,configured,limits,context);
+expect(link.status).toBe("partial");
+if(link.status!=="partial")throw Error("expected partial link");
+expect(link.time.status).toBe("unavailable");
+expect(link.revenue.status).toBe("positive");
+expect(link.scopeMatch.status).toBe("scope-matched");
+expect(link.dependencies).toStrictEqual(["connected-time-rate"]);
+
+      const distance=projectDeclaredRevenueUpperDistance(upper,link,limits);
+      expect(distance.status).toBe("conditional");
+      if(distance.status!=="conditional")throw Error("expected conditional");
+      expect(distance.dependencies).toBeNull();
+      expect(distance.sourceUpper).toBe(upper);
+      expect(distance.link).toBe(link);
+      if(upper.case==="bounded"){
+        expect(distance.upperBound).toBe("finite");
+        if(distance.upperBound!=="finite")throw Error("expected finite");
+        expect(distance.maximumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
+        expect(distance.maximumAttained).toBe(true);
+        expect(distance.calculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
+        expect(distance.maximumTotalDistance).toBe(distance.calculation.value);
+      }else{
+        expect(distance.upperBound).toBe("unbounded");
+        expect(distance.maximumTotalDistance).toBeNull();
+        expect(distance.maximumAttained).toBe(false);
+        expect(distance.calculation).toBeNull();
+      }
+      expect(Object.isFrozen(distance)).toBe(true);
+      expect(distance).toMatchObject({kind:"projection",boundKind:"upper-only",financialAdmission:"not-evaluated",physicalAdmission:"not-evaluated"});
+    
+ if(link.time.status!=='unavailable')throw new Error('expected unavailable time');
+ const result=projectDeclaredRevenueUpperHours(distance,limits);
+ expect(result.status).toBe('unavailable');
+ if(result.status!=='unavailable')throw new Error('expected time-dependent hours');
+ expect(result.code).toBe('dependency-unavailable');expect(result.dependencies).toStrictEqual(['connected-time-rate']);expect(result.reason.length).toBeGreaterThan(0);
+ expect(result.upperBound).toBeNull();expect(result.maximumConnectedHours).toBeNull();expect(result.maximumAttained).toBeNull();expect(result.calculation).toBeNull();
+ expect(result.sourceDistance).toBe(distance);expect(result.sourceDistance.sourceUpper).toBe(upper);expect(result.sourceDistance.link.time).toBe(link.time);
+ expect(result.sourceDistance.link.time).toMatchObject({status:'unavailable',code:link.time.code,reason:link.time.reason});
+ expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(result.dependencies)).toBe(true);
+}
+
+});
 });

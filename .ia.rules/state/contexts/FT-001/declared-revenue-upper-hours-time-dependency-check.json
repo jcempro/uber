@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2b.1",
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "sourceSha256": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+  "testPath": "src/domain/declared-revenue-upper-hours.test.ts",
+  "testSha256": "420d643b1aab31ea5e712911856eaed07c0720e46cc4390f89c19121e3f471a4",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-upper-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-upper-hours-time-dependency.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-upper-hours-time-dependency.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 3,
+    "passed": 3,
+    "caseCount": 12,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte teto finito em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+        "cases": 2
+      },
+      {
+        "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+        "cases": 8
+      }
+    ],
+    "reportSha256": "e7e868f814b2243faf54164eab33dfe89cc376e8c938993d8a749e7caf94364c"
+  },
+  "protectedFiles": 136,
+  "priorAcceptedTests": 580,
+  "priorSuiteRerun": false,
+  "limits": "UpperHours3its12casostempo4config×Kfiniteunbounded;580históricosnão rerodados/sourceunavailablebudgetrecursosnapshots/FTglobalpendentes."
+}
