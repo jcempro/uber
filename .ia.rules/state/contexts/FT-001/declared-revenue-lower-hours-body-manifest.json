@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.1b",
+  "target": "src/domain/declared-revenue-lower-hours.ts",
+  "sourcePath": "src/domain/declared-revenue-lower-distance.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-body-unit.md",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-body.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json",
+  "beforeSha256": "139c301b4b72de7830ae298117aec736eccedb84176dd2aaf860c84304f8f323",
+  "afterSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "acceptedPrefix": "/** MPL-2.0; FT-003.44.4d.1; limite inferior de horas sob vínculo declarado, sem admissão física/financeira. */\nimport {inspectExactLimits,type ExactLimits} from './exact-budget';\nimport type {ExactRational} from './exact';\nimport {calculateExactProduct,type ExactProductResult} from './exact-product';\nimport type {DeclaredRevenueLowerDistance} from './declared-revenue-lower-distance';\ntype ReadyProduct=Extract<ExactProductResult,{status:'ready'}>;\ntype HoursDependency='distance'|'link'|'link-scope'|'connected-time-rate';\ntype HoursMetadata={readonly kind:'projection';readonly boundKind:'lower-only';readonly revenueDomain:'strictly-positive';readonly financialAdmission:'not-evaluated';readonly physicalAdmission:'not-evaluated';readonly distanceBasis:'total-distance';readonly timeBasis:'connected-time';readonly units:{readonly sourceDistance:'km';readonly minimumConnectedHours:'h';readonly infimumConnectedHours:'h'}};\nexport type DeclaredRevenueLowerHours=HoursMetadata & {readonly sourceDistance:DeclaredRevenueLowerDistance} & (\n |{readonly status:'conditional';readonly dependencies:null;readonly minimumConnectedHours:ExactRational|null;readonly infimumConnectedHours:ExactRational;readonly minimumAttained:boolean;readonly minimumCalculation:ReadyProduct|null;readonly infimumCalculation:ReadyProduct}\n |{readonly status:'unavailable';readonly code:'invalid-budget'|'dependency-unavailable'|'calculation-unavailable';readonly reason:string;readonly dependencies:readonly HoursDependency[]|null;readonly minimumConnectedHours:null;readonly infimumConnectedHours:null;readonly minimumAttained:null;readonly minimumCalculation:ExactProductResult|null;readonly infimumCalculation:ExactProductResult|null}\n);\nconst metadata:HoursMetadata=Object.freeze({kind:'projection',boundKind:'lower-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',timeBasis:'connected-time',units:Object.freeze({sourceDistance:'km',minimumConnectedHours:'h',infimumConnectedHours:'h'})});\nconst dependencyReason='Dependências temporais do vínculo não resolvidas; consulte os diagnósticos preservados.';\n\nexport function projectDeclaredRevenueLowerHours(sourceDistance:DeclaredRevenueLowerDistance,limits:ExactLimits):DeclaredRevenueLowerHours{\n const snapshot=inspectExactLimits(limits);\n if(!snapshot.valid)return Object.freeze({...metadata,status:'unavailable',code:'invalid-budget',reason:snapshot.reason,sourceDistance,dependencies:null,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});\n if(sourceDistance.status==='unavailable')return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:sourceDistance.reason,sourceDistance,dependencies:Object.freeze<HoursDependency[]>(['distance']),minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});\n",
+  "replacements": [
+    [
+      "LowerDependency",
+      "HoursDependency",
+      2
+    ],
+    [
+      "link.revenue",
+      "link.time",
+      4
+    ],
+    [
+      "'credited-revenue-rate'",
+      "'connected-time-rate'",
+      1
+    ],
+    [
+      "'divide'",
+      "'multiply'",
+      2
+    ],
+    [
+      "sourceLower:lower,link",
+      "sourceDistance",
+      5
+    ],
+    [
+      "lower.infimumCreditedRevenue",
+      "sourceDistance.infimumTotalDistance",
+      1
+    ],
+    [
+      "lower.minimumCreditedRevenue",
+      "sourceDistance.minimumTotalDistance",
+      1
+    ],
+    [
+      "lower.minimumAttained?",
+      "sourceDistance.minimumTotalDistance!==null?",
+      1
+    ],
+    [
+      "lower.minimumAttained",
+      "sourceDistance.minimumAttained",
+      1
+    ],
+    [
+      "minimumTotalDistance:",
+      "minimumConnectedHours:",
+      5
+    ],
+    [
+      "infimumTotalDistance:",
+      "infimumConnectedHours:",
+      5
+    ]
+  ],
+  "pins": {
+    "src/domain/declared-revenue-lower-distance.ts": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-body-unit.md": "5d5a939cd6753570a950ccb8cafc9de00107fe443c684d1053a013c7e41073b4",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-body.skeleton": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json": "ea05788f8a20c36f0ed8d68f098460324315d8ffd5b4d3ecc34c9fc6f725d7fc",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-control.mjs": "bbf780fe962f2f1cb5800ad2e871b5016f7897b4b56d659a78bb14d04a79e260",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-manifest.json": "27acae8d9d4e5e453a7137a3e1f6ee013322e2ad056e69396166b60e8667a307"
+  }
+}
