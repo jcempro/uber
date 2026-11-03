@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2d",
+  "sourcePath": "src/domain/declared-revenue-lower-hours.ts",
+  "sourceSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "testPath": "src/domain/declared-revenue-lower-hours.test.ts",
+  "testSha256": "6f168e4c91fd58dce4328fc6fb4cfd080095e7de31c59f447f3111596ce70112",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-hours-stability.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-hours-stability.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 7,
+    "passed": 7,
+    "caseCount": 19,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte mínimo em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ínfimo zero em horas sem inventar mínimo",
+        "cases": 1
+      },
+      {
+        "title": "preserva K disponível e diagnostica dependência temporal nas horas",
+        "cases": 4
+      },
+      {
+        "title": "preserva falha anterior da distância antes de acessar o LINK",
+        "cases": 4
+      },
+      {
+        "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+        "cases": 1
+      },
+      {
+        "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+        "cases": 2
+      },
+      {
+        "title": "preserva entradas e snapshots de horas com JSON determinístico",
+        "cases": 5
+      }
+    ],
+    "reportSha256": "c68cc9589173b90eec7a1dc4858bd772332785577c827d5576c266396fa26757"
+  },
+  "protectedFiles": 134,
+  "priorAcceptedTests": 573,
+  "priorSuiteRerun": false,
+  "limits": "LowerHours7its19casos/snapshots5estadosJSONrefsownedfreezes/estabilidadeownedexcluiSourceDistance;573históricosnão rerodados/falhamínimoisoladanãoprovocada/FTglobalpendentes."
+}

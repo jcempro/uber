@@ -327,4 +327,32 @@ it('rejeita orçamento próprio antes de acessar propriedades da distância',()=
   expect(result.sourceDistance).toBe(guarded);expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(policy)).toBe(false);
  }
 });
+
+it('preserva entradas e snapshots de horas com JSON determinístico',()=>{
+ const cases=['minimum','zero','dependency','budget','resource'];
+ for(const mode of cases){
+  const amount={numerator:mode==='resource'?'9':'15',denominator:'1'};
+  const lower:RevenueLower=mode==='zero'?{case:'all-positive',minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:'0',denominator:'1'},minimumAttained:false}:{case:'minimum',minimumCreditedRevenue:amount,infimumCreditedRevenue:amount,minimumAttained:true};
+  const configured:NumericParameter[]=mode==='dependency'?parameters.filter(p=>p.id!=='t'):mode==='resource'?parameters.map(p=>p.id==='r'?{...p,input:{status:'provided',value:'1'}}:p.id==='t'?{...p,input:{status:'provided',value:'8'}}:p):parameters;
+  const link=resolveDeclaredProportionalDistanceLink(declaration,configured,limits,context);
+  const distance=projectDeclaredRevenueLowerDistance(lower,link,limits);
+  expect(distance.status).toBe('conditional');
+  const policy={maxInputLength:256,maxDigits:mode==='budget'?0:mode==='resource'?1:64};
+  const before=JSON.stringify({lower,link,distance,policy});
+  const first=projectDeclaredRevenueLowerHours(distance,policy),second=projectDeclaredRevenueLowerHours(distance,policy);
+  expect(first).toStrictEqual(second);expect(JSON.parse(JSON.stringify(first))).toStrictEqual(first);
+  expect(JSON.stringify({lower,link,distance,policy})).toBe(before);
+  expect(first.status).toBe(mode==='minimum'||mode==='zero'?'conditional':'unavailable');
+  if(first.status==='unavailable')expect(first.code).toBe(mode==='budget'?'invalid-budget':mode==='resource'?'calculation-unavailable':'dependency-unavailable');
+  expect(first.sourceDistance).toBe(distance);expect(first.sourceDistance.sourceLower).toBe(lower);
+  expect(Object.isFrozen(first)).toBe(true);expect(Object.isFrozen(first.units)).toBe(true);
+  if(first.dependencies!==null)expect(Object.isFrozen(first.dependencies)).toBe(true);
+  for(const calculation of [first.minimumCalculation,first.infimumCalculation])if(calculation!==null){expect(Object.isFrozen(calculation)).toBe(true);if(calculation.status==='ready')expect(Object.isFrozen(calculation.value)).toBe(true);}
+  expect(Object.isFrozen(amount)).toBe(false);expect(Object.isFrozen(policy)).toBe(false);
+  const owned=(value:ReturnType<typeof projectDeclaredRevenueLowerHours>)=>{const {sourceDistance,...snapshot}=value;expect(sourceDistance).toBe(distance);return JSON.stringify(snapshot);};
+  const signature=owned(first);
+  amount.numerator='99';policy.maxDigits=2;policy.maxInputLength=32;
+  expect(owned(first)).toBe(signature);
+ }
+});
 });

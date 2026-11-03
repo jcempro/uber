@@ -1,0 +1,5 @@
+# Aceite FT-003.44.4d.2d
+
+3b14fd26 recebido uma vez;command_sequenceapply0/verify0. Append5estados minimum/zero/dependency/budget/resource conferido:status/código por estado,duascallsiguais/JSONroundtrip/inputJSONantesigualdepois/refsourceDistance/sourceLower/rootunitsdepscalcsvaloresfrozen;amountpolicyunfrozen. Apósamount99/policy2/32,assinaturaownedexcluindo sourceDistance permaneceigual;nenhuma nova chamada após mutação. Referências-fonte intencionais não são snapshots;zero usa amountfora do lower,sem afirmar alias inexistente.
+
+Teste6f168e4c91fd58dce4328fc6fb4cfd080095e7de31c59f447f3111596ce70112/20898bytes/fonte28fa2f2f;7its19casos/tiposlinttestes0/134pins/JSONc68cc9589173b90eec7a1dc4858bd772332785577c827d5576c266396fa26757. Q8S10rev1 confirmado após revisão. Gitterminal/live iguais mainahead104/continueMsupervisor/testM/2novosrecibos;sem commitsWorker.573históricosnão rerodados. Próximo agregado573+7=580conhecidos/73testfiles/135pinsSEMfreshfullsuite. Falha isolada do mínimo não provocada no domínio canônico;guardasKconditionalinconsistente/JSONarbitrário/coerênciaexterna/upperhours/custossolver/FTglobalnão cobertos.
