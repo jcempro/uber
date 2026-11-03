@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2b",
+  "prefix": "declared-revenue-upper-distance-unbounded",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-unbounded-unit.md",
+  "target": "src/domain/declared-revenue-upper-distance.test.ts",
+  "beforeSha256": "cd56384c470a8a614c384c0e2caf412813760be54f55209c3f23c2f0ec7d339c",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-unbounded.test.skeleton",
+  "testSha256": "0d7887a222aa2b3140639cdfd4d645f1f83dad609b1c02c7854031c14f991c78",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-baseline.json": "362b41b44c6e9c0bbded53179b383be54b68c884e50c0cf61cef7d376d4f2c1f",
+    "src/domain/declared-revenue-upper-distance.ts": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+    "src/domain/declared-revenue-lower-distance.test.ts": "33a2afe5fbb736b01ded438c9aa86c2aa0a970eb85afb45e1f1e1f73f8d020f1",
+    ".ia.rules/state/contexts/FT-001/upper-test-unit.mjs": "f04d48d73f05db8774c43f405705bbd25d25608df1edc5bc35ad88e56957ca98",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-unbounded-unit.md": "1baeb9d87d2cf9b5a35a094033ff1c31aeeb6f7bffa933f65816636f119061e2",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-unbounded.test.skeleton": "0d7887a222aa2b3140639cdfd4d645f1f83dad609b1c02c7854031c14f991c78"
+  },
+  "limits": "Upper2its4casosfinito+unbounded;566históricosnãorerodados/partialtime,deps,budget,recurso,imutabilidadecompletaUpper,horascustoscontextossolverFTglobalpendentes."
+}
