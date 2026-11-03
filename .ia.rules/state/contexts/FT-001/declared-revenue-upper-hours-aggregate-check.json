@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.3",
+  "mode": "partitioned-persisted-evidence",
+  "sourceCommit": "ee827cf9ed095dc3fa7f8e71e21269525321c730",
+  "sourceSha256": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+  "testSha256": "a2538e2dca1783c44a6654168739caed1e77032d535a39c4c2c6ee9e2863e0fa",
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+      "cases": 8
+    },
+    {
+      "title": "preserva falha anterior do teto em distância antes de acessar o LINK",
+      "cases": 4
+    },
+    {
+      "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+      "cases": 2
+    },
+    {
+      "title": "preserva snapshots superiores e evita leitura de máximo unbounded",
+      "cases": 5
+    }
+  ],
+  "tests": {
+    "knownPassed": 587,
+    "partitions": [
+      {
+        "tests": 559,
+        "files": 70,
+        "evidence": ".cache/declared-distance-projection-immutability-tests-tests.json",
+        "sha256": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 20,
+        "evidence": ".cache/declared-revenue-lower-distance-immutability.json",
+        "sha256": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 22,
+        "evidence": ".cache/declared-revenue-upper-distance-stability.json",
+        "sha256": "e0a81c2971dcd9fc937a63f551c9a8e24deada0804d431ac65ff92707492c917"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 19,
+        "evidence": ".cache/declared-revenue-lower-hours-stability.json",
+        "sha256": "c68cc9589173b90eec7a1dc4858bd772332785577c827d5576c266396fa26757"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 24,
+        "evidence": ".cache/declared-revenue-upper-hours-stability.json",
+        "sha256": "a7646f2bfbb15206cedcdb612f0f0676990ee5b7ac6f4213bc4813fb1570226e"
+      }
+    ],
+    "fullSuiteRerun": false,
+    "files": 74,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0
+  },
+  "protectedFiles": 137,
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "evidenceOnly": true
+    }
+  ],
+  "evidenceJob": "deda222e-2027-4954-892b-5a59ab42d08a",
+  "limits": "587 testes conhecidos por partições persistidas559+7LowerK+7UpperK+7LowerHours+7UpperHours;nenhumaexecuçãointegralnova.UpperHours7its24casoscanônicosaceitos/SourceDistanceref/maximumReadsprovasócampo/coerênciaexternacustossolverFTglobalpendentes."
+}
