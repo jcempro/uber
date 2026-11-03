@@ -1,0 +1,8 @@
+{
+  "unit": "FT-003.44.4c.1r",
+  "previousJob": "cbf8251d-185a-40bd-9ca9-a6ba824e0e30",
+  "beforeSha256": "217a92a95062e2795d74d7aa76b8776ca8dbb66ed95f901b8c498f17cd7bac78",
+  "afterSha256": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+  "edits": 3,
+  "newFunctionTested": false
+}

@@ -1,0 +1,5 @@
+# Revisão7c244851
+
+UMAconsulta/COMPLETEDcommand_sequenceSEM inferência;applyverify0/3expressõesexatas217a92a9→549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52/hashreal/recibo. Freeze recebe UpperDependency[] tipado sem assertion;maximumAttained preserva campo canônico emambosretornos. Semalterarsemântica admitida/prefixo;originaisretidos/reportNOVOcontract-repair-check/tiposlint0/131pins. Q8S10revision1registrada após exame. FonteUpperaceita **nesta etapa de fonte/tipos/lint**;nenhumtesteUpper executado/não566paraUpper.
+
+Git terminal/live iguais mainahead77/HEADbf8709700af9852ec30c34a117cadfa3b4c960dd;3Mplan/handoff/continue(dosupervisor,incluitypopréjob)+3novos(fonte,recibos). NenhumcommitWorker;supervisorcommitimediatosourceaceita. PróximostestesUpperprimeirofinito2oráculos15/r1.25→12 e3/2/r1.25→6/5,preservando upper-only/flags/refsfrozen;depoissemteto/deps/budget/recurso/imutabilidade. Horascustoscontextossolver/FTglobalpendentes;Lower69/test33a566conhecidosdisjuntospreservados.
