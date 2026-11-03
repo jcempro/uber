@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.3",
+  "mode": "partitioned-persisted-evidence",
+  "sourceCommit": "f43c31f5de6f2d63c6bc3da3f59d0c731c9b05bb",
+  "sourceSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "testSha256": "6f168e4c91fd58dce4328fc6fb4cfd080095e7de31c59f447f3111596ce70112",
+  "groups": [
+    {
+      "title": "converte mínimo em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ínfimo zero em horas sem inventar mínimo",
+      "cases": 1
+    },
+    {
+      "title": "preserva K disponível e diagnostica dependência temporal nas horas",
+      "cases": 4
+    },
+    {
+      "title": "preserva falha anterior da distância antes de acessar o LINK",
+      "cases": 4
+    },
+    {
+      "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+      "cases": 2
+    },
+    {
+      "title": "preserva entradas e snapshots de horas com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "tests": {
+    "knownPassed": 580,
+    "partitions": [
+      {
+        "tests": 559,
+        "files": 70,
+        "evidence": ".cache/declared-distance-projection-immutability-tests-tests.json",
+        "sha256": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 20,
+        "evidence": ".cache/declared-revenue-lower-distance-immutability.json",
+        "sha256": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 22,
+        "evidence": ".cache/declared-revenue-upper-distance-stability.json",
+        "sha256": "e0a81c2971dcd9fc937a63f551c9a8e24deada0804d431ac65ff92707492c917"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 19,
+        "evidence": ".cache/declared-revenue-lower-hours-stability.json",
+        "sha256": "c68cc9589173b90eec7a1dc4858bd772332785577c827d5576c266396fa26757"
+      }
+    ],
+    "fullSuiteRerun": false,
+    "files": 73,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0
+  },
+  "protectedFiles": 135,
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "evidenceOnly": true
+    }
+  ],
+  "evidenceJob": "3b14fd26-cf66-47a3-b965-2ff54bf466be",
+  "limits": "580 testes conhecidos por partições persistidas559+7LowerK+7UpperK+7LowerHours;nenhumaexecuçãointegralnova.LowerHours7its19casoscanônicosaceitos/SourceDistanceref/falhamínimoisoladanãoprovocada/upperhourscoerênciaexternacustossolverFTglobalpendentes."
+}

@@ -1,0 +1,5 @@
+# Aceite FT-003.44.4d.3
+
+bde6988d recebido uma vez;command_sequenceaggregate_lower_hours_evidence0 sem inferência. Baseline86f877cd452e765524d11be41bfbf90658e440b6baff58f6597e8000f0283e42/check06da7190afa97eb65ef9e5085ae85269eced8208b7cf24a897b072b387fa04fa. União exata baseline134+testeLowerHours→135pins/73testfiles/testCounts580;origemf43c31f/partiçõesanteriorespreservadas/grupos7its19 conferidos/driver4285manifest0540 íntegros.
+
+580 testes conhecidos por partições persistidas559+7+7+7,fullSuiteRerunfalse;tipos/lint/testes evidenceOnly anteriores,nenhuma nova suíte. Q8S10rev1 confirmado após revisão. Gitterminal mainahead106/2novosartefatos;live mesma base+2artefatos econtinueM checkpoint supervisor posterior,sem alteraçõesWorker extras/zero commits. Aceite limitado ao microescopo;guardasKconditionalinconsistente/JSONarbitrário/falhamínimoisolada/coerênciaexterna/upperhours/custossolver/FTglobalnão comprovados.
