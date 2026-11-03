@@ -1,0 +1,7 @@
+# FT-003.44.5.0 — insumo restrito de coerência de competência
+
+Somente análise read-only provided_evidence,sem ferramentas/comandos/novasleituras/implementação. RCF8.4/8.5 eplanoautorizado situam proveniência/coerência antes de identificabilidade/fatos. Quatroprojetores jáaceitos permanecem matemáticos condicionais;não reanalisar B/r ouK*t nemcertificar fatos por EvidenceKind/source/reliability. Questãoúnica:menorunidade de coerência decompetência entre declaração e coeficientes resolvidos,distinguindo igualdadetextual decompatibilidade econômica;lacuna de formato/semântica deve ficar explícita.
+
+EvidênciaAST9.090bytes/4fontes hash iguaisbaseline137,mais2parágrafosRCF eplanoresumido;arquivoe26acad3. Seleção determinística deProvenance/EvidenceKind/ParameterScope/NumericParameter/DeclaredLink/ScopedResult+resolver/ScopeContext+Result+matcher,comlinhas/SHA. Não inferir contratação,periodicidade,formato,parser ou equivalência decompetence:string|null semcontratoindependente. Proposta nãoautoriza efeitos nemsubstitui decisões arquiteturais do supervisor;semclassificar risco.
+
+RetornoJSONaté180palavras:proposed_unit/inputs/comparison_limit/preserved/missing_semantics,stringslimitadas. Nenhuma prova de implementação atual é pedida. Nova implementação sóapósrevisão/contrato preciso,expect_changestrue/requiredalvo. Semreconsulta de jobs/escopoexterno/manutençãoWorker. Ocupaçãoprevista com evidência/normas/saídacom margem najanela16–32K.

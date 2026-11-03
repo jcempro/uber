@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.5.0",
+  "canonicalSnapshot": "a6fa969",
+  "accepted": "LowerK/UpperK/LowerHours/UpperHours aceitos apenas como matemática condicional canônica,sem admissão factual/física/financeira.587conhecidosporpartições/semnova suíte.",
+  "requirement": {
+    "path": "RCF.md",
+    "sha256": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    "paragraphs": [
+      "- **Identificabilidade e limites:** o sistema NÃO DEVE derivar demanda/receita/velocidade/relação K ↔ h de T, custos, jornada. Sem vínculo fundamentado B(K)/tempo, K e horas ótimos não são identificáveis; derivar limiares/faixas/condições/sensibilidade demonstráveis e pedir só parâmetro indispensável. Com vínculo válido, minimizar K e horas sob conjunto de restrições/limites fundamentados; expor conflito/compromisso sem prioridade inventada. Separar solução analítica, inviabilidade demonstrada, resultado condicional e dados insuficientes. Identificar mínimo atingido versus ínfimo quando domínio K > 0 impedir menor positivo. Nunca garantir demanda/resultado físico por álgebra. [PENDENTE-CODIGO]",
+      "O modo autônomo DEVE usar como entradas mínimas os custos aplicáveis, parâmetros de consumo/desgaste, dias e limites de jornada, L%, T e opções financeiras configuradas; NÃO DEVE inferir quilometragem ou horas ótimas sem vínculo matematicamente identificável entre receita, distância e tempo; DEVE autocalcular o máximo de resultados matematicamente deriváveis de cada conjunto disponível, incluindo requisitos, faixas, condições e sensibilidade, sem exigir entradas adicionais já deriváveis; não gerar K/horas fictícios por simulação. Médias urbanas, densidade de chamadas e volume de corridas não são inputs obrigatórios implícitos: só sustentam cenários hipotéticos opcionais, rotulados, com fontes ou pressupostos transparentes e editáveis. Gaps suspendem somente resultados dependentes, sem zero presumido; preservar defaults válidos, personalização e CRUD de parâmetros, custos e cenários, com origem, unidade e competência; [PENDENTE-CODIGO]"
+    ]
+  },
+  "plan": "Plano autorizado:retomar proveniência estrutural;custos/ledger;inversas/margem/teto/identificabilidade em unidades pequenas,semhipótesededemanda implícita.",
+  "extracted": [
+    {
+      "path": "src/domain/model.ts",
+      "sha256": "2c49be9dc99d29ae2d882584f63d59478bf5024fc34b30b5ea67456f5f4f2573",
+      "declarations": [
+        {
+          "name": "ParameterScope",
+          "line": 12,
+          "text": "export type ParameterScope =\n  | { readonly kind: 'global' }\n  | { readonly kind: 'vehicle'; readonly vehicleId: string }\n  | { readonly kind: 'scenario'; readonly scenarioId: string };"
+        },
+        {
+          "name": "EvidenceKind",
+          "line": 18,
+          "text": "export type EvidenceKind =\n  | 'current-decision'\n  | 'dated-official-fact'\n  | 'reported-personal'\n  | 'observation'\n  | 'measurement'\n  | 'estimate'\n  | 'illustrative-hypothesis'\n  | 'suggestion'\n  | 'gap';"
+        },
+        {
+          "name": "Provenance",
+          "line": 30,
+          "text": "export interface Provenance {\n  readonly kind: EvidenceKind;\n  readonly source: string;\n  readonly date: string | null;\n  readonly competence: string | null;\n  readonly scope: ParameterScope;\n  readonly reliability: 'confirmed' | 'reported' | 'estimated' | 'conditional' | 'unverified';\n}"
+        },
+        {
+          "name": "NumericParameter",
+          "line": 65,
+          "text": "export interface NumericParameter {\n  readonly id: string;\n  readonly name: string;\n  readonly unit: string;\n  readonly category: string;\n  readonly input: NumericInput;\n  readonly provenance: Provenance;\n  readonly required: boolean;\n  readonly constraints: NumericConstraints;\n  readonly dependencies: readonly string[];\n}"
+        }
+      ]
+    },
+    {
+      "path": "src/domain/declared-distance-link-schema.ts",
+      "sha256": "62f444daed3bc46c3dd78e3c27042778753ee6ccc75b8d4e64e5e66b0e1c7e89",
+      "declarations": [
+        {
+          "name": "DeclaredProportionalDistanceLink",
+          "line": 6,
+          "text": "export interface DeclaredProportionalDistanceLink {\n  readonly kind: \"declared-proportional-total-distance\";\n  readonly id: string;\n  readonly reason: string;\n  readonly provenance: Provenance;\n  readonly creditedRevenuePerTotalKilometerParameterId: string;\n  readonly connectedHoursPerTotalKilometerParameterId: string;\n}"
+        }
+      ]
+    },
+    {
+      "path": "src/domain/scoped-numeric-parameter.ts",
+      "sha256": "f8d95aaaef58e2e5d7976f28c809ff68b3b58d68799d6e91f428fe4484581983",
+      "declarations": [
+        {
+          "name": "ScopedNumericParameterResult",
+          "line": 12,
+          "text": "export type ScopedNumericParameterResult =\n  | {readonly status:'scope-checked';readonly numeric:Extract<NumericParameterResolution,{status:'ready'}>;readonly scopeMatch:ScopeMatchResult;readonly financialAdmission:'not-evaluated'}\n  | {readonly status:'unavailable';readonly stage:'numeric'|'selection'|'scope';readonly numeric:NumericParameterResolution;readonly scopeMatch:ScopeMatchResult|null;readonly reason:string;readonly financialAdmission:'not-evaluated'};"
+        },
+        {
+          "name": "resolveScopedNumericParameter",
+          "line": 17,
+          "text": "export function resolveScopedNumericParameter(parameterId:string,expectedUnit:string,parameters:readonly NumericParameter[],limits:ExactLimits,context?:ScopeMatchContext):ScopedNumericParameterResult {\n  const numeric=resolveNumericParameter(parameterId,expectedUnit,parameters,limits);\n  if(numeric.status!=='ready')return Object.freeze({status:'unavailable',stage:'numeric',numeric,scopeMatch:null,reason:'Parâmetro numérico não resolvido; consulte o diagnóstico original.',financialAdmission:'not-evaluated'});\n  const parameter=parameters.find(item=>item!==null&&typeof item==='object'&&item.id===numeric.parameterId);\n  if(!parameter)return Object.freeze({status:'unavailable',stage:'selection',numeric,scopeMatch:null,reason:'Seleção alterada após a resolução do parâmetro.',financialAdmission:'not-evaluated'});\n  const scopeMatch=matchParameterScope(parameter.provenance?.scope,context);\n  if(scopeMatch.status!=='scope-matched')return Object.freeze({status:'unavailable',stage:'scope',numeric,scopeMatch,reason:scopeMatch.status==='unavailable'?scopeMatch.reason:'O escopo do parâmetro não corresponde ao contexto declarado.',financialAdmission:'not-evaluated'});\n  return Object.freeze({status:'scope-checked',numeric,scopeMatch,financialAdmission:'not-evaluated'});\n}"
+        }
+      ]
+    },
+    {
+      "path": "src/domain/scope-match.ts",
+      "sha256": "583b176cb2669f262a383848752ef37c0db95de0f5ada717bdfcb8bb60db684b",
+      "declarations": [
+        {
+          "name": "ScopeMatchContext",
+          "line": 11,
+          "text": "export interface ScopeMatchContext {\n  readonly vehicleId?: string | null;\n  readonly scenarioId?: string | null;\n}"
+        },
+        {
+          "name": "ScopeMatchResult",
+          "line": 17,
+          "text": "export type ScopeMatchResult =\n  | { readonly status: 'scope-matched' | 'outside-scope'; readonly scope: ParameterScope;\n      readonly targetId: string | null; readonly precedence: 'not-evaluated' }\n  | { readonly status: 'unavailable'; readonly code: 'invalid-scope' | 'missing-context-id' | 'invalid-context-id';\n      readonly field: 'scope' | 'vehicleId' | 'scenarioId'; readonly reason: string;\n      readonly precedence: 'not-evaluated' };"
+        },
+        {
+          "name": "matchParameterScope",
+          "line": 25,
+          "text": "export function matchParameterScope(scope: ParameterScope, context?: ScopeMatchContext): ScopeMatchResult {\n  const parsed = safeParse(PARAMETER_SCOPE_STRUCTURE_SCHEMA, scope);\n  if (!parsed.success) return Object.freeze({ status: 'unavailable', code: 'invalid-scope', field: 'scope',\n    reason: 'Escopo inválido; confira a estrutura e o identificador declarado.', precedence: 'not-evaluated' });\n  const snapshot = Object.freeze({ ...parsed.output });\n  if (snapshot.kind === 'global') return Object.freeze({ status: 'scope-matched', scope: snapshot,\n    targetId: null, precedence: 'not-evaluated' });\n  const field = snapshot.kind === 'vehicle' ? 'vehicleId' : 'scenarioId';\n  const targetId = context?.[field];\n  if (targetId === undefined || targetId === null) return Object.freeze({ status: 'unavailable',\n    code: 'missing-context-id', field, reason: 'Informe o identificador do contexto correspondente ao escopo.',\n    precedence: 'not-evaluated' });\n  const target = snapshot.kind === 'vehicle' ? { kind: 'vehicle', vehicleId: targetId }\n    : { kind: 'scenario', scenarioId: targetId };\n  if (typeof targetId !== 'string' || !safeParse(PARAMETER_SCOPE_STRUCTURE_SCHEMA, target).success)\n    return Object.freeze({ status: 'unavailable', code: 'invalid-context-id', field,\n      reason: 'O identificador do contexto deve ser textual e não vazio.', precedence: 'not-evaluated' });\n  const sourceId = snapshot.kind === 'vehicle' ? snapshot.vehicleId : snapshot.scenarioId;\n  return Object.freeze({ status: sourceId === targetId ? 'scope-matched' : 'outside-scope',\n    scope: snapshot, targetId, precedence: 'not-evaluated' });\n}"
+        }
+      ]
+    }
+  ],
+  "question": "Proponha somente a menor unidade de coerência de competência entre declaração do vínculo e coeficientes resolvidos, preservando as projeções aceitas e sem certificar fatos. Distingua igualdade literal de competência economicamente comparável; se as fontes não definirem semântica/formato suficiente, explicite a lacuna. Não invente parser,período,prioridade ou risco."
+}
