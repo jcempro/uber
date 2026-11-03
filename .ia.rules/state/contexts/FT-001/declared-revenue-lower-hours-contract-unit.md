@@ -1,0 +1,7 @@
+# FT-003.44.4d.0 — insumo restrito para limite inferior em horas
+
+Análise somente leitura, sem implementação ou testes. Insumo para decisão arquitetural do supervisor: adaptar o limite inferior condicional de K para horas usando h=tK. Fonte aceita LowerK69de2e88, Upper aceito/agregado573; não reanalisar a matemática B/r nem a qualidade anterior. Examinar somente os três arquivos de código declarados no pedido, além de AGENTS/authority/esta unidade. Sem busca ampla, comandos, rede ou alterações.
+
+Informar proposta mínima de composição para uma futura função lower-only: qual tipo discriminado de saída LowerK pode ser recebido, qual campo temporal em LINK permite multiplicação, estados sem dependência suficiente e distinção mínimo atingido/ínfimo zero. Reusar calculateExactProduct e diagnósticos; citar path e identificadores reais. Não criar dependência temporal na projeção K existente nem supor que tempo ausente impeça calcular K. Não inferir horas a partir de custos/jornada, fundamento factual, coerência externa ou ótimo real. Não classificar risco. Se o arquivo não expuser um tipo transitivo necessário, apontar precisamente a lacuna sem abri-lo nesta unidade.
+
+Saída até240palavras, somente fatos observados e proposta marcada como proposta, com uma ressalva concreta quando houver. Macrocontrato final e aceite são do supervisor. Leitura de código3arquivos14321bytes; normas+unidade limitadas, ocupação estimada com margem na janela típica16–32K. Nenhuma autorização de escrita/GitWorker; próxima implementação exigirá unidade separada/expect_changes=true.
