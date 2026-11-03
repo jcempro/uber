@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2b",
+  "testSha256": "0d7887a222aa2b3140639cdfd4d645f1f83dad609b1c02c7854031c14f991c78",
+  "beforeSha256": "cd56384c470a8a614c384c0e2caf412813760be54f55209c3f23c2f0ec7d339c",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    }
+  ],
+  "protectedFiles": 132
+}
