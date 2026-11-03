@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2d",
+  "testSha256": "a2538e2dca1783c44a6654168739caed1e77032d535a39c4c2c6ee9e2863e0fa",
+  "beforeSha256": "1bc3784067bcdbbc3a5f2ad4924fe8851f94d395a718b204acd11e855aa90bb6",
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+      "cases": 8
+    },
+    {
+      "title": "preserva falha anterior do teto em distância antes de acessar o LINK",
+      "cases": 4
+    },
+    {
+      "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+      "cases": 2
+    },
+    {
+      "title": "preserva snapshots superiores e evita leitura de máximo unbounded",
+      "cases": 5
+    }
+  ],
+  "protectedFiles": 136
+}
