@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.3",
+  "mode": "partitioned-persisted-evidence",
+  "sourceCommit": "90ab2e089572287a8f6d154931fa9b183ad5cd39",
+  "sourceSha256": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+  "testSha256": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "projeta limites superiores mesmo com tempo ausente",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar teto",
+      "cases": 8
+    },
+    {
+      "title": "preserva diagnóstico nativo quando o teto excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento inválido antes de acessar Upper ou LINK",
+      "cases": 2
+    },
+    {
+      "title": "preserva entradas e snapshots Upper com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "tests": {
+    "knownPassed": 573,
+    "partitions": [
+      {
+        "tests": 559,
+        "files": 70,
+        "evidence": ".cache/declared-distance-projection-immutability-tests-tests.json",
+        "sha256": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 20,
+        "evidence": ".cache/declared-revenue-lower-distance-immutability.json",
+        "sha256": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 22,
+        "evidence": ".cache/declared-revenue-upper-distance-stability.json",
+        "sha256": "e0a81c2971dcd9fc937a63f551c9a8e24deada0804d431ac65ff92707492c917"
+      }
+    ],
+    "fullSuiteRerun": false,
+    "files": 72,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0
+  },
+  "protectedFiles": 133,
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "evidenceOnly": true
+    }
+  ],
+  "evidenceJob": "ea50714a-2b4f-4107-b7ee-2d8024e1b2fb",
+  "limits": "573 testes conhecidos por partições persistidas559+7Lower+7Upper; nenhuma execução integral nova. Upper7its22casos canônicos aceitos. Não prova JSON arbitrário/coerênciaexterna/horascustos/solver/FTglobal."
+}
