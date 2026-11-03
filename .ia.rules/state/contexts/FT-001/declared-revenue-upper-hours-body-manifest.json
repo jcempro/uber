@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.1",
+  "target": "src/domain/declared-revenue-upper-hours.ts",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-unit.md",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-body.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-baseline.json",
+  "beforeSha256": "df7632c58af7de50ac1ce9ca715f244732f0ae313760902a8e27baa187895dea",
+  "afterSha256": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+  "acceptedPrefix": "/** MPL-2.0; FT-003.44.4e.1; limite superior de horas sob vínculo declarado, sem admissão física/financeira. */\nimport {inspectExactLimits,type ExactLimits} from './exact-budget';\nimport type {ExactRational} from './exact';\nimport {calculateExactProduct,type ExactProductResult} from './exact-product';\nimport type {DeclaredRevenueUpperDistance} from './declared-revenue-upper-distance';\ntype ReadyProduct=Extract<ExactProductResult,{status:'ready'}>;\ntype HoursDependency='distance'|'link'|'link-scope'|'connected-time-rate';\ntype HoursMetadata={readonly kind:'projection';readonly boundKind:'upper-only';readonly revenueDomain:'strictly-positive';readonly financialAdmission:'not-evaluated';readonly physicalAdmission:'not-evaluated';readonly distanceBasis:'total-distance';readonly timeBasis:'connected-time';readonly units:{readonly sourceDistance:'km';readonly maximumConnectedHours:'h'}};\nexport type DeclaredRevenueUpperHours=HoursMetadata & {readonly sourceDistance:DeclaredRevenueUpperDistance} & (\n |{readonly status:'conditional';readonly upperBound:'finite';readonly maximumConnectedHours:ExactRational;readonly maximumAttained:true;readonly calculation:ReadyProduct;readonly dependencies:null}\n |{readonly status:'conditional';readonly upperBound:'unbounded';readonly maximumConnectedHours:null;readonly maximumAttained:false;readonly calculation:null;readonly dependencies:null}\n |{readonly status:'unavailable';readonly code:'invalid-budget'|'dependency-unavailable'|'calculation-unavailable';readonly reason:string;readonly upperBound:null;readonly maximumConnectedHours:null;readonly maximumAttained:null;readonly calculation:ExactProductResult|null;readonly dependencies:readonly HoursDependency[]|null}\n);\nconst metadata:HoursMetadata=Object.freeze({kind:'projection',boundKind:'upper-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',timeBasis:'connected-time',units:Object.freeze({sourceDistance:'km',maximumConnectedHours:'h'})});\nconst dependencyReason='Dependências temporais do vínculo não resolvidas; consulte os diagnósticos preservados.';\n\nexport function projectDeclaredRevenueUpperHours(sourceDistance:DeclaredRevenueUpperDistance,limits:ExactLimits):DeclaredRevenueUpperHours",
+  "replacements": [
+    [
+      "UpperDependency",
+      "HoursDependency",
+      2
+    ],
+    [
+      "sourceUpper:upper,link",
+      "sourceDistance",
+      5
+    ],
+    [
+      "link.revenue",
+      "link.time",
+      3
+    ],
+    [
+      "'credited-revenue-rate'",
+      "'connected-time-rate'",
+      1
+    ],
+    [
+      "upper.case",
+      "sourceDistance.upperBound",
+      1
+    ],
+    [
+      "upper.maximumCreditedRevenue",
+      "sourceDistance.maximumTotalDistance",
+      1
+    ],
+    [
+      "upper.maximumAttained",
+      "sourceDistance.maximumAttained",
+      2
+    ],
+    [
+      "'divide'",
+      "'multiply'",
+      1
+    ],
+    [
+      "maximumTotalDistance:",
+      "maximumConnectedHours:",
+      5
+    ]
+  ],
+  "pins": {
+    "src/domain/declared-revenue-upper-distance.ts": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-unit.md": "c1cfccea5bc946cedbee2a54278ce557bc7cc992d1f7ad6ad7b29cdfe4e43ce2",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours.prelude.skeleton": "c11dd6bd0843e04221a1640d00523e73f8e29f4cb803dd4909e6ecca47f3af07",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-body.skeleton": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-baseline.json": "86f877cd452e765524d11be41bfbf90658e440b6baff58f6597e8000f0283e42",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-control.mjs": "064aa2e3198abf58ee02b82dc0447bda392ee3b1442de03bbac8d37a42e6946e",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-manifest.json": "40f5b8007222199c4e5c21b8bf1dd1d39de400f065fcb0820d68ed0345feeec4"
+  }
+}

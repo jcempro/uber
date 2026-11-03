@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.1",
+  "targetPath": "src/domain/declared-revenue-upper-hours.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-unit.md",
+  "preludePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours.prelude.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-unit.md": "c1cfccea5bc946cedbee2a54278ce557bc7cc992d1f7ad6ad7b29cdfe4e43ce2",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours.prelude.skeleton": "c11dd6bd0843e04221a1640d00523e73f8e29f4cb803dd4909e6ecca47f3af07",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-aggregate-baseline.json": "86f877cd452e765524d11be41bfbf90658e440b6baff58f6597e8000f0283e42",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  }
+}
