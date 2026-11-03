@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2c",
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "sourceSha256": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+  "testPath": "src/domain/declared-revenue-upper-hours.test.ts",
+  "testSha256": "1bc3784067bcdbbc3a5f2ad4924fe8851f94d395a718b204acd11e855aa90bb6",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-upper-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-upper-hours-budget-resource.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-upper-hours-budget-resource.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 6,
+    "passed": 6,
+    "caseCount": 19,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte teto finito em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+        "cases": 2
+      },
+      {
+        "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+        "cases": 8
+      },
+      {
+        "title": "preserva falha anterior do teto em distância antes de acessar o LINK",
+        "cases": 4
+      },
+      {
+        "title": "preserva diagnóstico próprio quando o produto temporal excede recursos",
+        "cases": 1
+      },
+      {
+        "title": "rejeita orçamento próprio antes de acessar propriedades da distância",
+        "cases": 2
+      }
+    ],
+    "reportSha256": "51b1f5d872c546e3df9335625c221e42678d671e95979a36cd1c00db55c52832"
+  },
+  "protectedFiles": 136,
+  "priorAcceptedTests": 580,
+  "priorSuiteRerun": false,
+  "limits": "UpperHours6its19casos/ownbudget2políticasSource0propspolicy1cada/recursoK9*t8maxDigits1;580históricosnão rerodados/snapshots/coerênciaexternacustossolverFTglobalpendentes."
+}

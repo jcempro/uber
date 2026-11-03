@@ -1,0 +1,5 @@
+# Aceite FT-003.44.4e.2c
+
+2c8f2784 recebido uma vez;command_sequenceapply0/verify0. Append conferido:UpperKconditional9 eLINKt8 soborçamentonormal distinguem falha própria9*8=72/maxDigits1 de falhaK. Nativeproductresource-budget/reason/cálculosingularretido porigualdadeestrutural aexecuçãoseparada,sem alegaridentidade;boundmaxattainednull/depsnull/sourceDistanceref. Duas políticas inválidas próprias acessam0propriedadesSourceProxy e1vezcadacampopolicy/reasoninspectnativo/invalid-budget/boundnull/calcnulo/depsnull/ref/wrapperfreeze/policynãofreeze.
+
+Teste1bc37840/fonte177474a8;6its19casos/tiposlinttestes0/136pins/JSON51b1f5d872c546e3df9335625c221e42678d671e95979a36cd1c00db55c52832. Q8S10rev1 confirmado após revisão. Gitterminal/live iguais mainahead116/continueMsupervisor/testM/2novosrecibos,zero commitsWorker.580históricosnão rerodados. Próximos snapshotsfinite/unbounded/dep/budget/resource e consolidação;coerênciaexternacustossolver/FTglobalpendentes.
