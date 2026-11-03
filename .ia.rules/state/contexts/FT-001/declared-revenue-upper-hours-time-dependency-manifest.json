@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.2b.1",
+  "prefix": "declared-revenue-upper-hours-time-dependency",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency-unit.md",
+  "target": "src/domain/declared-revenue-upper-hours.test.ts",
+  "beforeSha256": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+  "sourcePath": "src/domain/declared-revenue-upper-hours.ts",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency.test.skeleton",
+  "testSha256": "420d643b1aab31ea5e712911856eaed07c0720e46cc4390f89c19121e3f471a4",
+  "groups": [
+    {
+      "title": "converte teto finito em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto em horas com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "diagnostica dependência temporal antes de converter teto finito ou ausente",
+      "cases": 8
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    "src/domain/declared-revenue-upper-hours.ts": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+    "src/domain/declared-revenue-upper-distance.test.ts": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+    ".ia.rules/state/contexts/FT-001/upper-hours-test-unit.mjs": "20dc442650b03599c8554790d38889b16bb2e7baa95cb21a25fadd1e36ff7807",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds.test.skeleton": "3aad4d89e0700b3819febb44f9dc3398586943c555b5894fc355dea7b5fc932e",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds-unit.md": "9dd4e68a78dca9e8fbf1f2653fb8bd8b5787b3ce7889082eafea247b86068e37",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-source-baseline.json": "23af894229bd864844819a2e71f0945d04fb295f05e33eae3916226f3e729524",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency-unit.md": "77f744e20e673472cb586f83088e655ea497d632d76428ad13254bc3752fffd3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-time-dependency.test.skeleton": "420d643b1aab31ea5e712911856eaed07c0720e46cc4390f89c19121e3f471a4",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-bounds-manifest.json": "cebf2c3ba0768efadf45499b50b05877e2dbe87fb942f6721ed6f36e1d70527b"
+  },
+  "replacements": [
+    {
+      "source": "src/domain/declared-revenue-upper-distance.test.ts",
+      "group": "projeta limites superiores mesmo com tempo ausente",
+      "nativePreconditionsStatements": [
+        3,
+        8
+      ],
+      "nativeBodyRename": "result→distance",
+      "literalCases": 8,
+      "priorGroupsPreserved": 2
+    }
+  ],
+  "limits": "UpperHours3its12casostempo4config×Kfiniteunbounded;580históricosnão rerodados/sourceunavailablebudgetrecursosnapshots/FTglobalpendentes."
+}
