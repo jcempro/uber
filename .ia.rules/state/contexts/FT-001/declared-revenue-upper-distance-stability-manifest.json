@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2d",
+  "prefix": "declared-revenue-upper-distance-stability",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability-unit.md",
+  "target": "src/domain/declared-revenue-upper-distance.test.ts",
+  "beforeSha256": "e9e2f1c9dbbf1826d190a5c593fc398615bb444c4aca4cef7e6bede5f63cf275",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability.test.skeleton",
+  "testSha256": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "projeta limites superiores mesmo com tempo ausente",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar teto",
+      "cases": 8
+    },
+    {
+      "title": "preserva diagnóstico nativo quando o teto excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento inválido antes de acessar Upper ou LINK",
+      "cases": 2
+    },
+    {
+      "title": "preserva entradas e snapshots Upper com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-baseline.json": "362b41b44c6e9c0bbded53179b383be54b68c884e50c0cf61cef7d376d4f2c1f",
+    "src/domain/declared-revenue-upper-distance.ts": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+    "src/domain/declared-revenue-lower-distance.test.ts": "33a2afe5fbb736b01ded438c9aa86c2aa0a970eb85afb45e1f1e1f73f8d020f1",
+    ".ia.rules/state/contexts/FT-001/upper-test-unit.mjs": "f04d48d73f05db8774c43f405705bbd25d25608df1edc5bc35ad88e56957ca98",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability-unit.md": "6b2cd9c93792817a8a181403f36590c8ed00c9a1a2ef9a9fdd792eba46595ab4",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-stability.test.skeleton": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610"
+  },
+  "limits": "Upper7its22casosdirecionados;566históricosnão rerodados/não provaJSONarbitrário/coerênciaexterna/horascustoscontextossolverFTglobalpendentes."
+}
