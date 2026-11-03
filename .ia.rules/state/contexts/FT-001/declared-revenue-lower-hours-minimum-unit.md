@@ -1,0 +1,7 @@
+# FT-003.44.4d.2a — mínimo racional e ínfimo zero em horas
+
+Criar teste próprio LowerHours com2its3casos, reusando por AST fixture canônica e2grupos iniciais de LowerDistance33a, sem copiar lógica da implementação. Oráculos literais independentes:15BRL/(5/4BRL/km)*(1/2h/km)=6h;(3/2BRL)/(5/4)*(1/2)=3/5h. RevenueLower mínimo fechado; K é produzido pela API nativa aceita, h pela fonte28fa2f2f. Confirmar LINKchecked/scope/r/tpositivos/t.value1/2; valores e cálculos de horas, flagattainedtrue,refs sourceDistance/link/sourceLower,alias calc.value,metadata/unidades/freeze. Caso all-positive:ínfimo0/minimumnull/attainedfalse/minimumCalculationnull,calculoínfimo ready0. Não converter ínfimo em mínimo0.
+
+Driver lower-hours-test-unit.mjs adaptado do Upperf04d48d7, sem mudar original; baseline134 inclui fonteHoras28fa mais133aceitos,72testfiles/573históricos. apply_lower_hours_minimum_test→verify_lower_hours_minimum_test,command_sequenceSEM inferência/expect_changestrue/required teste funcional/commit supervisor. Prévia virtual TypeScript sem efeitos; execução oficial tipos/lint+somente alvoLowerHours/nativeJSONidentidadecontagensgrupos/134pins. Não rerodar históricos, não incrementar agregado até aceite final dos grupos pertinentes.
+
+Fonte+fixture+gruposoriginais+template+driver+manifest pinados; criação wx/idempotência/sem target existente. Nenhum JSON arbitrário,diagnóstico/budget/dependências/snapshotscompletos demonstrado aqui. Resto cobertura/upperhours/coerênciaexterna/custossolver/FTglobalpendentes. Sem rede/manutençãoWorker/GitWorker.
