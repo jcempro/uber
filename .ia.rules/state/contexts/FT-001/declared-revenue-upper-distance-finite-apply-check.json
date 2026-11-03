@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2a",
+  "testSha256": "cd56384c470a8a614c384c0e2caf412813760be54f55209c3f23c2f0ec7d339c",
+  "beforeSha256": null,
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    }
+  ],
+  "protectedFiles": 132
+}

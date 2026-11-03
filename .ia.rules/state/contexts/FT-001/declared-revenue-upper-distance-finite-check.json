@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2a",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "sourceSha256": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+  "testPath": "src/domain/declared-revenue-upper-distance.test.ts",
+  "testSha256": "cd56384c470a8a614c384c0e2caf412813760be54f55209c3f23c2f0ec7d339c",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-upper-distance.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-upper-distance-finite.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-upper-distance-finite.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 1,
+    "passed": 1,
+    "caseCount": 2,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte teto finito com oráculos racionais independentes",
+        "cases": 2
+      }
+    ],
+    "reportSha256": "f1ceafb99e078183b77c5adfb9dd4c00f7ad1b68e81088a15e96890f778bb77e"
+  },
+  "protectedFiles": 132,
+  "priorAcceptedTests": 566,
+  "priorSuiteRerun": false,
+  "limits": "SomenteUpperfinito1it2casos;566históricosnãorerodados/unbounded/deps/budget/recurso/imutabilidadeUpper/horascontextossolverglobalpendentes."
+}
