@@ -1,0 +1,7 @@
+# FT-003.44.4e.2b.2 — falha anterior do teto em distância
+
+Append1it4casos preservando3its12aceitos420d643b/af2b467. Transpor deterministicamente fragmento LowerHourssource-dependency aceito emteste6f168:produtoresLowerK→UpperKboundedcomlowerallpositiveinf0/Bmax15 ou9; rmissing/linkinvalid/producerbudget0/resourceK9/(1/8)=72maxDigits1. Guardar códigos nativos e resource-budget da origem,sem construir resultadoKfalso. ConsumidorUpperHoursbudgetnormal→dependency-unavailable/reasonoriginal/depsdistance/boundmaxattainednull/calcnulo/sourceDistanceref;calcorigem preservado porref,sem rótulo horas.
+
+Proxy da origem apenas conta getLINK e Reflect.getretornaoriginal:exigir0acessos depois da chamada,provando precedênciasourcefailure. Refs/ownedfreezes preservados. Converter camposmin/inf da matrizLower somente para máximoUpper e calcsingular;não transportar semânticademínimo nem permissões. FragmentooriginalpinaSHA e deve estar contido no testeLoweraceito6f168.
+
+Total4its16casos,direcionados+tiposlint/nativeJSON/136pins,580históricosnão rerodados. Driver20dc/preimageexata/templatepinado/cap22000/preflightvirtualtypeSEMefeitos. apply_upper_hours_source_dependency_test→verify_upper_hours_source_dependency_test,command_sequenceSEM inferência/expect_changestrue/requiredtest/commit supervisor. Budgetpróprio/recursohoras/snapshots/coerênciaexternacustossolver/FTglobalpendentes. Sem rede/manutençãoWorker/GitWorker.
