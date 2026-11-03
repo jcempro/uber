@@ -173,4 +173,68 @@ it("preserva ínfimo zero em horas sem inventar mínimo",()=>{
     expect(Object.isFrozen(lower)).toBe(false);
     expect(result.infimumConnectedHours).toBe(result.infimumCalculation.value);
   });
+
+it("preserva K disponível e diagnostica dependência temporal nas horas",()=>{
+const cases:{parameters:NumericParameter[]}[]=[
+ {parameters:parameters.filter(p=>p.id!=='t')},
+ {parameters:parameters.map(p=>p.id==='t'?{...p,input:{status:'provided',value:'0'}}:p)},
+ {parameters:parameters.map(p=>p.id==='t'?{...p,input:{status:'provided',value:'-1'}}:p)},
+ {parameters:parameters.map(p=>p.id==='t'?{...p,unit:'BRL/km'}:p)}
+];
+for(const fixture of cases){
+
+    const lower:RevenueLower={
+      case:"minimum",
+      minimumCreditedRevenue:{numerator:"15",denominator:"1"},
+      infimumCreditedRevenue:{numerator:"15",denominator:"1"},
+      minimumAttained:true
+    };
+    const parametersWithoutT=fixture.parameters;
+    const link=resolveDeclaredProportionalDistanceLink(declaration,parametersWithoutT,limits,context);
+    expect(link.status).toBe("partial");
+    if(link.status!=="partial")throw new Error("expected partial link");
+    expect(link.time.status).toBe("unavailable");
+    expect(link.revenue.status).toBe("positive");
+    expect(link.scopeMatch.status).toBe("scope-matched");
+    expect(link.dependencies).toStrictEqual(["connected-time-rate"]);
+    const distance=projectDeclaredRevenueLowerDistance(lower,link,limits);
+    expect(distance.status).toBe("conditional");
+    if(distance.status!=="conditional")throw new Error("expected conditional projection");
+    expect(distance.minimumAttained).toBe(true);
+    expect(distance.minimumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
+    expect(distance.infimumTotalDistance).toStrictEqual({numerator:"12",denominator:"1"});
+    expect(distance.minimumCalculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
+    expect(distance.infimumCalculation).toStrictEqual({status:"ready",value:{numerator:"12",denominator:"1"}});
+    expect(distance.dependencies).toBeNull();
+    expect(distance.sourceLower).toBe(lower);
+    expect(distance.link).toBe(link);
+    expect(distance).toMatchObject({
+      kind:"projection",
+      boundKind:"lower-only",
+      revenueDomain:"strictly-positive",
+      financialAdmission:"not-evaluated",physicalAdmission:"not-evaluated",
+      distanceBasis:"total-distance",
+      units:{sourceLower:"BRL",minimumTotalDistance:"km",infimumTotalDistance:"km"}
+    });
+    expect(Object.isFrozen(distance)).toBe(true);
+    expect(distance.minimumCalculation).not.toBeNull();
+    if(distance.minimumCalculation===null)throw new Error("expected minimum calculation");
+    expect(distance.minimumTotalDistance).toBe(distance.minimumCalculation.value);
+    expect(distance.infimumTotalDistance).toBe(distance.infimumCalculation.value);
+  
+ if(link.time.status!=='unavailable')throw new Error('expected unavailable time');
+ const result=projectDeclaredRevenueLowerHours(distance,limits);
+ expect(result.status).toBe('unavailable');
+ if(result.status!=='unavailable')throw new Error('expected unavailable hours');
+ expect(result.code).toBe('dependency-unavailable');
+ expect(result.dependencies).toStrictEqual(['connected-time-rate']);
+ expect(result.reason.length).toBeGreaterThan(0);
+ expect(result.minimumConnectedHours).toBeNull();expect(result.infimumConnectedHours).toBeNull();expect(result.minimumAttained).toBeNull();
+ expect(result.minimumCalculation).toBeNull();expect(result.infimumCalculation).toBeNull();
+ expect(result.sourceDistance).toBe(distance);expect(result.sourceDistance.link.time).toBe(link.time);
+ expect(result.sourceDistance.link.time).toMatchObject({status:'unavailable',code:link.time.code,reason:link.time.reason});
+ expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(result.dependencies)).toBe(true);
+
+}
+});
 });

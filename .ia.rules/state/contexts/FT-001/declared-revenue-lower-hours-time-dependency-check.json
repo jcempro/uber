@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2b.1",
+  "sourcePath": "src/domain/declared-revenue-lower-hours.ts",
+  "sourceSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "testPath": "src/domain/declared-revenue-lower-hours.test.ts",
+  "testSha256": "f34e08132359b0670d6f24171088fc676e65fddda207f4be88fe5caa3505953b",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-hours-time-dependency.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-hours-time-dependency.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 3,
+    "passed": 3,
+    "caseCount": 7,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte mínimo em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ínfimo zero em horas sem inventar mínimo",
+        "cases": 1
+      },
+      {
+        "title": "preserva K disponível e diagnostica dependência temporal nas horas",
+        "cases": 4
+      }
+    ],
+    "reportSha256": "f442bc18d4ef953ec920ad90322837cbb512035204707782921708358157d2c4"
+  },
+  "protectedFiles": 134,
+  "priorAcceptedTests": 573,
+  "priorSuiteRerun": false,
+  "limits": "LowerHours3its7casos incluindo tempoausente/zero/negativo/unidadeincompatível comK12preservado;573históricosnão rerodados/sourceunavailable/budget/recurso/snapshots/FTglobalpendentes."
+}
