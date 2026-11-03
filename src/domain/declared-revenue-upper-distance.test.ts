@@ -4,6 +4,8 @@ import type {DeclaredProportionalDistanceLink} from './declared-distance-link-sc
 import type {NumericParameter} from './model';
 import {resolveDeclaredProportionalDistanceLink} from './declared-distance-link-resolution';
 import {projectDeclaredRevenueUpperDistance,type RevenueUpper} from './declared-revenue-upper-distance';
+import {calculateExactProduct} from './exact-product';
+import {inspectExactLimits} from './exact-budget';
 const limits={maxInputLength:256,maxDigits:64};
 const declaration:DeclaredProportionalDistanceLink={
   "kind": "declared-proportional-total-distance",
@@ -217,6 +219,116 @@ describe('Extremo superior de receita em distância',()=>{
       expect(Object.isFrozen(upper),fixture.id).toBe(false);
       expect(JSON.stringify(fixture.link),fixture.id).toBe(before);
       expect(result).toMatchObject({kind:'projection',boundKind:'upper-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',units:{sourceMaximum:'BRL',maximumTotalDistance:'km'}});
+    }
+  });
+  it("preserva diagnóstico nativo quando o teto excede recursos",()=>{
+    const upper:RevenueUpper={case:"bounded",lower:{case:"all-positive",minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:"0",denominator:"1"},minimumAttained:false},maximumCreditedRevenue:{numerator:"9",denominator:"1"},maximumAttained:true};
+    const tiny={maxInputLength:256,maxDigits:1};
+    const parametersWithR0125=parameters.map((p):NumericParameter=>p.id==='r'?{...p,input:{status:'provided',value:'0.125'}}:p);
+    const link=resolveDeclaredProportionalDistanceLink(declaration,parametersWithR0125,limits,context);
+    const productResult=calculateExactProduct('divide',upper.maximumCreditedRevenue,{numerator:'1',denominator:'8'},tiny);
+    expect(productResult.status).toBe('unavailable');
+    if(productResult.status!=='unavailable')throw new Error('expected native failure');
+    expect(productResult.code).toBe('resource-budget');
+    expect(productResult.reason.trim().length).toBeGreaterThan(0);
+    expect(link.status).toBe("parameters-checked");
+    if(link.status!=="parameters-checked")throw new Error("expected checked link");
+    expect(link.scopeMatch.status).toBe("scope-matched");
+    expect(link.revenue.status).toBe("positive");
+    expect(link.revenue.value).toStrictEqual({numerator:"1",denominator:"8"});
+    const result=projectDeclaredRevenueUpperDistance(upper,link,tiny);
+    expect(result.status).toBe('unavailable');
+    if(result.status!=='unavailable')throw new Error('expected projection failure');
+    expect(result.code).toBe('calculation-unavailable');
+    expect(result.reason).toBe(productResult.reason);
+    expect(result.calculation).toStrictEqual(productResult);
+    expect(result.upperBound).toBeNull();
+    expect(result.maximumTotalDistance).toBeNull();
+    expect(result.maximumAttained).toBeNull();
+    expect(result.dependencies).toBeNull();
+    expect(result.sourceUpper).toBe(upper);
+    expect(result.link).toBe(link);
+    expect(result).toMatchObject({
+      kind:"projection",
+      boundKind:"upper-only",
+      revenueDomain:"strictly-positive",
+      financialAdmission:"not-evaluated",physicalAdmission:"not-evaluated",
+      distanceBasis:"total-distance",
+      units:{sourceMaximum:"BRL",maximumTotalDistance:"km"}
+    });
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(Object.isFrozen(upper)).toBe(false);
+    expect(Object.isFrozen(tiny)).toBe(false);
+  });
+  it("rejeita orçamento inválido antes de acessar Upper ou LINK",()=>{
+    const cases:readonly {id:string;policy:{maxInputLength:number;maxDigits:number}}[]=[
+  {id:'invalid-input-length',policy:{maxInputLength:0,maxDigits:64}},
+  {id:'invalid-digit-budget',policy:{maxInputLength:256,maxDigits:0}},
+];
+    const link=resolveDeclaredProportionalDistanceLink(declaration,parameters,limits,context);
+    expect(link.status).toBe('parameters-checked');
+    for(const fixture of cases){
+      const before=JSON.stringify(fixture.policy);
+      const native=inspectExactLimits(fixture.policy);
+      expect(native.valid,fixture.id).toBe(false);
+      if(native.valid)throw Error('Orçamento deveria ser inválido.');
+      let reads=0;
+      const sentinel:RevenueUpper={
+        get case():'bounded'{reads++;return 'bounded';},
+        get lower():RevenueUpper['lower']{reads++;return {case:'all-positive',minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:'0',denominator:'1'},minimumAttained:false};},
+        get maximumCreditedRevenue(){reads++;return {numerator:'9',denominator:'1'};},
+        get maximumAttained():true{reads++;return true;},
+      };
+      let linkReads=0;const guardedLink=new Proxy(link,{get(target,key,receiver){linkReads++;return Reflect.get(target,key,receiver);}});
+      let lengthReads=0,digitReads=0;
+      const policy={get maxInputLength(){lengthReads++;return fixture.policy.maxInputLength;},get maxDigits(){digitReads++;return fixture.policy.maxDigits;}};
+      const result=projectDeclaredRevenueUpperDistance(sentinel,guardedLink,policy);
+      expect(reads,fixture.id).toBe(0);
+      expect(linkReads,fixture.id).toBe(0);
+      expect(lengthReads,fixture.id).toBe(1);
+      expect(digitReads,fixture.id).toBe(1);
+      expect(result,fixture.id).toMatchObject({status:'unavailable',code:'invalid-budget',upperBound:null,maximumTotalDistance:null,maximumAttained:null,dependencies:null,calculation:null});
+      if(result.status!=='unavailable')throw Error('Projeção deveria estar indisponível.');
+      expect(result.reason,fixture.id).toBe(native.reason);
+      expect(result.reason.trim().length).toBeGreaterThan(0);
+      expect(result).toMatchObject({kind:'projection',boundKind:'upper-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',units:{sourceMaximum:'BRL',maximumTotalDistance:'km'}});
+      expect(result.sourceUpper).toBe(sentinel);
+      expect(Object.isFrozen(result)).toBe(true);
+      expect(Object.isFrozen(policy)).toBe(false);
+      expect(Object.is(result.link,guardedLink),fixture.id).toBe(true);
+      expect(Object.isFrozen(sentinel),fixture.id).toBe(false);
+      expect(JSON.stringify(fixture.policy),fixture.id).toBe(before);
+    }
+  });
+  it('preserva entradas e snapshots Upper com JSON determinístico',()=>{
+    const cases=[
+      {id:'finite',value:'15',unbounded:false,missingR:false,rate:'1.25',policy:{maxInputLength:256,maxDigits:64},expected:{status:'conditional'}},
+      {id:'unbounded',value:'0',unbounded:true,missingR:false,rate:'1.25',policy:{maxInputLength:256,maxDigits:64},expected:{status:'conditional'}},
+      {id:'dependency',value:'15',unbounded:false,missingR:true,rate:'1.25',policy:{maxInputLength:256,maxDigits:64},expected:{status:'unavailable',code:'dependency-unavailable'}},
+      {id:'budget',value:'15',unbounded:false,missingR:false,rate:'1.25',policy:{maxInputLength:256,maxDigits:0},expected:{status:'unavailable',code:'invalid-budget'}},
+      {id:'resource',value:'9',unbounded:false,missingR:false,rate:'0.125',policy:{maxInputLength:256,maxDigits:1},expected:{status:'unavailable',code:'calculation-unavailable'}},
+    ];
+    for(const fixture of cases){
+      const amount={numerator:fixture.value,denominator:'1'},policy={...fixture.policy};
+      const canonicalLower:RevenueUpper['lower']={case:'all-positive',minimumCreditedRevenue:null,infimumCreditedRevenue:{numerator:'0',denominator:'1'},minimumAttained:false};
+      const upper:RevenueUpper=fixture.unbounded?{case:'unbounded',lower:canonicalLower,maximumCreditedRevenue:null,maximumAttained:false}:{case:'bounded',lower:canonicalLower,maximumCreditedRevenue:amount,maximumAttained:true};
+      const local=parameters.map((p):NumericParameter=>p.id==='r'?{...p,input:{status:'provided',value:fixture.rate}}:p).filter(p=>!fixture.missingR||p.id!=='r');
+      const link=resolveDeclaredProportionalDistanceLink(declaration,local,limits,context),before=JSON.stringify([upper,policy,link]);
+      const a=projectDeclaredRevenueUpperDistance(upper,link,policy),b=projectDeclaredRevenueUpperDistance(upper,link,policy);
+      expect(a,fixture.id).toMatchObject(fixture.expected);
+      expect(b,fixture.id).toStrictEqual(a);
+      expect(JSON.stringify(b),fixture.id).toBe(JSON.stringify(a));
+      expect(JSON.parse(JSON.stringify(a)),fixture.id).toStrictEqual(a);
+      expect(JSON.stringify([upper,policy,link]),fixture.id).toBe(before);
+      expect(a.sourceUpper,fixture.id).toBe(upper);expect(a.link,fixture.id).toBe(link);
+      expect(Object.isFrozen(upper),fixture.id).toBe(false);expect(Object.isFrozen(amount),fixture.id).toBe(false);expect(Object.isFrozen(policy),fixture.id).toBe(false);
+      expect(Object.isFrozen(a),fixture.id).toBe(true);expect(Object.isFrozen(a.units),fixture.id).toBe(true);
+      if(a.dependencies!==null)expect(Object.isFrozen(a.dependencies),fixture.id).toBe(true);
+      for(const calc of [a.calculation])if(calc!==null){expect(Object.isFrozen(calc),fixture.id).toBe(true);if(calc.status==='ready')expect(Object.isFrozen(calc.value),fixture.id).toBe(true);}
+      const owned=()=>JSON.stringify([a.status,a.status==='unavailable'?[a.code,a.reason]:null,a.upperBound,a.maximumTotalDistance,a.maximumAttained,a.calculation,a.dependencies,a.units]);
+      const captured=owned();amount.numerator='99';policy.maxDigits=2;policy.maxInputLength=32;
+      expect(owned(),fixture.id).toBe(captured);
+      expect(a.sourceUpper,fixture.id).toBe(upper);
     }
   });
 });

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.2d",
+  "testSha256": "1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610",
+  "beforeSha256": "e9e2f1c9dbbf1826d190a5c593fc398615bb444c4aca4cef7e6bede5f63cf275",
+  "groups": [
+    {
+      "title": "converte teto finito com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ausência de teto com os dois limites inferiores canônicos",
+      "cases": 2
+    },
+    {
+      "title": "projeta limites superiores mesmo com tempo ausente",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar teto",
+      "cases": 8
+    },
+    {
+      "title": "preserva diagnóstico nativo quando o teto excede recursos",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento inválido antes de acessar Upper ou LINK",
+      "cases": 2
+    },
+    {
+      "title": "preserva entradas e snapshots Upper com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "protectedFiles": 132
+}

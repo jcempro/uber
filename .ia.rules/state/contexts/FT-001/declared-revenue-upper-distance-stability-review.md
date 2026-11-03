@@ -1,0 +1,5 @@
+# Revisão — FT-003.44.4c.2d
+
+ea50714a-2b4f-4107-b7ee-2d8024e1b2fb recebido uma vez, sequência determinística apply/verify exit0. Diff só imports nativos e3its8casos. Conferidos resource-budget com9/(1/8)=72 emaxDigits1/motivo nativo/cálculo retido/nulls; orçamento inválido2políticas capturado1vez/campo e0acessos a Upper/LINK;5snapshots JSON determinístico, inputs intactos/refs intencionais e owned congelado/estável após mutação. Igualdade estrutural ao cálculo nativo separado não prova identidade entre chamadas.
+
+Tipos/lint e7its22casosUpper passaram;132pins; relatório e0a81c2971dcd9fc937a63f551c9a8e24deada0804d431ac65ff92707492c917; teste1ff6fbb0ffee6ae47487dc3587aef88eac6c3887a57829f85cc0243dbd682610. Git terminal/live coincide mainahead85/continueMsupervisor/testeUpperM/2recibosnovos/zero commitsWorker. Live warning commit-graph ausente comexit0, sem bloqueio demonstrado. Q8S10rev1 confirmado. 566históricos não rerodados; aceite do microescopo Upper canônico, sem concluir coerência externa/horas/custos/solver/FT global.
