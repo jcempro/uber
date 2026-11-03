@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.3",
+  "mode": "partitioned-persisted-evidence",
+  "sourceCommit": "cd0a4052b846cedf4eb6332d69584ee295c0ab68",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "testSha256": "33a2afe5fbb736b01ded438c9aa86c2aa0a970eb85afb45e1f1e1f73f8d020f1",
+  "groups": [
+    {
+      "title": "converte minimo atingido com oraculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva infimo zero sem inventar minimo",
+      "cases": 1
+    },
+    {
+      "title": "converte receita mesmo com tempo ausente",
+      "cases": 1
+    },
+    {
+      "title": "na falha do infimo preserva diagnostico sem calcular minimo",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento inválido antes de acessar limite inferior",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar receita",
+      "cases": 8
+    },
+    {
+      "title": "preserva entradas e snapshots calculados com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "tests": {
+    "knownPassed": 566,
+    "partitions": [
+      {
+        "tests": 559,
+        "files": 70,
+        "evidence": ".cache/declared-distance-projection-immutability-tests-tests.json",
+        "sha256": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507"
+      },
+      {
+        "tests": 7,
+        "files": 1,
+        "cases": 20,
+        "evidence": ".cache/declared-revenue-lower-distance-immutability.json",
+        "sha256": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032"
+      }
+    ],
+    "fullSuiteRerun": false,
+    "files": 71,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0
+  },
+  "protectedFiles": 131,
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "evidenceOnly": true
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "evidenceOnly": true
+    }
+  ],
+  "evidenceJob": "f5ad1cea-e6fe-4326-99c3-b4ab92903114",
+  "limits": "Aceite matemático lower-only B/r de entradas canônicas,7grupos20casos.566conhecidosporevidênciasdisjuntas559históricos+7novos,semexecuçãointegralfresca.Budget→LINKnãoinstrumentado/falhamínimoisoladanãoprovocada/sourceLoweraliasoriginal.Semupper/horas/custos/coerênciacontextos/ótimoreal/FTglobal."
+}

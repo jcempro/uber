@@ -1,0 +1,7 @@
+# Revisãoa777707c — limite inferior aceito
+
+UMAconsulta/COMPLETEDcommand_sequenceSEM inferência;aggregate0geroubaseline/report. Provas disjuntas559/70arquivos(suíteoriginalvalidada peloassertProjectionResultsoficial)+7/1arquivo20casos(JSON080e/check1c64d900/AST[2,1,1,1,2,8,5]),131pinspreservados(source69/test33a/old129)/71arquivosteste. 566testesconhecidosporpartições persistidas,**não suíteintegral fresca566/566**. Nenhumtipolintteste reexecutado,maingate/perfilanteriorinalterados. Q8S10revision1 registrada após exame.
+
+Git terminal00:50:12Zmainahead74/HEADde45ace18c70e3688b21b5ba1751cb16bc3db3f9:somente2novosbaseline/report. Live mesmoHEAD+2Mcheckpointssupervisor(mtime00:50:28–30Zapóssnapshot),NÃOlistasequais. NenhumcommitWorker;supervisorcommitimediatodosartefatosaceitos.
+
+Aceitemódulomatemáticolower-onlyB/r de lower/linkCANÔNICOS:minimum/allpositive/timeparcial/recurso/budget/deps/imutabilidade. NãoJSONarbitrário/nãohorasuppercustoscontextossolverótimoreal/FTglobal. LimitaçõesLINKbudgetnãoinstrumentado/falhamínimoisoladanãoprovocada/alias.sourceLowerpreservadas. Próximaunidadeimplementará extremoSUPERIORBmax/r para intervalocanônicoNÃOvazio(bounded/unbounded),preservando diferençaentresem teto e desconhecido;tiposc30/e914jálevantados,nãoreexplorar.
