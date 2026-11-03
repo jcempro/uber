@@ -1,0 +1,7 @@
+# FT-003.44.4e.2c — orçamento próprio e produto do teto temporal
+
+Append2its3casos preservando4its16aceitoscca0c2c9/fc3444c. TransporfragmentLowerHoursbudget-resourcecontidonoteste6f168aceito:produtorUpperKbounded/lowerallpositiveinf0/Bmax9 comr1,t8→Kmax9conditional;consumermaxDigits1/nativeproduct9*8=72resource-budget. Horascalculation-unavailable/reason/cálculosingularnativoretido/boundmaxattainednull/depsnull/refsourceDistance. Igualdade estrutural a cálculo separado,nãoidentidadeentrechamadas.
+
+OwnbudgetmaxInputLength0 oumaxDigits0:expectativa inspectExactLimits literal,gettersdepolicy1cada/SourceProxy0propriedades antes de invalid-budget;reasonnativo/boundmaxattainednull/calcnulo/depsnull/ref/policyunfrozen/ownedrootfreeze. Transpor apenas tiposprodutores e campos de saída:nenhum mínimo/ínfimo épromovido a semânticaUpper. Fragmentopinado e vínculoaoLoweraceito comprovados.
+
+Total6its19casos,template<=22000/driver20dc/baseline136/580históricosnão rerodados. PreflightvirtualtypeSEMefeitos;apply_upper_hours_budget_resource_test→verify_upper_hours_budget_resource_test/oficiaistiposlint+somenteUpperHours/nativeJSON/136pins,command_sequenceSEM inferência/expect_changestrue/requiredteste/commit supervisor. SnapshotsincluindoUnbounded/coerênciaexternacustossolver/FTglobalpendentes. Sem rede/manutençãoWorker/GitWorker.
