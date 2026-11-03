@@ -1,0 +1,9 @@
+# FT-003.44.4b.2a.5 — diagnóstico de recurso sem mínimo calculado
+
+Sequência determinísticaSEM inferência:apply_lower_resource→verify_lower_resource. Recuperar quartoit do parcial20570841porAST;corrigircase/ROOT/admissões,callback map com retorno NumericParameter explícito,narrowing produto/root e chamada projetor comtiny. Adicionar importexact-product por anchorúnico(necessário ao corpo recuperado);preservar3itsanterioresbyteabyte. Inputs:lower minimumBmin=Binf9/1,r='0.125' canônico1/8,linkresolvidocomlimitsnormais/escopov/s;tinymaxInput256/maxDigits1 somente paraaritmética/projetor.
+
+Oráculo independente:9÷(1/8)=72 exigedoisdígitos,portantoresource-budget sobmaxDigits1. Produto nativo externo calcula MESMOSoperandos/mesmobudget;assertcode resource-budget/reasonnão vazia. ProjetorROOTunavailable/calculation-unavailable/reasonIGUALnative/infimumCalculationtoStrictEqualnative/minimumCalculationnull(EXIGÊNCIAde regressão do desvio985→4401)/Kmininfnull/minAttainednull/depsnull. Não usar toBe entre objetos produzidos por chamadas independentes. Comprovar linkchecked/scope/rpositive/value1/8 e manter sourceLower/link referências/metadadosROOTnot-evaluated/frozenroot/inputsbudgetlowernãocongelados.
+
+Apply:hash7737787f/2anchorsúnicos(import/EOF)/shaafter/recibo;verifypostexato/130pins/oficiaistiposlint+app:testSOMENTEalvo4its5casos(0failedpending)/reportABSguardnull/títulosidentificados. Arquivoampliadojustificanovatestagem;559históricosNÃO rerodados. expect_changestrue/requiredtest/commit supervisor. Normasantesefeitos;semoutrocorpo/produção/exploração/rede/GitWorker/localWorker.
+
+Apósessaunidadeos4corposparciaisoriginaisestarãorecuperados,masdependências/budget/imutabilidadecompleta/horasuppercontextossolver/FTglobalcontinuampendentes. Falha específica no cálculo do mínimo isolado não foi provocada(canonicalminimum tem min=inf),nãoalegarcobertura. Sem nova execução de testes já aprovados por precaução genérica.
