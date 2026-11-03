@@ -1,0 +1,30 @@
+  it('preserva entradas e snapshots calculados com JSON determinístico',()=>{
+    const cases=[
+      {id:'minimum',value:'15',allPositive:false,missingR:false,rate:'1.25',policy:{maxInputLength:256,maxDigits:64},expected:{status:'conditional'}},
+      {id:'all-positive',value:'0',allPositive:true,missingR:false,rate:'1.25',policy:{maxInputLength:256,maxDigits:64},expected:{status:'conditional'}},
+      {id:'dependency',value:'15',allPositive:false,missingR:true,rate:'1.25',policy:{maxInputLength:256,maxDigits:64},expected:{status:'unavailable',code:'dependency-unavailable'}},
+      {id:'budget',value:'15',allPositive:false,missingR:false,rate:'1.25',policy:{maxInputLength:256,maxDigits:0},expected:{status:'unavailable',code:'invalid-budget'}},
+      {id:'resource',value:'9',allPositive:false,missingR:false,rate:'0.125',policy:{maxInputLength:256,maxDigits:1},expected:{status:'unavailable',code:'calculation-unavailable'}},
+    ];
+    for(const fixture of cases){
+      const amount={numerator:fixture.value,denominator:'1'},policy={...fixture.policy};
+      const lower:RevenueLower=fixture.allPositive?{case:'all-positive',minimumCreditedRevenue:null,infimumCreditedRevenue:amount,minimumAttained:false}:{case:'minimum',minimumCreditedRevenue:amount,infimumCreditedRevenue:amount,minimumAttained:true};
+      const local=parameters.map((p):NumericParameter=>p.id==='r'?{...p,input:{status:'provided',value:fixture.rate}}:p).filter(p=>!fixture.missingR||p.id!=='r');
+      const link=resolveDeclaredProportionalDistanceLink(declaration,local,limits,context),before=JSON.stringify([lower,policy,link]);
+      const a=projectDeclaredRevenueLowerDistance(lower,link,policy),b=projectDeclaredRevenueLowerDistance(lower,link,policy);
+      expect(a,fixture.id).toMatchObject(fixture.expected);
+      expect(b,fixture.id).toStrictEqual(a);
+      expect(JSON.stringify(b),fixture.id).toBe(JSON.stringify(a));
+      expect(JSON.parse(JSON.stringify(a)),fixture.id).toStrictEqual(a);
+      expect(JSON.stringify([lower,policy,link]),fixture.id).toBe(before);
+      expect(a.sourceLower,fixture.id).toBe(lower);expect(a.link,fixture.id).toBe(link);
+      expect(Object.isFrozen(lower),fixture.id).toBe(false);expect(Object.isFrozen(amount),fixture.id).toBe(false);expect(Object.isFrozen(policy),fixture.id).toBe(false);
+      expect(Object.isFrozen(a),fixture.id).toBe(true);expect(Object.isFrozen(a.units),fixture.id).toBe(true);
+      if(a.dependencies!==null)expect(Object.isFrozen(a.dependencies),fixture.id).toBe(true);
+      for(const calc of [a.minimumCalculation,a.infimumCalculation])if(calc!==null){expect(Object.isFrozen(calc),fixture.id).toBe(true);if(calc.status==='ready')expect(Object.isFrozen(calc.value),fixture.id).toBe(true);}
+      const owned=()=>JSON.stringify([a.status,a.status==='unavailable'?[a.code,a.reason]:null,a.minimumTotalDistance,a.infimumTotalDistance,a.minimumAttained,a.minimumCalculation,a.infimumCalculation,a.dependencies,a.units]);
+      const captured=owned();amount.numerator='99';policy.maxDigits=2;policy.maxInputLength=32;
+      expect(owned(),fixture.id).toBe(captured);
+      expect(a.sourceLower,fixture.id).toBe(lower);
+    }
+  });

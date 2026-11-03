@@ -1,0 +1,9 @@
+# FT-003.44.4b.2d — imutabilidade e determinismo
+
+Sequência determinísticaSEM inferência:apply_lower_immutability→verify_lower_immutability. Append1it5vetoresliterais:minimum15/r1.25conditional;allpositive0conditional;missingrunavailabledependency;policy0unavailableinvalidbudget;B9/r.125/tiny1unavailablecalculation. Dadoscanônicos/expectedstatuscodesfixos,semderivarverdadedoProjetor. 6itsanteriorespreservadosbytes/130pins/produção69intacta.
+
+Cada vetor:duaschamadascomMESMOSinputs→deepEqual/mesmoJSON;JSONroundtripantesdequalquermutação;inputslower/policy/linksemalteração e não congelar lower/amount/policy. OutputsROOT/units/deps nãonull/nativecalcs+readyvalues congelados,refs sourceLower/linkoriginais. NãoatribuirfreezeLINKcanônicoaoProjetor(nãoéowned). Statuscodesesperadosvalidam5caminhos,nãoapenasigualdadecircular de outputs.
+
+Depois de validar snapshots,capturar fingerprint somenteOWNED(status/diagnósticos/calcs/distâncias/attained/deps/units),mutaramount e policy externos e exigir fingerprintinalterado. **sourceLower preserva aliasoriginal**;seusvalores refletidos podemmudar apósmutação externa:excluirsourceLower/link dofingerprint e não exigir JSONraiz estávelapósessaalteração. Não chamar projetor novamentecom lowerjáalterado. Imutabilidade é estruturaldosobjetosowned eproibição de mutar/congelarinputs,nãodeep-freeze do grafo deentrada.
+
+Applyhash4ea4/EOFúnico/postsha/recibo;verifyoficiais tiposlint+app:testSOMENTE7its20casos(0failedpending)/reportABSguardnull/títulos/sha. Unit source≤22000bytes;seexceder segmentar,nãoafrouxarguarda. expect_changestrue/requiredtest/commit supervisor. Normasantesefeitos/semrede/exploração/GitWorker/localWorker;559históricosnão rerodados/semagregadofresco. Próximoaceiteagregado deevidênciasreutilizadas,semtestesduplicados;horasuppercontextossolver/FTglobalpendentes. LINKbudgetnãoinstrumentado/minimofalhaisoladanãoprovocadapreservados.
