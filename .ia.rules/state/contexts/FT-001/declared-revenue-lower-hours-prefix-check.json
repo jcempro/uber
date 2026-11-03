@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.1a",
+  "sourceSha256": "139c301b4b72de7830ae298117aec736eccedb84176dd2aaf860c84304f8f323",
+  "partial": true,
+  "remaining": "WORKER_IMPLEMENTATION_REQUIRED",
+  "virtualTypeErrors": 0,
+  "unusedChecks": false,
+  "officialChecks": false,
+  "functionalTests": false,
+  "protectedFiles": 133,
+  "priorAcceptedTests": 573
+}

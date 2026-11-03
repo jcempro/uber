@@ -13,4 +13,9 @@ export type DeclaredRevenueLowerHours=HoursMetadata & {readonly sourceDistance:D
 const metadata:HoursMetadata=Object.freeze({kind:'projection',boundKind:'lower-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',timeBasis:'connected-time',units:Object.freeze({sourceDistance:'km',minimumConnectedHours:'h',infimumConnectedHours:'h'})});
 const dependencyReason='Dependências temporais do vínculo não resolvidas; consulte os diagnósticos preservados.';
 
-export function projectDeclaredRevenueLowerHours(sourceDistance:DeclaredRevenueLowerDistance,limits:ExactLimits):DeclaredRevenueLowerHours{throw new Error('WORKER_IMPLEMENTATION_REQUIRED');}
+export function projectDeclaredRevenueLowerHours(sourceDistance:DeclaredRevenueLowerDistance,limits:ExactLimits):DeclaredRevenueLowerHours{
+ const snapshot=inspectExactLimits(limits);
+ if(!snapshot.valid)return Object.freeze({...metadata,status:'unavailable',code:'invalid-budget',reason:snapshot.reason,sourceDistance,dependencies:null,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
+ if(sourceDistance.status==='unavailable')return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:sourceDistance.reason,sourceDistance,dependencies:Object.freeze<HoursDependency[]>(['distance']),minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
+ throw new Error('WORKER_IMPLEMENTATION_REQUIRED');
+}
