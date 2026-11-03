@@ -1,0 +1,5 @@
+# Aceite FT-003.44.4e.2b.2
+
+0a08b1c3 recebido uma vez;command_sequenceapply0/verify0. Append4falhasUpperK nativas conferidas:rmissing/linkinvalid/producerbudget0/recursoK9/(1/8)maxDigits1(codecalculation-unavailable/calcresource-budget). Consumidorhorasbudgetnormal mantémreasonoriginal/ref/cálculoorigem/depsdistance,boundmaxattainednull/calchorasnull. Proxy sobre origem conta0getLINK e devolve valores originais;root/depsfreeze. Trêsgruposanteriorespreservados.
+
+Testecca0c2c9/fonte177474a8;4its16casos/tiposlinttestes0/136pins/JSON751eff3115bc98181161a56fd2c8d1d469f76bd51345aff78b5d975b9f4b6796. Q8S10rev1 confirmado após revisão. Gitterminal/live iguais mainahead114/continueMsupervisor/testM/2novosrecibos,zero commitsWorker.580históricosnão rerodados. Próximosbudgetpróprio/recursohoras/snapshots/coerênciaexternacustossolver/FTglobalpendentes;semalegarJSONarbitrário.
