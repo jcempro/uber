@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2b.2",
+  "prefix": "declared-revenue-lower-hours-source-dependency",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency-unit.md",
+  "target": "src/domain/declared-revenue-lower-hours.test.ts",
+  "beforeSha256": "f34e08132359b0670d6f24171088fc676e65fddda207f4be88fe5caa3505953b",
+  "sourcePath": "src/domain/declared-revenue-lower-hours.ts",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency.test.skeleton",
+  "testSha256": "610a1b57a8d66ab445f904b6945c57ecfdfcf5eaeccdaebc69b3e85a8f322e2c",
+  "groups": [
+    {
+      "title": "converte mínimo em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ínfimo zero em horas sem inventar mínimo",
+      "cases": 1
+    },
+    {
+      "title": "preserva K disponível e diagnostica dependência temporal nas horas",
+      "cases": 4
+    },
+    {
+      "title": "preserva falha anterior da distância antes de acessar o LINK",
+      "cases": 4
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    "src/domain/declared-revenue-lower-hours.ts": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+    "src/domain/declared-revenue-lower-distance.test.ts": "33a2afe5fbb736b01ded438c9aa86c2aa0a970eb85afb45e1f1e1f73f8d020f1",
+    ".ia.rules/state/contexts/FT-001/lower-hours-test-unit.mjs": "fb2e082a8f220d5c533cb9fc2c08b429b44c989a118683cc2352db1d624538b1",
+    ".ia.rules/state/contexts/FT-001/verification-diagnostics.mjs": "7fd327b8d92d0b82c67c3a548c0e8e0b3e326e19375b0eee8748ecb82b0292a5",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-minimum.test.skeleton": "09d78592edfd26d9beedc9d7ff18ca9d67d40cf98fde979a914f849585b28681",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-minimum-unit.md": "3770adccbe1742e101621fc91dc7c2c4acc0182d62f658f461fc22023a5a8807",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-baseline.json": "f700b529d4a67682e90ff597d53d73c671817bb1b83a0124e5548b47d745a4a2",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-time-dependency-unit.md": "655b79607dfaca81dee98766b7c7d8ce328881c468401cb1461da9aa8b21411f",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-time-dependency.test.skeleton": "f34e08132359b0670d6f24171088fc676e65fddda207f4be88fe5caa3505953b",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-minimum-manifest.json": "7992751fefd270969dad490f42b0765aae1e61a0d7f8deeddc803fbc09225815",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency-unit.md": "c94ac41d35bbb68a6219fab306f4cc111794047cc076da721677da17226d90be",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency.test.skeleton": "610a1b57a8d66ab445f904b6945c57ecfdfcf5eaeccdaebc69b3e85a8f322e2c",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency.append.skeleton": "3091d794c1051b3162443846085e9a1e25a0d13008a2d8d87329ccf534882a61",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-time-dependency-manifest.json": "c8ad1668d20111c683da33d13cbf299ee349b6d857a8bd0e88eadf017ed47472"
+  },
+  "replacements": [
+    {
+      "operation": "append before describe closing brace",
+      "fragment": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-source-dependency.append.skeleton",
+      "priorGroupsPreserved": 3
+    }
+  ],
+  "limits": "LowerHours4its11casos incluindo4falhasKanteriores/reasonref/depsdistance/LINK0acessos;573históricosnão rerodados/budgetpróprio/recursohoras/snapshots/FTglobalpendentes."
+}

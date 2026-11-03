@@ -1,0 +1,7 @@
+# FT-003.44.4d.2b.2 — falha de distância antecede o tempo
+
+Append1it4casos, preservando3its7casos f34e0813/b58f5bf. Produzir DeclaredRevenueLowerDistance nativo unavailable por r ausente, declaração inválida, orçamento inválido do produtorK e recurso do produtorK(9/(1/8)=72,maxDigits1). Conferir código esperado na origem e resource-budget no último cálculo nativo; não fabricar resultados K. ConsumidorHoras usa orçamento normal64, portanto seu diagnóstico é dependency-unavailable/reason original/depsdistance e campos/calcs própriosnull. Calcs anteriores continuam em sourceDistance ref, sem rotular km como horas.
+
+Proxy sobre origem nativa apenas conta get('link') e devolve Reflect.get original; exigir0acessos depois da chamada (ordem sourcefailure antes de LINK). Preservar referência Proxy e cálculos da origem por identidade; root/depsfreeze. Não usar sourceDistance Proxy como prova de JSON arbitrário. Guardas defensivasLINK/scope em entradaKconditional inconsistente não são exercitadas.
+
+append exato do fragmento aprovado ao describe/manifestpreimage+postimage/driverfb2e/baseline134. apply_lower_hours_source_dependency_test→verify_lower_hours_source_dependency_test,command_sequenceSEM inferência/expect_changestrue/requiredtest/commit supervisor. Total4its11casos após apply; préviavirtualtypeSEMefeitos/oficiais tiposlint+somenteLowerHours/nativeJSON/134pins.573históricosnão rerodados. Budgetpróprio/recursohoras/snapshots/upperhours/coerênciaexterna/custossolver/FTglobalpendentes. Sem rede/manutençãoWorker/GitWorker.
