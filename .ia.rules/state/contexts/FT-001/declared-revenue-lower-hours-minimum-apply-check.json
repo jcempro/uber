@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2a",
+  "testSha256": "09d78592edfd26d9beedc9d7ff18ca9d67d40cf98fde979a914f849585b28681",
+  "beforeSha256": null,
+  "groups": [
+    {
+      "title": "converte mínimo em horas com oráculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva ínfimo zero em horas sem inventar mínimo",
+      "cases": 1
+    }
+  ],
+  "protectedFiles": 134
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2a",
+  "sourcePath": "src/domain/declared-revenue-lower-hours.ts",
+  "sourceSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "testPath": "src/domain/declared-revenue-lower-hours.test.ts",
+  "testSha256": "09d78592edfd26d9beedc9d7ff18ca9d67d40cf98fde979a914f849585b28681",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-hours-minimum.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-hours-minimum.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 2,
+    "passed": 2,
+    "caseCount": 3,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte mínimo em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ínfimo zero em horas sem inventar mínimo",
+        "cases": 1
+      }
+    ],
+    "reportSha256": "e4b97f0f5c07235c8dfad0e56b6c44b5354eddd07b2b40261a269a05a2147179"
+  },
+  "protectedFiles": 134,
+  "priorAcceptedTests": 573,
+  "priorSuiteRerun": false,
+  "limits": "LowerHours2its3casos mínimo racional/ínfimo0;573históricos não rerodados,demaiscoberturas/upperhours/coerênciaexterna/custossolver/FTglobalpendentes."
+}
