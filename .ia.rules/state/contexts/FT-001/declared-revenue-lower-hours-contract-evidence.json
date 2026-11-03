@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "sourceJob": "48e78909-fb76-40c5-90db-04414508c742",
+  "evidencePath": "C:/Users/admin/.codex-local-worker/jobs/48e78909-fb76-40c5-90db-04414508c742/evidence.jsonl",
+  "evidenceSha256": "97f37da199468652123368194bb2450bce04ac3ec43186772982adcaf55f14b9",
+  "verification": "Trechos AST extraídos das leituras persistidas; conteúdo completo das três leituras comparado linha a linha às fontes canônicas na revisão, sem diferenças.",
+  "question": "Proponha uma única assinatura conceitual para compor LowerK→horas: receber resultado K aceito ou recalcular B/r? Justifique preservação da origem LINK e da indisponibilidade anterior, sem implementar; ressalve lacunas tipadas transitivas não fornecidas.",
+  "extracted": [
+    {
+      "path": "src/domain/declared-revenue-lower-distance.ts",
+      "declarations": [
+        {
+          "name": "ReadyProduct",
+          "startLine": 8,
+          "text": "type ReadyProduct=Extract<ExactProductResult,{status:'ready'}>;"
+        },
+        {
+          "name": "DeclaredRevenueLowerDistance",
+          "startLine": 11,
+          "text": "export type DeclaredRevenueLowerDistance=LowerMetadata & {readonly sourceLower:RevenueLower;readonly link:DeclaredDistanceLinkResolution} & (\n |{readonly status:'conditional';readonly dependencies:null;readonly minimumTotalDistance:ExactRational|null;readonly infimumTotalDistance:ExactRational;readonly minimumAttained:boolean;readonly minimumCalculation:ReadyProduct|null;readonly infimumCalculation:ReadyProduct}\n |{readonly status:'unavailable';readonly code:'invalid-budget'|'dependency-unavailable'|'calculation-unavailable';readonly reason:string;readonly dependencies:readonly LowerDependency[]|null;readonly minimumTotalDistance:null;readonly infimumTotalDistance:null;readonly minimumAttained:null;readonly minimumCalculation:ExactProductResult|null;readonly infimumCalculation:ExactProductResult|null}\n);"
+        }
+      ]
+    },
+    {
+      "path": "src/domain/declared-distance-link-resolution.ts",
+      "declarations": [
+        {
+          "name": "Positive",
+          "startLine": 11,
+          "text": "type Positive=Extract<PositiveScopedCoefficientResult,{status:'positive'}>;"
+        },
+        {
+          "name": "Linked",
+          "startLine": 12,
+          "text": "type Linked={readonly link:DeclaredProportionalDistanceLink;readonly scopeMatch:ScopeMatchResult;readonly issues:readonly LinkIssue[]};"
+        },
+        {
+          "name": "DeclaredDistanceLinkResolution",
+          "startLine": 13,
+          "text": "export type DeclaredDistanceLinkResolution=NotAdmitted & (\n |{readonly status:'unavailable';readonly code:'invalid-budget'|'invalid-link';readonly reason:string;readonly issues:readonly LinkIssue[];readonly link:null;readonly scopeMatch:null;readonly revenue:null;readonly time:null;readonly dependencies:null}\n |(Linked & {readonly status:'parameters-checked';readonly revenue:Positive;readonly time:Positive;readonly dependencies:readonly LinkDependency[];readonly reason:null})\n |(Linked & {readonly status:'partial';readonly revenue:PositiveScopedCoefficientResult;readonly time:PositiveScopedCoefficientResult;readonly dependencies:readonly LinkDependency[];readonly reason:string})\n);"
+        }
+      ]
+    },
+    {
+      "path": "src/domain/exact-product.ts",
+      "declarations": [
+        {
+          "name": "ExactProductOperation",
+          "startLine": 13,
+          "text": "export type ExactProductOperation = 'multiply' | 'divide';"
+        },
+        {
+          "name": "ExactProductResult",
+          "startLine": 16,
+          "text": "export type ExactProductResult =\n  | { readonly status: 'ready'; readonly value: ExactRational }\n  | { readonly status: 'unavailable'; readonly code: ExactProductFailureCode; readonly reason: string };"
+        }
+      ]
+    }
+  ]
+}

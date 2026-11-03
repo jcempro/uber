@@ -1,0 +1,7 @@
+# Revisão FT-003.44.4d.0
+
+48e78909 recebido uma vez, FAILED/WORKER_INCOMPLETE. Seis leituras requeridas concluídas; quatro releituras posteriores sem progresso, orientação strategy_adaptation no segundo evento e bloqueio strategy_blocked no quarto. Nenhuma resposta contratual; falha na conclusão da análise, não evidência de falha de infraestrutura. Git terminal e atual mainahead89/continueM supervisor, sem efeitos Worker. Q8S3rev1 confirmado em2026-11-03T12:48:15.160Z.
+
+Preservadas leituras em evidence.jsonl SHA97f37da199468652123368194bb2450bce04ac3ec43186772982adcaf55f14b9. Comparação determinística linha a linha das três leituras de código com fontes correntes:sem diferenças; Lower69de2e88/linkdc941256/exactProductfdc99693. Extração AST dos tipos diretamente necessários persistida em declared-revenue-lower-hours-contract-evidence.json, com paths e linhas; sem nova exploração.
+
+Correção44.4d.0r: uma decisão de composição, resultadoK pronto versus recalcularB/r, origemLINK/indisponibilidade, proposta de assinatura e lacunas transitivas explicitadas. provided_evidence read-only/JSONaté150palavras/sem ferramentas nem leituras requeridas novas. Mudança material: elimina circuito de releituras e reduz três APIs completas a seis declarações recuperadas. Não reinicia job anterior, não altera ambiente ou localWorker. Próximas questões temporal/mínimo/diagnósticos e implementação permanecem separadas;573conhecidosSEMfullrerun/FTglobalpendente.
