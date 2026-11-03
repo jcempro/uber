@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.1r",
+  "target": "src/domain/declared-revenue-upper-distance.ts",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json",
+  "beforeSha256": "217a92a95062e2795d74d7aa76b8776ca8dbb66ed95f901b8c498f17cd7bac78",
+  "afterSha256": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+  "edits": [
+    [
+      "Object.freeze(['link'] as const)",
+      "Object.freeze<UpperDependency[]>(['link'])"
+    ],
+    [
+      "maximumTotalDistance:null,maximumAttained:false,calculation:null",
+      "maximumTotalDistance:null,maximumAttained:upper.maximumAttained,calculation:null"
+    ],
+    [
+      "maximumTotalDistance:calculation.value,maximumAttained:true,calculation:calculation",
+      "maximumTotalDistance:calculation.value,maximumAttained:upper.maximumAttained,calculation:calculation"
+    ]
+  ],
+  "controller": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-contract-repair-control.mjs",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-contract-repair-unit.md": "5955879b9f5b8a68df92d9b799c337fe263402090c0fcb10e370db6acb8f25ca",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-contract-repair.mjs": "0cf2800bf5d8b18e4da65469e8da156a83eb9056701f028e6c1dbe5e9a74c6f9",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-contract-repair-control.mjs": "61f920d94acd7360d6c8d7fa6eb8e8dad3d79e3ecd2e5c0cd1f661be761f8c45",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-control.mjs": "04000beb0ee799a9d34d1e9d741d422d3b4f5f2ef807f747627261556deca061",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-manifest.json": "baec9d0abf666f567b9bf4c474f94863b3ccaa44009f7e910b8d5915b1a71703",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-source-check.json": "8dba330a125a2f0aaa873f91489b8cf94f5aa44b366c052d77e076c05ddff1a6",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance.prelude.skeleton": "3ffc83075c78251a921fa73e6d77e72c87918246c9a826fbda213fdb657885f3",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json": "75bde2028c10de13f673e8d44a841be3508fe27bdfee7a59058225bd195c1d95"
+  }
+}

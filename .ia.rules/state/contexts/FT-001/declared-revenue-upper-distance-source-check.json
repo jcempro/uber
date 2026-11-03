@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4c.1",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "sourceSha256": "217a92a95062e2795d74d7aa76b8776ca8dbb66ed95f901b8c498f17cd7bac78",
+  "preludeSha256": "3ffc83075c78251a921fa73e6d77e72c87918246c9a826fbda213fdb657885f3",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    }
+  ],
+  "protectedFiles": 131,
+  "newFunctionTested": false,
+  "priorAcceptedTests": 566,
+  "limits": "Aceite upper-only fonte/tipos/lint;testes novos/horas/contextos/solver/global pendentes.566conhecidosporpartiçõesnão testam a função nova."
+}

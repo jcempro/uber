@@ -1,0 +1,7 @@
+# FT-003.44.4c.1r — alinhar três expressões ao contrato
+
+cbf8251d recebido UMAvez/COMPLETEDinferência/Q8S7rev1:corpo real217a92a9/tiposlint0/131pins,mas usa as const proibido pela unidade e flags false/true no lugar de upper.maximumAttained solicitado. Flags literais são equivalentes para inputs canônicos admitidos,não alegar bug numérico. Primeiro verify foi no stub;houve edições rejeitadas. Não repetir análise nem implementação.
+
+Sequência determinísticaSEM inferência:repair_upper_source_contract→verify_upper_source_contract. Somente3substituições únicas previamente enumeradas:freeze(['link'] as const)→freeze<UpperDependency[]>(['link']);flag unbounded e finite→upper.maximumAttained nos dois retornos. Preimage217a/postsha/anchors/prefixo/131pins,recibo,relatório source-check original preservado. Clone verificador existente só muda nome do report para contract-repair-check;tipos/lint oficiais novamente justificados pela edição. Nenhumteste funcionalnovo,NÃO566testesfunçãoUpper.
+
+expect_changestrue/requiredsrc/domain/declared-revenue-upper-distance.ts/commit supervisor. Normasantesefeitos/guards/idempotência;semhelpers/imports/outrosramos/produçãoLower/network/GitWorker/localWorker. Depois de revisãoaceite,commitsource e iniciar testesUpper(máximo finito/sem teto/deps/budget/recurso/refs);lower agregado131pins/566CONHECIDOSdisjuntospreservado. Coerênciacontextos/horascustos/solver/FTglobalpendentes.
