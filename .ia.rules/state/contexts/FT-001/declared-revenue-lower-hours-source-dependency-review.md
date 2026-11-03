@@ -1,0 +1,5 @@
+# Aceite FT-003.44.4d.2b.2
+
+d46db5b6 recebido uma vez;command_sequenceapply0/verify0. Append4casos conferido:r ausente/linkinválido/budgetinválidoprodutorK/recursoK9/(1/8)maxDigits1 geram falhas nativas com code/reason esperado,último infimumCalculation resource-budget. Consumidor usa orçamento válido e retorna dependency-unavailable/reasonoriginal/depsdistance,campos/calcsdehorasnull. Proxy sobre origem retorna todos valores originais e contou0getLINK;referência Proxy/calcs daorigem preservadas. Wrappers/depsfreeze;3gruposanteriores intactos.
+
+Teste610a1b57/fonte28fa2f2f;4its11casos/tiposlinttestes0/134pins/JSON04a638f047146a582414f650abefe61a2c127d5a22adb05c00bb226026ef1531. Q8S10rev1 confirmado após revisão. Gitterminal/live iguais mainahead100/continueMsupervisor/testM/2novosrecibos,sem commits Worker.573históricosnão rerodados. Próximo budgetpróprio e recurso do produtoK*t,depois snapshots;demaisfrentes/FTglobalpendentes. Não afirmar JSONarbitrário nem execução de guardas defensivas sobreKconditionalinconsistente.

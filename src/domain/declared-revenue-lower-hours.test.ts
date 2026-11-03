@@ -237,4 +237,44 @@ for(const fixture of cases){
 
 }
 });
+
+it('preserva falha anterior da distância antes de acessar o LINK',()=>{
+ const lower:RevenueLower={case:'minimum',minimumCreditedRevenue:{numerator:'15',denominator:'1'},infimumCreditedRevenue:{numerator:'15',denominator:'1'},minimumAttained:true};
+ const validLink=resolveDeclaredProportionalDistanceLink(declaration,parameters,limits,context);
+ const resourceParameters:NumericParameter[]=parameters.map(p=>p.id==='r'?{...p,input:{status:'provided',value:'.125'}}:p);
+ const resourceLink=resolveDeclaredProportionalDistanceLink(declaration,resourceParameters,limits,context);
+ const nine:RevenueLower={case:'minimum',minimumCreditedRevenue:{numerator:'9',denominator:'1'},infimumCreditedRevenue:{numerator:'9',denominator:'1'},minimumAttained:true};
+ const cases=[
+  {name:'missing-r',distance:projectDeclaredRevenueLowerDistance(lower,resolveDeclaredProportionalDistanceLink(declaration,parameters.filter(p=>p.id!=='r'),limits,context),limits),code:'dependency-unavailable'},
+  {name:'invalid-link',distance:projectDeclaredRevenueLowerDistance(lower,resolveDeclaredProportionalDistanceLink({...declaration,kind:'invalid'},parameters,limits,context),limits),code:'dependency-unavailable'},
+  {name:'producer-budget',distance:projectDeclaredRevenueLowerDistance(lower,validLink,{...limits,maxDigits:0}),code:'invalid-budget'},
+  {name:'producer-resource',distance:projectDeclaredRevenueLowerDistance(nine,resourceLink,{...limits,maxDigits:1}),code:'calculation-unavailable'}
+ ];
+ for(const fixture of cases){
+  const distance=fixture.distance;
+  expect(distance.status).toBe('unavailable');
+  if(distance.status!=='unavailable')throw new Error('expected unavailable source distance');
+  expect(distance.code).toBe(fixture.code);expect(distance.reason.length).toBeGreaterThan(0);
+  if(fixture.name==='producer-resource'){
+   const native=distance.infimumCalculation;
+   expect(native).not.toBeNull();
+   if(native===null||native.status!=='unavailable')throw new Error('expected native resource diagnostic');
+   expect(native.code).toBe('resource-budget');expect(native.reason.length).toBeGreaterThan(0);
+  }
+  let linkReads=0;
+  const guarded=new Proxy(distance,{get(target,key,receiver){if(key==='link')linkReads++;return Reflect.get(target,key,receiver);}});
+  const result=projectDeclaredRevenueLowerHours(guarded,limits);
+  expect(linkReads).toBe(0);
+  expect(result.status).toBe('unavailable');
+  if(result.status!=='unavailable')throw new Error('expected source-dependent hours');
+  expect(result.code).toBe('dependency-unavailable');expect(result.reason).toBe(distance.reason);
+  expect(result.dependencies).toStrictEqual(['distance']);
+  expect(result.minimumConnectedHours).toBeNull();expect(result.infimumConnectedHours).toBeNull();expect(result.minimumAttained).toBeNull();
+  expect(result.minimumCalculation).toBeNull();expect(result.infimumCalculation).toBeNull();
+  expect(result.sourceDistance).toBe(guarded);
+  expect(result.sourceDistance.minimumCalculation).toBe(distance.minimumCalculation);
+  expect(result.sourceDistance.infimumCalculation).toBe(distance.infimumCalculation);
+  expect(Object.isFrozen(result)).toBe(true);expect(Object.isFrozen(result.dependencies)).toBe(true);
+ }
+});
 });

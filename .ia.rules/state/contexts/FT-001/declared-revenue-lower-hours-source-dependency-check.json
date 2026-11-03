@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.2b.2",
+  "sourcePath": "src/domain/declared-revenue-lower-hours.ts",
+  "sourceSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "testPath": "src/domain/declared-revenue-lower-hours.test.ts",
+  "testSha256": "610a1b57a8d66ab445f904b6945c57ecfdfcf5eaeccdaebc69b3e85a8f322e2c",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:test\n> node scripts/check-runtime.mts && vitest run src/domain/declared-revenue-lower-hours.test.ts --reporter=json --outputFile=D:\\trampo\\jcem.pro-uber\\.cache\\declared-revenue-lower-hours-source-dependency.json\n\nJSON report written to D:/trampo/jcem.pro-uber/.cache/declared-revenue-lower-hours-source-dependency.json\n",
+      "stderr": ""
+    }
+  ],
+  "tests": {
+    "total": 4,
+    "passed": 4,
+    "caseCount": 11,
+    "failed": 0,
+    "pending": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "title": "converte mínimo em horas com oráculos racionais independentes",
+        "cases": 2
+      },
+      {
+        "title": "preserva ínfimo zero em horas sem inventar mínimo",
+        "cases": 1
+      },
+      {
+        "title": "preserva K disponível e diagnostica dependência temporal nas horas",
+        "cases": 4
+      },
+      {
+        "title": "preserva falha anterior da distância antes de acessar o LINK",
+        "cases": 4
+      }
+    ],
+    "reportSha256": "04a638f047146a582414f650abefe61a2c127d5a22adb05c00bb226026ef1531"
+  },
+  "protectedFiles": 134,
+  "priorAcceptedTests": 573,
+  "priorSuiteRerun": false,
+  "limits": "LowerHours4its11casos incluindo4falhasKanteriores/reasonref/depsdistance/LINK0acessos;573históricosnão rerodados/budgetpróprio/recursohoras/snapshots/FTglobalpendentes."
+}
