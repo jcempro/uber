@@ -14,4 +14,26 @@ export type DeclaredRevenueUpperHours=HoursMetadata & {readonly sourceDistance:D
 const metadata:HoursMetadata=Object.freeze({kind:'projection',boundKind:'upper-only',revenueDomain:'strictly-positive',financialAdmission:'not-evaluated',physicalAdmission:'not-evaluated',distanceBasis:'total-distance',timeBasis:'connected-time',units:Object.freeze({sourceDistance:'km',maximumConnectedHours:'h'})});
 const dependencyReason='Dependências temporais do vínculo não resolvidas; consulte os diagnósticos preservados.';
 
-export function projectDeclaredRevenueUpperHours(sourceDistance:DeclaredRevenueUpperDistance,limits:ExactLimits):DeclaredRevenueUpperHours{throw new Error('WORKER_IMPLEMENTATION_REQUIRED');}
+export function projectDeclaredRevenueUpperHours(sourceDistance:DeclaredRevenueUpperDistance,limits:ExactLimits):DeclaredRevenueUpperHours{
+ const snapshot=inspectExactLimits(limits);
+ if(!snapshot.valid)return Object.freeze({...metadata,status:'unavailable',code:'invalid-budget',reason:snapshot.reason,sourceDistance,upperBound:null,maximumConnectedHours:null,maximumAttained:null,calculation:null,dependencies:null});
+ if(sourceDistance.status==='unavailable')return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:sourceDistance.reason,sourceDistance,upperBound:null,maximumConnectedHours:null,maximumAttained:null,calculation:null,dependencies:Object.freeze<HoursDependency[]>(['distance'])});
+ const link=sourceDistance.link;
+if(link.status==='unavailable'){
+    return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:dependencyReason,sourceDistance,upperBound:null,maximumConnectedHours:null,maximumAttained:null,calculation:null,dependencies:Object.freeze<HoursDependency[]>(['link'])});
+  }
+if(link.scopeMatch.status!=='scope-matched' || link.time.status!=='positive'){
+    const deps:HoursDependency[]=[];
+    if(link.scopeMatch.status!=='scope-matched') deps.push('link-scope');
+    if(link.time.status!=='positive') deps.push('connected-time-rate');
+    return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:dependencyReason,sourceDistance,upperBound:null,maximumConnectedHours:null,maximumAttained:null,calculation:null,dependencies:Object.freeze(deps)});
+  }
+if(sourceDistance.upperBound==='unbounded'){
+    return Object.freeze({...metadata,status:'conditional',sourceDistance,upperBound:'unbounded',maximumConnectedHours:null,maximumAttained:sourceDistance.maximumAttained,calculation:null,dependencies:null});
+  }
+const calculation=calculateExactProduct('multiply',sourceDistance.maximumTotalDistance,link.time.value,snapshot.limits);
+if(calculation.status==='unavailable'){
+    return Object.freeze({...metadata,status:'unavailable',code:'calculation-unavailable',reason:calculation.reason,sourceDistance,upperBound:null,maximumConnectedHours:null,maximumAttained:null,calculation:calculation,dependencies:null});
+  }
+return Object.freeze({...metadata,status:'conditional',sourceDistance,upperBound:'finite',maximumConnectedHours:calculation.value,maximumAttained:sourceDistance.maximumAttained,calculation:calculation,dependencies:null});
+}

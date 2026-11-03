@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4e.1",
+  "beforeSha256": "df7632c58af7de50ac1ce9ca715f244732f0ae313760902a8e27baa187895dea",
+  "afterSha256": "177474a8d6a7865eb8051a5bc9024a0fc189db7f3bc7e4522ad70e6ec7b66c14",
+  "sourcePath": "src/domain/declared-revenue-upper-distance.ts",
+  "sourceSha256": "549cb632b798659c466617c2c704f32f3fa46339bf12e3da4f41d3aaa7b0ef52",
+  "functionalTests": false
+}
