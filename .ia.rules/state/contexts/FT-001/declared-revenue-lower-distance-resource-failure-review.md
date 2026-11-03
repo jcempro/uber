@@ -1,0 +1,7 @@
+# Revisão66e8e2b7
+
+UMAconsulta/FAILEDWORKER_INCOMPLETEcommand_sequenceSEM inferência. Apply0 realizouimport+append7b743639/hashrealcorreto;verify1parouantesnpm emtestprefix/stub/size. Nenhum testereport .cache/resource existe;tiposlint/testes NÃO executados. Postimage virtualtypesprédelegação0 é diferente de validação oficial,sem confundir. Prefixocontrollerextraídodoscaffold antigo semnovo import,masnovo importfoiautorizado:erro de integração do manifesto preparado pelo supervisor,guard legítima. Q8S9revision1 registrada após exame;efeitoscorretosretidos/produção69de2e88intacta.
+
+Git terminal00:15:02Zmainahead65/HEADd5e58a3476ee29c69d0a04179dba17c5293c4e3c:1Mtest+1novoapplycheck. Live mesmoHEAD+2Mcheckpoints supervisor(mtime00:15:12Z),NÃOlistasiguais. Fonte/teste aguardamvalidação antes commitfuncional;reciboefeitopreservado.
+
+Correção44.4b.2a.5r:somente m.scaffold do resource-manifest898c6b46→postimage7b743639jápinado;prefixo passa a incluirimportexact-product autorizado. Guard/controller/pins/limites/testes/produçãoinalterados. Guardarantes/recibo,provarfonte7b/prefixo,executarverifyPRIMEIRAveztiposlint/app:test4its5casos;NÃOrepetirapply_lower_resource. requiredmanifest+check/expect_changestrue/commit supervisor. Depsbudgetimutabilidade/horasuppercontextossolverglobalpendentes,559históricosnãorerodados;falhamínimoisoladanãoprovocada.
