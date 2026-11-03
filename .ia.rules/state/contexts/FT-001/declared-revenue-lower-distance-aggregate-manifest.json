@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4b.3",
+  "sourceCommit": "cd0a4052b846cedf4eb6332d69584ee295c0ab68",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-unit.md",
+  "oldManifestPath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-manifest.json",
+  "oldBaselinePath": ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json",
+  "newCheckPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-immutability-check.json",
+  "newVitestPath": ".cache/declared-revenue-lower-distance-immutability.json",
+  "sourcePath": "src/domain/declared-revenue-lower-distance.ts",
+  "testPath": "src/domain/declared-revenue-lower-distance.test.ts",
+  "groups": [
+    {
+      "title": "converte minimo atingido com oraculos racionais independentes",
+      "cases": 2
+    },
+    {
+      "title": "preserva infimo zero sem inventar minimo",
+      "cases": 1
+    },
+    {
+      "title": "converte receita mesmo com tempo ausente",
+      "cases": 1
+    },
+    {
+      "title": "na falha do infimo preserva diagnostico sem calcular minimo",
+      "cases": 1
+    },
+    {
+      "title": "rejeita orçamento inválido antes de acessar limite inferior",
+      "cases": 2
+    },
+    {
+      "title": "preserva dependências do vínculo sem materializar receita",
+      "cases": 8
+    },
+    {
+      "title": "preserva entradas e snapshots calculados com JSON determinístico",
+      "cases": 5
+    }
+  ],
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-baseline.json",
+  "reportPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-check.json",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate-unit.md": "7ee7c2411aa28776a1c2e753117794e327d6f0166c259597648b1bb5c6679dc9",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-aggregate.mjs": "bd8cc3b1d65eb94cebea2ca9f7d1faf2372c42136da9d8f7bad7601fd5302070",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-manifest.json": "b223efd7917e369f613e5a9392ef1485332c9b0ec479df694d43e4fcf7a592ca",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-immutability-tests-check.json": "984074f77298210f69f475adfcd668beb3489f326f9faa1c7695dc40d4cced2f",
+    ".cache/declared-distance-projection-immutability-tests-tests.json": "f3cf5631124f100d184cbdd1a437336dfd8f3b43c1b8b1e31a2ac56a23b1b507",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate.mjs": "b8ce5410ac7ac8e4f14c570df9d994230abf693e90c18f2f7ea952d5384a0c9f",
+    ".ia.rules/state/contexts/FT-001/maintenance-adoption-schema-verify.mjs": "1f37a42d2806650c347b0a780197e4cee23d39295e71af05f436066d9456fc2a",
+    ".ia.rules/state/contexts/FT-001/declared-distance-projection-aggregate-baseline.json": "a11b07c683a20b8ee8ee9f05a791ab9a0accebae01951db1294968607b278f71",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-immutability-check.json": "1c64d900ede8e0d75d8f05fa53f3f15dd2ba4c4944b2e20dbb2338c21d2509bf",
+    ".cache/declared-revenue-lower-distance-immutability.json": "080e9599b2f3c2a68629bbe56b55b701cd96b92d16068ede4edb9d0503385032",
+    "src/domain/declared-revenue-lower-distance.ts": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+    "src/domain/declared-revenue-lower-distance.test.ts": "33a2afe5fbb736b01ded438c9aa86c2aa0a970eb85afb45e1f1e1f73f8d020f1",
+    "RCF.md": "b66b4ba23d82abbbfb4a9350b629ee3dff3b1c473d7ece2f6a329563190dbd65",
+    ".ia.rules/state/requests/FT-001/autocalc-evolution.md": "bc83c568900ec13ff4076f62cd13088ce01ce710f461af6c0b30f0a8f247a48c",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-unit.md": "a8f2099153d23d7020f6d058fa98e8bbd282af24da84e836de82209d23f240be",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-minimum-coverage-review.md": "e41290625a2351e2d544d805c6159ffa06e9df649a0cc6d94af41bf68e90bcbb",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-all-positive-review.md": "e73943892f517943643e5db9d0a9ce16bee7cefa96fa15ec05745d85f157abc9",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-partial-time-review.md": "df1c80fb79e49c14af2a5a6870ec028381ec64ccc32531b9f70f9bd0451b5980",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-resource-prefix-review.md": "5fec0a4907f8032c2b295b7d7f2297d7d81a6a9ce242e769556f99f44bb51f3b",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-budget-review.md": "d76c00fe0375bd84bb969355ff75d4b26d33114e160ce1c1ee247f90632af255",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-dependencies-review.md": "88198bf0bf1da39aace15adcb81686450a30b107f6fc9d786eada7b5ab2eba3a",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-distance-immutability-review.md": "bfffe2f0e421fb0ac4d1ae919111020903c270866b3e709ed1da45992dc17ae3"
+  },
+  "limits": "Aceite matemático lower-only B/r de entradas canônicas,7grupos20casos.566conhecidosporevidênciasdisjuntas559históricos+7novos,semexecuçãointegralfresca.Budget→LINKnãoinstrumentado/falhamínimoisoladanãoprovocada/sourceLoweraliasoriginal.Semupper/horas/custos/coerênciacontextos/ótimoreal/FTglobal."
+}

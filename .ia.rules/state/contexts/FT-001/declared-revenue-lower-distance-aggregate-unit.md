@@ -1,0 +1,9 @@
+# FT-003.44.4b.3 — aceite agregado do limite inferior
+
+Unidade determinísticaSEM inferência:aggregate_lower_distance_evidence. Não executar tipos/lint/Vitestoutestesnovamente. Validar evidências persistidasdisjuntas:old559/70arquivos(suíteoriginalcompleta) comassertProjectionResultsexportado do agregadoroficial anterior,maisnew7/1arquivo(reporte finalf5ad/7its20casos,títulos/AST/exits0/hashes). Todos129arquivosoldintactos+source69+test33a=131pins. Novo baseline tem71arquivosdeteste/566testesCONHECIDOSporpartições;**não é suíteintegral fresca566/566**. Preservar essa distinção emtodososartefatos.
+
+Adaptador observador aditivo de evidênciasusa validaçãooficialexistente,não substitui/reexecuta scriptsapp. Não alterar maintenance-adoption-schema-verify.mjs nemmanifestosantigos(agregadoranteriorpina gateexato;adicionarrotaaliquebrariaperfil). Resultado+baseline somenteemstate;source/test/controladorespermanecemintactos. PinsdeRCF/anexo/contratos/grupos/reviews fundamentam aceites;scriptverifica vínculo mecânico,não 'verdadesemânticaautomática'. Revisão/Q8Sseguemsupervisor.
+
+Aceite setegrupos:functionB/r lower-only/minimum+allpositive/partialtime/recurso/budget/deps/imutabilidade. Limitaçõesreais:inputscanônicosnãoJSONarbitrário;semupper/horas/custos/coerênciacontextos/ótimoreal;budget→LINKnãoinstrumentado/falhaisoladamínimonãoprovocada;sourceLoweraliasoriginalexcluídodosnapshownedapósmutação. Texto genérico legado .limits do reporteindividualnão definecoberturaatual,agregadodeclaraexplicitamentegruposconcluídosependênciasreais. FTglobalpendente.
+
+expect_changestrue/requiredaggregate-check+aggregate-baseline/commit supervisor. Normasantesefeitos/guardraizpaths/idempotênciasemoverwritecego/semrede/GitWorker/localWorker. Preservar jobf5ad recebidoUMAvez/Q10rev1/sourcecommitcd0a4052b846cedf4eb6332d69584ee295c0ab68;nenhumreplaydejobsanteriores.
