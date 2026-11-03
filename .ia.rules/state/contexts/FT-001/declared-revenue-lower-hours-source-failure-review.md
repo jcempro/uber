@@ -1,0 +1,5 @@
+# Revisão d56e849d / FT-003.44.4d.1
+
+Resultado recebido uma vez:FAILED/WORKER_INCOMPLETE, sem implementação. Quatro leituras requeridas executadas, depois três APIs adicionais; seguidas de quatro releituras sem progresso apesar de strategy_adaptation. Nenhum edit_file ou verify_lower_hours_source executado; scaffold continua throw WORKER_IMPLEMENTATION_REQUIRED. Gitterminal/live mainahead91 com somente continueM supervisor; zeroefeitos Worker. Q8S2rev1 confirmado2026-11-03T13:05:09.848Z.
+
+Causa comprovada: estagnação na escolha de ação de leitura, não WORKER_INFRA_ERROR nem evidência de erro de compilador. Preservar evidence.jsonl/worker.log do job. Correção44.4d.1a reduz unidade a duas guardas determinadas pelo contrato e usa patch→verify determinístico, sem novas leituras pelo modelo. Prelude e133pins intactos. Verificação parcial virtual ignora unused porque corpo posterior ainda ausente; não confundir com typecheck/lint oficiais ou função completa. Após revisão deste checkpoint, implementar dependências e produtos em unidade própria, expect_changes=true;573históricosnão testam função nova.

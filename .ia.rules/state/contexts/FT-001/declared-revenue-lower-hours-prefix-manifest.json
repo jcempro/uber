@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.1a",
+  "target": "src/domain/declared-revenue-lower-hours.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-prefix-unit.md",
+  "template": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-prefix.skeleton",
+  "prelude": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours.prelude.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json",
+  "beforeSha256": "235de8f20c23fb47807d59e8dbd9ef22da5138066b08778690f737f39534967f",
+  "afterSha256": "139c301b4b72de7830ae298117aec736eccedb84176dd2aaf860c84304f8f323",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-prefix-unit.md": "0903ed25dbb9e0c998e448a871625b870cf6ec5c17d2241c5b4b949c3189e11f",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-prefix.skeleton": "139c301b4b72de7830ae298117aec736eccedb84176dd2aaf860c84304f8f323",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours.prelude.skeleton": "56b942b9adaf7e3bb1b5ed03ac370e437055a8c181f120f84a02212620057a63",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json": "ea05788f8a20c36f0ed8d68f098460324315d8ffd5b4d3ecc34c9fc6f725d7fc",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "node_modules/typescript/lib/typescript.js": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39"
+  }
+}
