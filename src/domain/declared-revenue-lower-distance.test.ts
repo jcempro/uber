@@ -125,4 +125,39 @@ describe('Limite inferior de receita em distancia',()=>{
     });
     }
   });
+  it("preserva infimo zero sem inventar minimo",()=>{
+    const lower:RevenueLower={
+      case:"all-positive",
+      minimumCreditedRevenue:null,
+      infimumCreditedRevenue:{numerator:"0",denominator:"1"},
+      minimumAttained:false
+    };
+    const link=resolveDeclaredProportionalDistanceLink(declaration,parameters,limits,context);
+    expect(link.status).toBe("parameters-checked");
+    if(link.status!=="parameters-checked")throw new Error("expected checked link");
+    expect(link.scopeMatch.status).toBe("scope-matched");
+    expect(link.revenue.status).toBe("positive");
+    const result=projectDeclaredRevenueLowerDistance(lower,link,limits);
+    expect(result.status).toBe("conditional");
+    if(result.status!=="conditional")throw new Error("expected conditional");
+    expect(result.minimumAttained).toBe(false);
+    expect(result.minimumTotalDistance).toBeNull();
+    expect(result.infimumTotalDistance).toStrictEqual({numerator:"0",denominator:"1"});
+    expect(result.minimumCalculation).toBeNull();
+    expect(result.infimumCalculation).toStrictEqual({status:"ready",value:{numerator:"0",denominator:"1"}});
+    expect(result.dependencies).toBeNull();
+    expect(result.sourceLower).toBe(lower);
+    expect(result.link).toBe(link);
+    expect(result).toMatchObject({
+      kind:"projection",
+      boundKind:"lower-only",
+      revenueDomain:"strictly-positive",
+      financialAdmission:"not-evaluated",physicalAdmission:"not-evaluated",
+      distanceBasis:"total-distance",
+      units:{sourceLower:"BRL",minimumTotalDistance:"km",infimumTotalDistance:"km"}
+    });
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(Object.isFrozen(lower)).toBe(false);
+    expect(result.infimumTotalDistance).toBe(result.infimumCalculation.value);
+  });
 });

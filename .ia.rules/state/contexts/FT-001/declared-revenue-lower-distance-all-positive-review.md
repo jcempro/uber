@@ -1,0 +1,5 @@
+# Revisão8d0e0be0
+
+UMAconsulta/COMPLETEDcommand_sequenceSEM inferência;applyverify0. AppendexatoASTcorrigido5801879e/hashreal/diffconferidos,primeiroit2mínimospreservadobyteabyte. all-positive usa casecanônico,infimum0/1/minimum:null/attainedfalse/mincalcnull e cálculoínfimopronto0. Oráculoindependente B>0/r>0→K>0;zeroéínfimonãoatingido. Linkchecked/scope/rpositive,ROOTadmissõesnot-evaluated/referenceinf.native.value/sourceLower/link,frozenroot/lowermutable presentes. Typeslinttest0/2its3casos/JSON447b321e/pins130/produção69de2e88intacta. Q8S10revision1 registrada após exame;559históricosnãorerodados/semagregadofresco561.
+
+Git terminal/live iguais mainahead61/HEADa9d8ba2a20c27a2bef8b305936ea4585b391e3c7;3M(test+2checkpoints supervisor)+2novosrecibos. NenhumcommitWorker. Supervisor commitimediato. Próximorecuperarterceiroitpartialtime,comprecondiçõesnoLINK partial e projeçãoROOTconditional(antigocorpo confundia objetos);B15/r1.25→K12mesmotimeausente. Recurso/depsbudgetimmutabilidade/horasuppercontextossolverglobalpendentes.
