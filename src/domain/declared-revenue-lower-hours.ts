@@ -17,5 +17,24 @@ export function projectDeclaredRevenueLowerHours(sourceDistance:DeclaredRevenueL
  const snapshot=inspectExactLimits(limits);
  if(!snapshot.valid)return Object.freeze({...metadata,status:'unavailable',code:'invalid-budget',reason:snapshot.reason,sourceDistance,dependencies:null,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
  if(sourceDistance.status==='unavailable')return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:sourceDistance.reason,sourceDistance,dependencies:Object.freeze<HoursDependency[]>(['distance']),minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
- throw new Error('WORKER_IMPLEMENTATION_REQUIRED');
+ const link=sourceDistance.link;
+if(link.status==='unavailable'){
+    const deps:HoursDependency[]=['link'];
+    return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:dependencyReason,dependencies:Object.freeze(deps),sourceDistance,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
+  }
+if(link.scopeMatch.status!=='scope-matched'||link.time.status!=='positive'){
+    const deps:HoursDependency[]=[];
+    if(link.scopeMatch.status!=='scope-matched')deps.push('link-scope');
+    if(link.time.status!=='positive')deps.push('connected-time-rate');
+    return Object.freeze({...metadata,status:'unavailable',code:'dependency-unavailable',reason:dependencyReason,dependencies:Object.freeze(deps),sourceDistance,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation:null});
+  }
+const infimumCalculation=calculateExactProduct('multiply',sourceDistance.infimumTotalDistance,link.time.value,snapshot.limits);
+if(infimumCalculation.status==='unavailable'){
+    return Object.freeze({...metadata,status:'unavailable',code:'calculation-unavailable',reason:infimumCalculation.reason,dependencies:null,sourceDistance,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:null,infimumCalculation});
+  }
+const minimumCalculation=sourceDistance.minimumTotalDistance!==null?calculateExactProduct('multiply',sourceDistance.minimumTotalDistance,link.time.value,snapshot.limits):null;
+if(minimumCalculation!==null&&minimumCalculation.status==='unavailable'){
+    return Object.freeze({...metadata,status:'unavailable',code:'calculation-unavailable',reason:minimumCalculation.reason,dependencies:null,sourceDistance,minimumConnectedHours:null,infimumConnectedHours:null,minimumAttained:null,minimumCalculation:minimumCalculation,infimumCalculation});
+  }
+return Object.freeze({...metadata,status:'conditional',sourceDistance,dependencies:null,minimumConnectedHours:minimumCalculation===null?null:minimumCalculation.value,infimumConnectedHours:infimumCalculation.value,minimumAttained:sourceDistance.minimumAttained,minimumCalculation,infimumCalculation});
 }

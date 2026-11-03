@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.1b",
+  "beforeSha256": "139c301b4b72de7830ae298117aec736eccedb84176dd2aaf860c84304f8f323",
+  "afterSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "sourcePath": "src/domain/declared-revenue-lower-distance.ts",
+  "sourceSha256": "69de2e88c46dc428b81666df55873906137466a6ff5f41901f24789e27fd4e3b",
+  "functionalTests": false
+}

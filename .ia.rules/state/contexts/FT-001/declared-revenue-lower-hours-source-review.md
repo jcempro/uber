@@ -1,0 +1,7 @@
+# Aceite de fonte FT-003.44.4d.1b
+
+e9753ae2 recebido uma vez; command_sequence sem inferência,patch0/verify0. Diff examinado:prefixo aceito preservado; LINK extraído da própria sourceDistance após guardas iniciais; dependências link/scope/time ordenadas; não exige revenue novamente. Produtos exatos multiply(K,t), primeiro ínfimo; mínimo somente quando não null. Flags originais preservadas; falha do ínfimo mantém minimumCalculationnull, falha mínimo retém ambos cálculos próprios; valores de horasnull nas falhas. Wrappers/deps congelados,entradas referenciadas sem mutação.
+
+Fonte28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf/prelude56b942b9; tipos/lint oficiais0,133pins preservados. Nenhum teste funcional de horas executado. Texto residual '566conhecidos' no campo limits do relatório é inexato:priorAcceptedTests=573 e agregado canônico573/72testfiles; corrigido neste aceite sem alterar o recibo original nem repetir validação. Q8S10rev1 confirmado após revisão do microescopo determinístico.
+
+Gitterminal/live mainahead94/continueMsupervisor/sourceM/2novosrecibos coincidem;zero commits Worker. Fonte aceita no contrato canônico lower-only, não JSON arbitrário/coerênciaexterna/custos/upperhours/solver/FTglobal. Próxima unidade:testes de mínimo racional/ínfimo0 com origem de fixture e oráculos independentes15/(5/4)*(1/2)=6h e(3/2)/(5/4)*(1/2)=3/5h.573históricosnão cobrem função nova.

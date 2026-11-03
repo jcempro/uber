@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.1",
+  "sourcePath": "src/domain/declared-revenue-lower-hours.ts",
+  "sourceSha256": "28fa2f2fcc83e535f7326e805258328264cdaaba8aec677eb4bce3b9f996edbf",
+  "preludeSha256": "56b942b9adaf7e3bb1b5ed03ac370e437055a8c181f120f84a02212620057a63",
+  "commands": [
+    {
+      "name": "types",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:typecheck\n> node scripts/check-runtime.mts && tsc --noEmit\n\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "status": 0,
+      "stdout": "\n> agents-governance@0.1.14-rc5 app:lint\n> node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts\n\n",
+      "stderr": ""
+    }
+  ],
+  "protectedFiles": 133,
+  "newFunctionTested": false,
+  "priorAcceptedTests": 573,
+  "limits": "Aceite lower-hours fonte/tipos/lint;testes novos/upperhours/contextos/solver/global pendentes.566conhecidosporpartiçõesnão testam a função nova."
+}
