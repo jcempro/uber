@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "unit": "FT-003.44.4d.1",
+  "targetPath": "src/domain/declared-revenue-lower-hours.ts",
+  "unitPath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-unit.md",
+  "preludePath": ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours.prelude.skeleton",
+  "baselinePath": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json",
+  "npmCli": "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+  "npmCliSha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+  "pins": {
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours-unit.md": "26c081472a6bf26b0b4db8dbc777202f44a896482efd3c28cd4bad8615c17c81",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-lower-hours.prelude.skeleton": "56b942b9adaf7e3bb1b5ed03ac370e437055a8c181f120f84a02212620057a63",
+    ".ia.rules/state/contexts/FT-001/declared-revenue-upper-distance-aggregate-baseline.json": "ea05788f8a20c36f0ed8d68f098460324315d8ffd5b4d3ecc34c9fc6f725d7fc",
+    "package.json": "124b68ea8ccafc112f82468ffc288022b71a625e5574d50b1392bbbed4f7ffc7",
+    "package-lock.json": "aa15aca7c3228676d72df7257bf33145a911270cca5d4338201cd65657d4dda3",
+    "scripts/check-runtime.mts": "184f58f70aee12657c3bb199a27031da5d41e57b01146db985c603776d131d99"
+  }
+}
