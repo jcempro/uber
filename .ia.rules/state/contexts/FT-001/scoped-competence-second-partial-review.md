@@ -1,0 +1,7 @@
+# Revisão dafc5eb4 — novo parcial
+
+Resultado consultado uma vez: FAILED/WORKER_INCOMPLETE por comandos sem êxito final. read_context agora executou: hipótese anterior de bootstrap corrigida. Gate recusou typecheck antes da edição; depois o compilador identificou TS2339 (sem narrow), TS2322 (unknown em Provenance) e TS2540 (readonly). Nenhum sucesso atual de tipos/lint/testes é aceito. Falha não é WORKER_INFRA_ERROR.
+
+Teste mudou de27503516 paraa8ac4e0016960c1071faa812b619437a9c45d6ed8dfe01f1f68fde674062a092; fonte5dea9b50 imutável. Diff preserva oito testes originais com pequenas adições de assertions, mas os três blocos novos seguem defeituosos: valores inválidos de competência são tratados como falha numeric, getter negativo ausente, acesso ao campo fora de narrow e mutação da proveniência readonly/da referência errada. Preparação anterior não convalida isso. Git terminal/live: main ahead130, continue.ia supervisor e teste parcial modificado. Q8S3/revisão1 registrada, recibo5ea3d8d9f1bd0995e64b94b9db85a1e79c00325fc06aab77e2a1c3dcfd16138e.
+
+Não repetir reescrita nativa do arquivo inteiro. Segmentar preparação dos três blocos com provided_evidence/read-only/R8V sem ferramentas, depois aplicação determinística com expect_changes=true e validações sobre artefato atual. A preparação não é implementação e não autoriza alegar execução; o prefixo dos oito testes será preservado por hash. Nenhum fallback pago equivalente nem manutenção própria. Aceite funcional/FTglobal pendentes.
