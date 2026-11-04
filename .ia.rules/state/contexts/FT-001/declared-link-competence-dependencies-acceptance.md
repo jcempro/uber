@@ -1,0 +1,9 @@
+# FT44.5.4d — aceite das dependências diagnósticas
+
+Jobd60ff85d recebido uma única vez; command_sequence sem inferência. apply_test/typecheck/lint/link_test exit0;16testes passaram. Posthash ed97c80672256248e12df342d772e15cb6f83737b24580724f0513624746b578 e fonte5b7b conferem;140arquivos prévios preservados. Git terminal e live iguais: main ahead149, continue.ia e teste modificados. Q8S10 revisão1 registrada com recibobae4164c44c6c2bc47f9c684fa582145b67acee03d2bff1db365006e071f23fe.
+
+Revisão do pacote e evidências:9casos novos baseados em fixture canônica/expectativas independentes. Ausência r/t bloqueia só o par correspondente. Metadados runtime inválidos em r/t/both não bloqueiam coeficientes positivos, mas seus pares são invalid-competence. Zero em r/t/both e LINK fora de escopo produzem source partial e comparações literais disponíveis. Resultado guarda referência source; objetos próprios congelados; JSON de source e argumentos invariável. Valores esperados não vêm do helper comparado.
+
+Total conhecido por partições:624=608anteriores+16atuais;76arquivos de teste,141arquivos protegidos após incorporação do módulo e teste. Não é nova execução integral. Método público lê competência do LINK em uma const e passa a ambos os pares; conferência estática do código, não alegação de probe de getter executado. O ramo calculation-unavailable não foi provocado por fixture real; parâmetro null não foi artificialmente fabricado em LINK disponível. Esses limites de cobertura não foram omitidos nem justificam repetir testes já aprovados.
+
+Aceite do diagnóstico literal no escopo examinado, sem compatibilidade temporal, certificação física/financeira, identificabilidade completa ou integração UI/solver. Próximo: consolidar baseline aditiva com hashes e proveniência dos16testes, sem rerun; então continuar proveniência/coerência e frentes do plano autorizado. FTglobal pendente.

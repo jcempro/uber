@@ -69,3 +69,46 @@ describe('Competências disponíveis — tabela literal independente', () => {
     expect(JSON.stringify(source)).toBe(before);
   });
 });
+
+const competenceDependencyCases = [{"mutation":"missing-revenue","source":{"status":"partial","revenue":{"status":"unavailable","code":"parameter-unavailable"},"time":{"status":"positive"},"dependencies":["credited-revenue-rate"]},"revenue":{"status":"unavailable","code":"parameter-unavailable"},"time":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}}},{"mutation":"missing-time","source":{"status":"partial","revenue":{"status":"positive"},"time":{"status":"unavailable","code":"parameter-unavailable"},"dependencies":["connected-time-rate"]},"revenue":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}},"time":{"status":"unavailable","code":"parameter-unavailable"}},{"mutation":"invalid-revenue","source":{"status":"parameters-checked","revenue":{"status":"positive"},"time":{"status":"positive"},"dependencies":[]},"revenue":{"status":"unavailable","code":"invalid-competence"},"time":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}}},{"mutation":"invalid-time","source":{"status":"parameters-checked","revenue":{"status":"positive"},"time":{"status":"positive"},"dependencies":[]},"revenue":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}},"time":{"status":"unavailable","code":"invalid-competence"}},{"mutation":"invalid-both","source":{"status":"parameters-checked","revenue":{"status":"positive"},"time":{"status":"positive"},"dependencies":[]},"revenue":{"status":"unavailable","code":"invalid-competence"},"time":{"status":"unavailable","code":"invalid-competence"}},{"mutation":"zero-revenue","source":{"status":"partial","revenue":{"status":"unavailable","code":"non-positive"},"time":{"status":"positive"},"dependencies":["credited-revenue-rate"]},"revenue":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}},"time":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}}},{"mutation":"zero-time","source":{"status":"partial","revenue":{"status":"positive"},"time":{"status":"unavailable","code":"non-positive"},"dependencies":["connected-time-rate"]},"revenue":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}},"time":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}}},{"mutation":"zero-both","source":{"status":"partial","revenue":{"status":"unavailable","code":"non-positive"},"time":{"status":"unavailable","code":"non-positive"},"dependencies":["credited-revenue-rate","connected-time-rate"]},"revenue":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}},"time":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}}},{"mutation":"outside-link-scope","source":{"status":"partial","revenue":{"status":"positive"},"time":{"status":"positive"},"dependencies":["link-scope"]},"revenue":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}},"time":{"status":"compared","comparison":{"status":"literal-equal","left":"literal","right":"literal","periodCompatibility":"not-evaluated","financialAdmission":"not-evaluated"}}}];
+
+describe('Competência — dependências e admissões independentes', () => {
+  for (const row of competenceDependencyCases) it(row.mutation, () => {
+    const fixture = structuredClone(literalFixture);
+    Object.assign(fixture.input.provenance, {competence: 'literal'});
+    const revenueParam = fixture.parameters.find(p => p.id === 'r');
+    const timeParam = fixture.parameters.find(p => p.id === 't');
+    if (!revenueParam || !timeParam) throw new Error('Fixture r/t ausente');
+    Object.assign(revenueParam.provenance, {competence: 'literal'});
+    Object.assign(timeParam.provenance, {competence: 'literal'});
+    switch (row.mutation) {
+      case 'missing-revenue': fixture.parameters = fixture.parameters.filter(p => p.id !== 'r'); break;
+      case 'missing-time': fixture.parameters = fixture.parameters.filter(p => p.id !== 't'); break;
+      case 'invalid-revenue': Object.assign(revenueParam.provenance, {competence:7}); break;
+      case 'invalid-time': Object.assign(timeParam.provenance, {competence:{}}); break;
+      case 'invalid-both': Object.assign(revenueParam.provenance, {competence:7}); Object.assign(timeParam.provenance, {competence:{}}); break;
+      case 'zero-revenue': Object.assign(revenueParam.input, {status:'provided',value:'0'}); break;
+      case 'zero-time': Object.assign(timeParam.input, {status:'provided',value:'0'}); break;
+      case 'zero-both': Object.assign(revenueParam.input, {status:'provided',value:'0'}); Object.assign(timeParam.input, {status:'provided',value:'0'}); break;
+      case 'outside-link-scope': Object.assign(fixture.input.provenance.scope, {kind:'vehicle',vehicleId:'outside'}); break;
+      default: throw new Error('Mutação desconhecida');
+    }
+    const argsBefore = JSON.stringify(fixture);
+    const source = resolveDeclaredProportionalDistanceLink(fixture.input, fixture.parameters, fixture.limits, fixture.context);
+    expect(source).toMatchObject(row.source);
+    if (source.status === 'unavailable') throw new Error('LINK estrutural deveria estar disponível');
+    if (row.mutation === 'outside-link-scope') expect(source.scopeMatch.status).not.toBe('scope-matched');
+    const before = JSON.stringify(source);
+    const result = compareDeclaredDistanceLinkCompetence(source);
+    expect(result.source).toBe(source);
+    expect(result.revenue).toEqual(row.revenue);
+    expect(result.time).toEqual(row.time);
+    expect(result.periodCompatibility).toBe('not-evaluated');
+    expect(result.financialAdmission).toBe('not-evaluated');
+    expect(result.physicalAdmission).toBe('not-evaluated');
+    for (const value of [result,result.revenue,result.time]) expect(Object.isFrozen(value)).toBe(true);
+    for (const pair of [result.revenue,result.time]) if (pair.status === 'compared') expect(Object.isFrozen(pair.comparison)).toBe(true);
+    expect(JSON.stringify(source)).toBe(before);
+    expect(JSON.stringify(fixture)).toBe(argsBefore);
+  });
+});
