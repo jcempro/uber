@@ -10,7 +10,7 @@ import { matchParameterScope, type ScopeMatchContext, type ScopeMatchResult } fr
 
 /** Quantidade matemática e escopo declarado não comprovam precedência ou evidência financeira. */
 export type ScopedNumericParameterResult =
-  | {readonly status:'scope-checked';readonly numeric:Extract<NumericParameterResolution,{status:'ready'}>;readonly scopeMatch:ScopeMatchResult;readonly financialAdmission:'not-evaluated'}
+  | {readonly status:'scope-checked';readonly numeric:Extract<NumericParameterResolution,{status:'ready'}>;readonly scopeMatch:ScopeMatchResult;readonly competenceSnapshot:ScopedCompetenceSnapshot;readonly financialAdmission:'not-evaluated'}
   | {readonly status:'unavailable';readonly stage:'numeric'|'selection'|'scope';readonly numeric:NumericParameterResolution;readonly scopeMatch:ScopeMatchResult|null;readonly reason:string;readonly financialAdmission:'not-evaluated'};
 
 /** Resolve somente ID/unidade selecionados e seu contexto declarado; não seleciona substituições. */
@@ -21,5 +21,12 @@ export function resolveScopedNumericParameter(parameterId:string,expectedUnit:st
   if(!parameter)return Object.freeze({status:'unavailable',stage:'selection',numeric,scopeMatch:null,reason:'Seleção alterada após a resolução do parâmetro.',financialAdmission:'not-evaluated'});
   const scopeMatch=matchParameterScope(parameter.provenance?.scope,context);
   if(scopeMatch.status!=='scope-matched')return Object.freeze({status:'unavailable',stage:'scope',numeric,scopeMatch,reason:scopeMatch.status==='unavailable'?scopeMatch.reason:'O escopo do parâmetro não corresponde ao contexto declarado.',financialAdmission:'not-evaluated'});
-  return Object.freeze({status:'scope-checked',numeric,scopeMatch,financialAdmission:'not-evaluated'});
+  const competence:unknown=parameter.provenance?.competence;
+  const competenceSnapshot:ScopedCompetenceSnapshot=typeof competence==='string'||competence===null
+    ?Object.freeze({status:'recorded',value:competence})
+    :Object.freeze({status:'unavailable',code:'invalid-competence'});
+  return Object.freeze({status:'scope-checked',numeric,scopeMatch,financialAdmission:'not-evaluated',competenceSnapshot});
 }
+
+/** Snapshot diagnóstico; não valida período nem altera disponibilidade matemática/financeira. */
+export type ScopedCompetenceSnapshot={readonly status:'recorded';readonly value:string|null}|{readonly status:'unavailable';readonly code:'invalid-competence'};

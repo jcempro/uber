@@ -1,0 +1,7 @@
+# Revisão7380bada — reparo mecânico concluído
+
+Resultado consultado uma vez: apply_type_fix exit0, sequência determinística sem inferência. Fonte pós-imagem5dea9b50e8d1fa76d69dc10e73e47283fb344f8eeeba077425c68a14e1426115 e teste parcial27503516375d60ffae4f740410a5a22fc263d3ef444882c617eefc2df4a4a669 conferidos independentemente. Comando aprovado preservou137pins, leu normas antes do efeito, verificou raiz/preimage/substituições únicas/postimage. Três alterações previstas: campo no tipo do scope-checked, variável unknown e comentário diagnóstico; classificação e retornos anteriores preservados.
+
+Git terminalmainahead128/2alvosM; estado atual acrescenta continue.ia M porque o checkpoint foi escrito após término rápido. Corrigir essa diferença temporal, não atribuir alteração de estado ao worker. Q8S10/revisão1 registrada, recibo172aa7425173f2bce162884802ab4a3c1e00509a17ea5e8c04df21b624dfc182. Aceite limitado ao patch, sem testes/compilação ou funcionalidade aceitos.
+
+Versionar a fonte como checkpoint parcial. Em seguida reparar somente o teste parcial; preservar trabalho anterior e tornar validações condicionadas à fonte correta e teste efetivamente modificado. Validações24 antigas não são atuais. Nova unidade precisa usar as expectativas do contrato original, não reescrever o comportamento para satisfazer testes defeituosos. Compatibilidade temporal/financeira e FTglobal pendentes.
