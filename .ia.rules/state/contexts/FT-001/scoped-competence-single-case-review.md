@@ -1,0 +1,9 @@
+# Revisão038edf76 — caso utilizável com correções explícitas
+
+Resultado consultado uma vez. Preparação read-only, sem ferramentas/efeitos; JSON formal não implica implementação. O bloco contém narrow por status antes de competenceSnapshot e expectativas literais corretas para undefined: scope-checked/financeironot-evaluated/snapshotunavailableinvalidcompetence/root+snapshotfrozen. Defeitos delimitados: asany, delimitadores externos backtick e ausência de assertions de entrada não congelada. Q8S6/revisão1 registrada, recibo853d84be559064b5e9f82b7e77ab5fc4d71c27c4ccfc070ae5d2b7d646096344.
+
+Correções mecânicas do supervisor serão explícitas no pacote, preservando a proposta original: retirar somente primeiro/último backtick; trocar anotação constitem:NumericParameter e asany interno por castunknown localizado do objeto completo; acrescentar duas assertions Object.isFrozen(item/provenance) false. Não tratar texto transformado como citação literal do retorno nem atribuir essas correções ao worker. Não há geração equivalente dos testes inteiros pelo supervisor.
+
+Git terminal/live iguais: main ahead132/continue.ia supervisor/teste parcial herdadoa8ac. Fonte5dea imutável. Prefixo dos oito testes originais18f9d2ac já contém o esperado exato recorded/null; preservá-lo integralmente. Arquivar o teste parciala8ac antes de substituir seus três blocos defeituosos não aceitos por este único caso revisado. Esses blocos não representam cobertura aprovada e permanecerão recuperáveis no pacote.
+
+Unidade seguinte determinística aplica nove testes (8originais+1caso) e executa typecheck/lint/3testesdependentes sobre o artefato atual, com pre/posthash e proteção137+fonte. Getter/mutação/outros casos não são dispensados: seguem pendentes em unidades posteriores. Só aceitar a unidade aplicada após evidência real; nenhum sucesso histórico convalida o parcial atual.

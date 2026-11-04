@@ -1,0 +1,7 @@
+# FT-003.44.5.2c.3 — aplicação e validação de um caso
+
+command_sequence sem inferência. Aplicar pacote revisado da proposta038edf76; expect_changes=true/requiredsomente scoped-numeric-parameter.test.ts. Preimagea8ac4e00, fonte5dea9b50 preservada. Pacote guarda proposta original, correções mecânicas declaradas, arquivo parcial arquivado, prefixo8testes, bloco revisado e posthash. Não executar o código arquivado como dado confiável.
+
+Primeiro comando lê AGENTS/authority/esta unidade e confere pacote/raiz/hash/137pins+fonte/teste; reconstrói prefixo original+bloco revisado+fechamento, verifica posthash/noveits/sintaxe, escreve somente o teste. Reconhecer já-aplicado sem escrever novamente. Nenhuma alteração nos oito testes originais. Três blocos defeituosos anteriores são arquivados e deixam a execução ativa, sem afirmar cobertura substituta integral.
+
+Depois typecheck→lint→scoped_tests, Node24/PATH sóenvfilho, semfix/fullsuite. scoped_tests apenas scoped-numeric-parameter.test.ts, positive-scoped-coefficient.test.ts e declared-distance-link-resolution.test.ts. Validadores exigem postimage exata antes/depois, fonte5dea e137pins; parar no primeiro erro, preservar efeitos. Fonte não pode mudar. Sem instalação/globalenv/commit/push pelo worker. Sucesso exige todos exit0, não só aplicação. Aceite deste caso não encerra getters negativos/mutação/fixtures restantes nem FTglobal. Retorno≤120palavras.
