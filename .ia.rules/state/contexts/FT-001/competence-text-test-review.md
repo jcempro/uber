@@ -1,0 +1,11 @@
+# Aceite FT-003.44.5.1b
+
+Jobd001c761-b859-426c-945a-0153f7d79821 consultado uma vez. Arquivo inteiro competence-text.test.ts foi criado, não apenas a troca de assertion indicada no relato. SHA25645c21ce78341e1059712a12ba68462f819cb7acd566a3bb1328910ddd64bb6be; fonte permanece4cc5ad3ac3a73a8389f548d4b94b35c8c845a088f74eac1c337d8ee2abe975cf.
+
+Exame confirma 10 fixtures literais com origem no contrato competence-text-unit.md: null nos três arranjos, texto igual/diferente, caixa, espaço, formato distinto, vazio e branco. Esperados verificam cinco campos, sem calcular expectativas pela implementação. Décimo primeiro teste comprova duas chamadas iguais por conteúdo e resultado congelado. Strings vazias/brancas não promovidas a períodos válidos; metadados not-evaluated preservados. Entradas tipadas, não promessa de validação de JSON arbitrário.
+
+Evidência runtime: read_context0 antes de write_file0; typecheck0 e lint0; teste inicialmente10/11 por toBe entre objetos distintos, corrigido para toStrictEqual e teste final11/11, exit0, somente este arquivo. Nenhum teste final falho. Tipos/lint anteriores à troca restrita de matcher, que não altera imports, tipos, fixtures nem estrutura; não exigir repetição genérica. Leituras extras de RCF/índice/fontes contrariaram escopo, sem necessidade de investigação adicional ou manutenção. Q8S8/revisão1 registrada; recibod3b274cf9a714f1b6b53d7e050c703159a29e4461f89680f06ca4b2f7f5d3ba3.
+
+Git terminal/live iguais: main ahead126/continue.ia modificado pelo supervisor/teste novo. Aceitar e versionar o teste. Evidência conhecida:587 históricos por partições+11 focados=598 conhecidos, sem nova suíte completa e sem substituir o baseline137 antigo por uma suposta execução integral. Fonte/teste novos são dois artefatos adicionais. Integração econômica e FTglobal pendentes.
+
+Próximo passo arquitetural: os resultados scoped/positive guardam quantidade e escopo, mas não competência; o resultado LINK já retém sua proveniência. Preservar competência literal no mesmo parâmetro selecionado dentro do resolvedor, sem nova seleção no consumidor e sem mudar status matemático ou instituir regra temporal. Depois comparar os snapshots com o helper aceito em unidade separada.
