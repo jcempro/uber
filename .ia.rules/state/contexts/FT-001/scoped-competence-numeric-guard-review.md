@@ -1,0 +1,7 @@
+# Revisão36f7adf4 — corpo útil, formato de código recusado
+
+local_result consultado uma vez. Read-only provided_evidence sem ferramentas/efeitos. Proposta liga getter/contador corretamente à proveniência usada no item, evita spread após instalar getter e conserva diagnósticos esperados. Porém retorna exportfunctionresolveScopedNumericParameter em vez de it, sombreando o import e introduzindo recursão se aplicada; acessa campos da união sem narrow e omite item não congelado. Não aplicar literalmente. Q8S4/revisão1 registrada, recibo04c933de4d223a21e3f19d742845978fa79d5e5611d443b67036db320105d5a1.
+
+Git terminal/live iguais:main ahead136/continue.ia supervisor; fonte5dea/teste1cfac inalterados. É preparação parcial, não execução de teste nem implementação. Reaproveitar o corpo através de correções mecânicas explícitas, preservando original no pacote: wrapperfunction→it, retirar context/return, agrupar assertions de discriminantes no toMatchObject da expectativa canônica fornecida, verificar ausência por not.toHaveProperty e acrescentar item não congelado. Não atribuir as correções ao worker nem citar como literal o transformado.
+
+Do caso numérico corrigido, derivar o caso de escopo por substituições únicas de título, entrada/escopo/contexto e expectativa independente. Mesmo getter real/contador zero; nenhum acesso indevido a campo ausente. Validar ambos por sequência determinística, fonte/pins intactos e16testes anteriores preservados. Aceite somente após tipos/lint/testes reais.
