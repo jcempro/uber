@@ -1,0 +1,7 @@
+# Revisão53161195 — corpo aproveitável com reparos explícitos
+
+local_result consultado uma vez. Preparação read-only sem efeitos. Corpo usa Proxy do resultado canônico original, get monitora somentelink/revenue/time, preventExtensions detecta freeze e sourceRef é comparado por identidade. Pares/flags/ownfreezes esperados corretos; nenhuma serialização/deepEqual do source. Porém contadores são const e incrementados, há parâmetro target não usado no trap e não confirma fixtureinvalid-budget. Q8S6/revisão1 registrada, recibo2ed90d43ff3e00e6e0d8d80a29297be89c8ce454d6b47cbb084ac40186a4c1bf.
+
+Correções mecânicas declaradas no pacote, com original preservado: separar sourceconst da criação do Proxy e assertar status/code da fixture conforme expectativa canônica; mover contadores para antes do Proxy como let; remover parâmetro não usado de preventExtensions e declarar never. Não afirmar que criar Proxy originalmente invocava traps: callbacks só são exercidos posteriormente. Corrigir tipagem/preparação não equivale a teste executado. Wrapper/imports/licença são montagem determinística do controlador e não parte literal do retorno.
+
+Git terminal/live iguais:main ahead143/continue.ia supervisor; fonte5b7b intacta e arquivo teste ausente. Próximo command_sequence cria teste único e roda tipos/lint/testefocado com140arquivos prévios protegidos(139baseline+fontecomparador). Sem ampliar cenário ou alterar fonte para satisfazer teste. Aceite só depois dos recibos; outros ramos e FTglobal pendentes.
