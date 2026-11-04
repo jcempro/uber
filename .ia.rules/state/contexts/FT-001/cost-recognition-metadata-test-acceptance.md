@@ -1,0 +1,7 @@
+# FT45.4 — aceite comportamental delimitado
+
+28b05b91 recebido uma única vez; command_sequence sem inferência. apply_test/typecheck/lint/recognition_test exit0;64testes passaram (16matriz,36inválidos/omitidos,7raízes,5Proxyguards). Fonte71a349e5/testef43acf570dbcb20f5ce371f10960372a05245596be267f44c23d9e5113e13af6 conferem;142arquivos prévios preservados. Git terminal/live iguais: main ahead158, continue.ia M, teste novo não rastreado. Q8S10 revisão1 registrada, recibo5c06bd794dd1cdb63baeebe90be7c5955a86ce335283dc58e71ac352564daf2a.
+
+Expectativas derivadas do tipo CostRecognition canônico e contrato45.2, não da função testada. Validam todos4labels×null/texto dos2IDs sem matriz financeira; strings brutas conservadas e snapshot imutável após mutação da entrada; ausência/undefined não viramnull. Array com quatro campos válidos é rejeitado na raiz, sem teste vacuoso. Proxy lança se houver acesso extra/repetido/posterior ao guard ou congelamento da entrada;5casos passaram, além das contagens esperadas. Resultados próprios congelados, entrada permanece mutável.
+
+Aceite do capturador estrutural no escopo examinado. Não resolve vínculos, valida combinação contábil, quantias, completude, reconciliação ou custo financeiro real; flags continuam not-evaluated. Nenhum teste anterior repetido.688conhecidos porpartições=624anteriores+64atuais;77testfiles/143pins após incorporar módulo+teste, não nova suíte integral. Próximo:consolidar aditivamente a evidência sem rerun e seguir integração de reconhecimento/reconciliação no plano4. FTglobalpendente.
