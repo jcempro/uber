@@ -1,0 +1,7 @@
+# FT-003.44.5.2c.2 — proposta de um único caso
+
+Preparação read-only provided_evidence sem ferramentas, não aplicação. Mudança de estratégia: nenhum current_tail nem proposta defeituosa é fornecido, só tipos/assinatura/helpers canônicos e o requisito independente. Escopo: um it de competência undefined, até220palavras. Retorno JSON {block:string}, só código do it, sem imports/describe/novos helpers/any. Nada de nota, execução ou conclusões fora do JSON.
+
+Usar parameter() existente para base. Construir novo item com spreads e provenance.competence=undefined; fazer castunknown localizado do item resultante para NumericParameter (entrada inválida intencional). Resolver IDp/unidadeBRL/km/limits existentes. Esperado independente: status scope-checked e financialAdmission not-evaluated; competenceSnapshot exato {status:'unavailable',code:'invalid-competence'}. Competência inválida é diagnóstico, não falha numeric.
+
+Antes de acessar competenceSnapshot, narrow explícito: if(result.status!=='scope-checked') throw new Error('Esperado scope-checked');. expect(...).toMatchObject NÃO faz narrow TypeScript. Verificar root e snapshot congelados, item e proveniência não congelados. Não mutar entrada nem usar asconst. Este único bloco não é a cobertura completa da FT; null/textos/outros inválidos/getters/mutação e reparo completo continuam pendentes. Proposta aprovada só será aplicada por nova unidade com expect_changes=true; não trocar implementação para satisfazer teste.
