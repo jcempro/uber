@@ -76,4 +76,66 @@ describe('Quantidade selecionada e escopo declarado',()=>{
     expect(Object.isFrozen(item.provenance)).toBe(false);
   });
 
+  it.each([
+  [
+    null,
+    {
+      "status": "recorded",
+      "value": null
+    }
+  ],
+  [
+    "2026-11",
+    {
+      "status": "recorded",
+      "value": "2026-11"
+    }
+  ],
+  [
+    "",
+    {
+      "status": "recorded",
+      "value": ""
+    }
+  ],
+  [
+    " ",
+    {
+      "status": "recorded",
+      "value": " "
+    }
+  ],
+  [
+    7,
+    {
+      "status": "unavailable",
+      "code": "invalid-competence"
+    }
+  ],
+  [
+    {
+      "obj": "val"
+    },
+    {
+      "status": "unavailable",
+      "code": "invalid-competence"
+    }
+  ]
+] as const)('snapshot de competência: fixture %j', (competence, expected) => {
+    const base = parameter();
+    const item = {
+      ...base,
+      provenance: { ...base.provenance, competence }
+    } as unknown as NumericParameter;
+    const result = resolveScopedNumericParameter(item.id, 'BRL/km', [item], limits);
+    if (result.status !== 'scope-checked') throw new Error('Esperado scope-checked');
+    expect(result.status).toBe('scope-checked');
+    expect(result.financialAdmission).toBe('not-evaluated');
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(result.competenceSnapshot).toEqual(expected);
+    expect(Object.isFrozen(result.competenceSnapshot)).toBe(true);
+    expect(Object.isFrozen(item)).toBe(false);
+    expect(Object.isFrozen(item.provenance)).toBe(false);
+  });
+
 });
