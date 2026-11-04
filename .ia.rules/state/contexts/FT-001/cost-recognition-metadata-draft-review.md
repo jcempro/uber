@@ -1,0 +1,9 @@
+# FT45.2 — falha de contrato e recuperação parcial
+
+Job28e773e4 recebido uma única vez, FAILED/WORKER_INCOMPLETE/RESPONSE_CONTRACT. Não é WORKER_INFRA_ERROR. Duas respostas JSON públicas têm code4266/5155caracteres, acima do maxLength4000; ambas preservadas integralmente com hashes no recovery.json. Rascunho2 selecionado. Nenhum arquivo funcional, comando de validação ou commit foi produzido; live e Git terminal coincidem main ahead155/continue.ia M, alvo ausente. Q8S5 revisão1 registrada, recibo51f8358e2970f303b25d24a2190ad94a5878bb44ce561f4443ac5ed10a5d7045.
+
+V2 recuperável, não aprovado literalmente: faltam exportações dos tipos públicos, há cast Record e leituras repetidas de id/recognition. Oito substituições únicas explícitas: exportar2aliases; retirarcast; capturaridantesguard;motivoidfixosemrelê-lo;retirarconstidrepetida; fundirguardrecognitionemconstunknown+4literais;motivorecognitionfixosemcoagirunknown. EventId/reserveId já usamconst, preservamnull e rejeitamvazio. Raizrejeitaarrays; nenhuma matrizcontábil é adicionada. Original não foi normalizado silenciosamente nem citado como candidato final.
+
+Candidato4700caracteres/4723bytes, SHA71a349e5db33a50a48a99d4392e18f812a96644eb91faea8ea0afba636201ba8. AST:quatropropertyaccesssnapshot,id/recognition/eventId/reconcilesReserveId uma ocorrência cada;zero casts;3exports públicos;8locaisfreeze. Essa prova estática não demonstra contagem de leituras ou comportamento em runtime. Aplicação/TypeScript/lint e testes comportamentais permanecem pendentes.
+
+Mudança material:FT45.3 aplica fonte recuperada por sequência determinística, sem recodificação livre ou nova inferência. Limite4000 era da proposta JSON; contrato novo autoriza explicitamente fonte4700chars, sem repetir a resposta rejeitada. A saída da sequência continua R8Vv1max500. Sem mexer no localWorker/instalação, modelo, esforço, políticas financeiras ou fontes já aceitas.

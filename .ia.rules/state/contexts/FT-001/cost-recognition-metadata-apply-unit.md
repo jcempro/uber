@@ -1,0 +1,7 @@
+# FT45.3 — aplicar fonte recuperada e corrigida
+
+Origem45.2/28e773e4 preservada; causa RESPONSE_CONTRACT, fonte não criada. Escopo SOMENTE src/domain/cost-recognition-metadata.ts ausente;4700chars/4723bytes expressamente autorizados nesta unidade, SHA71a349e5. Guardas/snapshots/exports já decididos no draft-unit, nenhuma restrição recognition×reserva. Nenhum somatório, referência monetária, política temporal, congelamento do input ou alteração de módulo existente.
+
+Pacote source-package SHA2c1274d6/recovery6f78b9cd: reconstruir selecionado2+8substituições únicas e conferir candidato/hash. Sem eval da proposta; somente gravar arquivo TS após validação AST. Preservarbaseline4ec92041 e141arquivos. Ler índice,autoridade,Final,contratos,ciclo,estado canônico,RCF/plano e este contrato antes de efeito. Confirmar executávelNode24/dependências/scripts npm,raizreal/ancestrais/nestedgit/symlink/hardlinks. Criar exclusivamente ou reconhecer posthash já aplicado sem reescrever. Não substituir conflito.
+
+command_sequence SEMinferência apply_source→typecheck→lint;primeiroerrointerrompe,semreplaymutação. Node24/PATHsóenvfilho,npmCLIverificado,semfix/fullsuite/testes antigos/commit Worker. expect_changes=true/requiredsource/commit supervisor. R8Vv1max500. Aceite inicial só fontecriada/tipagem/lint,comportamento em testes próprios posteriores;624known/76testfiles/141pins anteriores não testam este novo módulo. FTglobal pendente.
