@@ -138,4 +138,22 @@ describe('Quantidade selecionada e escopo declarado',()=>{
     expect(Object.isFrozen(item.provenance)).toBe(false);
   });
 
+  it('snapshot preserva competência após mutação da entrada', () => {
+    const base = parameter();
+    const provenance = { ...base.provenance, competence: '2026-11' };
+    const item = { ...base, provenance };
+    const result = resolveScopedNumericParameter(item.id, 'BRL/km', [item], limits);
+    if (result.status !== 'scope-checked') throw new Error('Esperado scope-checked');
+    expect(result.status).toBe('scope-checked');
+    expect(result.financialAdmission).toBe('not-evaluated');
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(result.competenceSnapshot).toEqual({ status: 'recorded', value: '2026-11' });
+    expect(Object.isFrozen(result.competenceSnapshot)).toBe(true);
+    expect(Object.isFrozen(item)).toBe(false);
+    expect(Object.isFrozen(item.provenance)).toBe(false);
+    provenance.competence = 'alterado';
+    expect(item.provenance.competence).toBe('alterado');
+    expect(result.competenceSnapshot).toEqual({ status: 'recorded', value: '2026-11' });
+  });
+
 });
