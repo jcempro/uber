@@ -156,4 +156,51 @@ describe('Quantidade selecionada e escopo declarado',()=>{
     expect(result.competenceSnapshot).toEqual({ status: 'recorded', value: '2026-11' });
   });
 
+  it('falha numérica não lê competência', () => {
+    const base = parameter('p', { status: 'absent', reason: 'Dependência pendente' }, { kind: 'global' }, 'BRL/km');
+    let counter = 0;
+    const provenance = { ...base.provenance };
+    Object.defineProperty(provenance, 'competence', {
+      get() {
+        counter++;
+        throw new Error('competence getter invoked');
+      },
+      enumerable: true
+    });
+    const item = { ...base, provenance };
+    const result = resolveScopedNumericParameter('p', 'BRL/km', [item], limits);
+    expect(counter).toBe(0);
+    expect(result).toMatchObject({"status":"unavailable","stage":"numeric","numeric":{"status":"unavailable","code":"unresolved-input","inputStatus":"absent"},"scopeMatch":null,"financialAdmission":"not-evaluated"});
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(Object.isFrozen(result.numeric)).toBe(true);
+    expect(result).not.toHaveProperty('competenceSnapshot');
+    expect(Object.isFrozen(item)).toBe(false);
+    expect(Object.isFrozen(provenance)).toBe(false);
+    expect(Object.isFrozen(item.provenance)).toBe(false);
+    expect(item.provenance).toBe(provenance);
+  });
+  it('escopo incompatível não lê competência', () => {
+    const base = parameter('p', { status: 'provided', value: '1' }, { kind: 'vehicle', vehicleId: 'v' }, 'BRL/km');
+    let counter = 0;
+    const provenance = { ...base.provenance };
+    Object.defineProperty(provenance, 'competence', {
+      get() {
+        counter++;
+        throw new Error('competence getter invoked');
+      },
+      enumerable: true
+    });
+    const item = { ...base, provenance };
+    const result = resolveScopedNumericParameter('p', 'BRL/km', [item], limits, { vehicleId: 'outro' });
+    expect(counter).toBe(0);
+    expect(result).toMatchObject({"status":"unavailable","stage":"scope","numeric":{"status":"ready"},"scopeMatch":{"status":"outside-scope","scope":{"kind":"vehicle","vehicleId":"v"},"targetId":"outro","precedence":"not-evaluated"},"financialAdmission":"not-evaluated"});
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(Object.isFrozen(result.numeric)).toBe(true);
+    expect(result).not.toHaveProperty('competenceSnapshot');
+    expect(Object.isFrozen(item)).toBe(false);
+    expect(Object.isFrozen(provenance)).toBe(false);
+    expect(Object.isFrozen(item.provenance)).toBe(false);
+    expect(item.provenance).toBe(provenance);
+  });
+
 });
