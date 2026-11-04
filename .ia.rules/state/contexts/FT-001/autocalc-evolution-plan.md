@@ -1,5 +1,7 @@
 # Evolução autorizada — autocalculo e identificabilidade
 
+Checkpoint45.7:0c88f7ee UMAconsulta/Q8S10rev1/sourcef9760e42criada/tiposlint0/143pins/Gitcoincide/commit7649faa.45.8testepreparado ce6cb17b/postdc06339e/10115bytes,29vetores(6budget+8roots+7length+2overlimit+2empty+4cenárioscomposição/sparse/allinvalid/readonce).144previospins=143ff260eda+sourcef9760e42;command_sequence aplicar→typecheck→lint→testfocal29,expect_changestrue/requiredtest/commit supervisor.688antigos nãoexecutados,não inclui novos29 até revisão;FTglobalpendente.
+
 Checkpoint45.6:2b533b22 UMAconsulta/Q8S10rev1/proposta corporal integralmente conforme contrato/Git162continueM/alvoausente.45.7montagemskeleton86598e29+corpo1b716778semcorreção,postf9760e42/3742bytes/pacotea739ad1c/ASTlength1index1helpercall1casts0. Aplicar sourceúnico/expect_changestrue/requiredcost-recognition-partition.ts→typecheck→lint;143baselineff260edapins intocáveis;testes próprios depois,nenhumaceitefinanceiro/global.
 
 Checkpoint45.5:91988215 UMAconsulta/Q8S10rev1/consolidate0,baselineff260eda/check3f957caa688known77testfiles143pins,SEMnovostestes/fullsuite.45.6decisão supervisor:índice de metadados por4recognition,fonte nova cost-recognition-partition.ts,usando capturador45.3/64testes já aceitos;entrada desconhecida+maxItems explícito,índices/ordem/duplicatas/falhas preservados. Groups separados e diagnosticados não autorizam soma financeira/dedup/reconciliação. Proposta sócorpo<=2500chars com tipos/helpers determinísticos preparados,sem monólito ledger/UI.
