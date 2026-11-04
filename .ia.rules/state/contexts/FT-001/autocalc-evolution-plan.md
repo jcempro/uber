@@ -1,5 +1,7 @@
 # Evolução autorizada — autocalculo e identificabilidade
 
+Checkpoint45.5:91988215 UMAconsulta/Q8S10rev1/consolidate0,baselineff260eda/check3f957caa688known77testfiles143pins,SEMnovostestes/fullsuite.45.6decisão supervisor:índice de metadados por4recognition,fonte nova cost-recognition-partition.ts,usando capturador45.3/64testes já aceitos;entrada desconhecida+maxItems explícito,índices/ordem/duplicatas/falhas preservados. Groups separados e diagnosticados não autorizam soma financeira/dedup/reconciliação. Proposta sócorpo<=2500chars com tipos/helpers determinísticos preparados,sem monólito ledger/UI.
+
 Checkpoint45.4:28b05b91 UMAconsulta/Q8S10rev1/source71a349e5/testef43acf57/64tests+tiposlint0/142pins/Gitcoincide/commitb8fed519. Capturador metadata aprovado escopo estrutural;guarda/leituraúnica/earlyreturn/snapshot/freeze próprios,semrelaçõesfinanceiras.45.5consolidação aditiva688known/77testfiles/143pins,SEMrerun,depois integração reconhecimento/reconciliação no plano4;nenhumaceiteglobal implícito.
 
 Checkpoint45.3:04302a57 UMAconsulta/Q8S10rev1/source71a349e5criada/tiposlint0/141pins/Gitcoincide/commit05114aa;aceitecompilação,nãocomportamento.45.4testepreparado:pacote6ecd5078/postf43acf57/5072bytes,64casosindependentes(16matrizlabelsdoCostRecognitioncanônico+36camposinvalid/omit+7root+5Proxyorder/readonce/nofreeze).142previospins=baseline141+fonte. command_sequence aplicartest→typecheck→lint→testfocal64;expect_changestrue/requiredtest/commit supervisor. Semreruntestsantigos ouafirmação624freshsuite;FTglobalpendente.
