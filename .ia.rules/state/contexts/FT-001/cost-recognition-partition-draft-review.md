@@ -1,0 +1,7 @@
+# FT45.6 — revisão da proposta corporal
+
+2b533b22 recebido uma única vez, COMPLETED/inference, somente proposta read-only. Nenhuma escrita funcional, comando/teste ou commit executado. Git terminal/live iguais: main ahead162, continue.ia M; alvo ausente. Q8S10 revisão1 registrada, recibod7c1795a512681bda27409c299026d7a505e5de361a0e25424dee42c7af94f01. Corpo preservado integralmente, nenhuma correção de lógica.
+
+Atende contrato:budget inteiro seguro>=0 antes de tocar input,0válido;array e comprimento unknown capturado uma vez,validado;overlimit retorna antes de elementos,sem truncamento. Forindex usa snapshot de comprimento,uma leitura/uma chamada do helper por item;hole produzundefined e diagnóstico. Entradas e problemas são wrappers congelados;falhas não impedem os próximos itens;ordem/índices/duplicatas preservados. Retorna finish preparado. Interpolação do motivo usa maxItems já validado,sem coerção de metadados desconhecidos.
+
+Helpers/tipos do skeleton foram preparados pelo supervisor;freeze de arrays/groups/issues/root e flags not-evaluated não foram atribuídos ao corpo nem a cognição de uma sequência determinística. Montagem futura só insere corpo com indentação no marcador único. Aceite de proposta não comprova tipagem/execução. Próximo45.7aplicar fonte exata/typecheck/lint;testes próprios depois.143pins antigos e688conhecidos não incluem o novo índice. Sem matriz contábil,soma,reconciliação,cobertura ou integração UI.
