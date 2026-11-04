@@ -1,0 +1,75 @@
+{
+  "schema": "scoped-competence-check/v1",
+  "sourceCommit": "74b1bce2335e010578eb2eb04b7da9deb025b172",
+  "baseline": {
+    "path": ".ia.rules/state/contexts/FT-001/scoped-competence-aggregate-baseline.json",
+    "sha256": "5fc95487ea71caf9a59b7329b419cf52897d8c5d270bb00830816f7ec15329eb"
+  },
+  "previous": {
+    "path": ".ia.rules/state/contexts/FT-001/declared-revenue-upper-hours-aggregate-baseline.json",
+    "sha256": "79b4f67604cd81bffa6e8144bcc4784e3c0ad46f3dd564337a85db3122c59133"
+  },
+  "runs": [
+    {
+      "job_id": "d001c761-b859-426c-945a-0153f7d79821",
+      "command_id": "competence_test",
+      "evidence_path": "C:/Users/admin/.codex-local-worker/jobs/d001c761-b859-426c-945a-0153f7d79821/evidence.jsonl",
+      "evidence_sha256": "9270d00c5b84df8510f548c1420faa80bad620db6845b63f92809f16feed17ef",
+      "exit_code": 0,
+      "at": "2026-11-04T13:42:58.083Z",
+      "testCounts": {
+        "competence-text.test.ts": 11
+      },
+      "totalPassed": 11,
+      "testFileCount": 1
+    },
+    {
+      "job_id": "ed935350-00a7-4b1c-9da5-66eae38bea7d",
+      "command_id": "scoped_tests",
+      "evidence_path": "C:/Users/admin/.codex-local-worker/jobs/ed935350-00a7-4b1c-9da5-66eae38bea7d/evidence.jsonl",
+      "evidence_sha256": "0e4135fe8e221a85960d3be769b26149d797fbc448efba7f652d4aee125dcbaf",
+      "exit_code": 0,
+      "at": "2026-11-04T17:20:01.477Z",
+      "testCounts": {
+        "scoped-numeric-parameter.test.ts": 9,
+        "positive-scoped-coefficient.test.ts": 8,
+        "declared-distance-link-resolution.test.ts": 8
+      },
+      "totalPassed": 25,
+      "testFileCount": 3
+    },
+    {
+      "job_id": "2b5e708c-2b0d-4038-a37c-991312061f5f",
+      "command_id": "scoped_test",
+      "evidence_path": "C:/Users/admin/.codex-local-worker/jobs/2b5e708c-2b0d-4038-a37c-991312061f5f/evidence.jsonl",
+      "evidence_sha256": "ed3e5eb493712635f2db784e98efcaa32225e39a6887d22f19f45f86c54be7a4",
+      "exit_code": 0,
+      "at": "2026-11-04T17:45:44.376Z",
+      "testCounts": {
+        "scoped-numeric-parameter.test.ts": 18
+      },
+      "totalPassed": 18,
+      "testFileCount": 1
+    }
+  ],
+  "replacement": {
+    "oldScoped": 8,
+    "newScoped": 18,
+    "oldDependent": 16,
+    "newDependent": 16,
+    "addedHelper": 11
+  },
+  "knownPassed": 608,
+  "testFileCount": 75,
+  "protectedFileCount": 139,
+  "currentHashesVerified": true,
+  "newValidationCommandsExecuted": [],
+  "fullSuiteRerun": false,
+  "inference": false,
+  "limitations": [
+    "563 historical tests were not rerun; known passes are partitioned evidence across recorded versions.",
+    "Dependent run scoped9 is superseded by scoped18 and is not counted twice.",
+    "No new test/typecheck/lint/build execution in this consolidation.",
+    "Economic period compatibility, financial admission and global FT remain pending."
+  ]
+}
