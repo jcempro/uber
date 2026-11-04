@@ -12,7 +12,7 @@ function parameter(id='p',input:NumericInput={status:'provided',value:'1.25'},sc
 function frozen(value:unknown):void {if(value!==null&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);for(const child of Object.values(value))frozen(child);}}
 describe('Quantidade selecionada e escopo declarado',()=>{
   it('global resolve1.25como5/4 sem contexto e sem admissão financeira',()=>{
-    expect(resolveScopedNumericParameter('p','BRL/km',[parameter()],limits)).toEqual({status:'scope-checked',numeric:{status:'ready',parameterId:'p',unit:'BRL/km',inputStatus:'provided',value:{numerator:'5',denominator:'4'}},scopeMatch:{status:'scope-matched',scope:{kind:'global'},targetId:null,precedence:'not-evaluated'},financialAdmission:'not-evaluated'});
+    expect(resolveScopedNumericParameter('p','BRL/km',[parameter()],limits)).toEqual({status:'scope-checked',numeric:{status:'ready',parameterId:'p',unit:'BRL/km',inputStatus:'provided',value:{numerator:'5',denominator:'4'}},scopeMatch:{status:'scope-matched',scope:{kind:'global'},targetId:null,precedence:'not-evaluated'},competenceSnapshot:{status:'recorded',value:null},financialAdmission:'not-evaluated'});
   });
   it('veículo e cenário devem corresponder literalmente ao contexto',()=>{
     for(const [scope,good,bad]of [[{kind:'vehicle',vehicleId:'v'},{vehicleId:'v'},{vehicleId:'V'}],[{kind:'scenario',scenarioId:'c'},{scenarioId:'c'},{scenarioId:'outro'}]] as const){
@@ -23,8 +23,8 @@ describe('Quantidade selecionada e escopo declarado',()=>{
   });
   it('contexto e proveniência inválidos ou ausentes não recebem aprovação',()=>{
     const p=parameter('p',{status:'provided',value:'1'},{kind:'vehicle',vehicleId:'v'});
-    expect(resolveScopedNumericParameter('p','BRL/km',[p],limits)).toMatchObject({status:'unavailable',stage:'scope',scopeMatch:{code:'missing-context-id',field:'vehicleId'}});
-    expect(resolveScopedNumericParameter('p','BRL/km',[p],limits,{vehicleId:' '})).toMatchObject({status:'unavailable',stage:'scope',scopeMatch:{code:'invalid-context-id'}});
+    expect(resolveScopedNumericParameter('p','BRL/km',[p],limits)).toMatchObject({status:'unavailable',stage:'scope',scopeMatch:{code:'missing-context-id',field:'vehicleId'},financialAdmission:'not-evaluated'});
+    expect(resolveScopedNumericParameter('p','BRL/km',[p],limits,{vehicleId:' '})).toMatchObject({status:'unavailable',stage:'scope',scopeMatch:{code:'invalid-context-id'},financialAdmission:'not-evaluated'});
     for(const item of [{...p,provenance:undefined} as unknown as NumericParameter,parameter('p',{status:'provided',value:'1'},{kind:'vehicle',vehicleId:12} as unknown as ParameterScope)]){
       const result=resolveScopedNumericParameter('p','BRL/km',[item],limits);expect(result).toMatchObject({status:'unavailable',stage:'scope',scopeMatch:{code:'invalid-scope'},financialAdmission:'not-evaluated'});frozen(result);
     }
@@ -44,13 +44,13 @@ describe('Quantidade selecionada e escopo declarado',()=>{
   it('zero confirmado e zero hipotético conservam natureza e limite do aceite',()=>{
     for(const status of ['confirmed-zero','assumed-zero'] as const){
       const result=resolveScopedNumericParameter('p','BRL/km',[parameter('p',{status,value:'0'})],limits);
-      expect(result).toMatchObject({status:'scope-checked',numeric:{inputStatus:status,value:{numerator:'0',denominator:'1'}},financialAdmission:'not-evaluated'});expect(result).not.toHaveProperty('financialCoverage');
+      expect(result).toMatchObject({status:'scope-checked',numeric:{inputStatus:status,value:{numerator:'0',denominator:'1'}},competenceSnapshot:{status:'recorded',value:null},financialAdmission:'not-evaluated'});expect(result).not.toHaveProperty('financialCoverage');
     }
   });
   it('IDs brutos e especiais não sofrem normalização ou busca por protótipo',()=>{
     const items=[parameter(' p',{status:'provided',value:'1'},{kind:'vehicle',vehicleId:' v '}),parameter('p',{status:'provided',value:'2'}),parameter('__proto__',{status:'provided',value:'3'})];
-    const raw=resolveScopedNumericParameter(' p','BRL/km',items,limits,{vehicleId:' v '});expect(raw).toMatchObject({status:'scope-checked',numeric:{parameterId:' p',value:{numerator:'1',denominator:'1'}},scopeMatch:{targetId:' v '}});
-    expect(resolveScopedNumericParameter('__proto__','BRL/km',items,limits)).toMatchObject({status:'scope-checked',numeric:{parameterId:'__proto__',value:{numerator:'3',denominator:'1'}}});
+    const raw=resolveScopedNumericParameter(' p','BRL/km',items,limits,{vehicleId:' v '});expect(raw).toMatchObject({status:'scope-checked',numeric:{parameterId:' p',value:{numerator:'1',denominator:'1'}},scopeMatch:{targetId:' v '},competenceSnapshot:{status:'recorded',value:null}});
+    expect(resolveScopedNumericParameter('__proto__','BRL/km',items,limits)).toMatchObject({status:'scope-checked',numeric:{parameterId:'__proto__',value:{numerator:'3',denominator:'1'}},competenceSnapshot:{status:'recorded',value:null}});
     expect(resolveScopedNumericParameter(' p ','BRL/km',items,limits)).toMatchObject({status:'unavailable',numeric:{code:'missing-parameter'}});
   });
   it('snapshots congelados e repetíveis não modificam nem congelam entradas',()=>{
@@ -59,4 +59,21 @@ describe('Quantidade selecionada e escopo declarado',()=>{
     expect(JSON.stringify([items,context])).toBe(before);expect(Object.isFrozen(items)).toBe(false);expect(Object.isFrozen(items[0])).toBe(false);expect(Object.isFrozen(scope)).toBe(false);
     scope.scenarioId='alterado';context.scenarioId='alterado';expect(result.scopeMatch).toMatchObject({scope:{kind:'scenario',scenarioId:'c'},targetId:'c'});
   });
+  it('caso único competence undefined', () => {
+    const base = parameter();
+    const item = {
+      ...base,
+      provenance: { ...base.provenance, competence: undefined }
+    } as unknown as NumericParameter;
+    const result = resolveScopedNumericParameter(item.id, 'BRL/km', [item], limits);
+    if (result.status !== 'scope-checked') throw new Error('Esperado scope-checked');
+    expect(result.status).toBe('scope-checked');
+    expect(result.financialAdmission).toBe('not-evaluated');
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(result.competenceSnapshot).toEqual({ status: 'unavailable', code: 'invalid-competence' });
+    expect(Object.isFrozen(result.competenceSnapshot)).toBe(true);
+    expect(Object.isFrozen(item)).toBe(false);
+    expect(Object.isFrozen(item.provenance)).toBe(false);
+  });
+
 });
