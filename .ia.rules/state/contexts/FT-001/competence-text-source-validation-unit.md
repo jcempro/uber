@@ -1,0 +1,5 @@
+# FT-003.44.5.1a.v — validação corrigida do runtime
+
+Continuação do job08c2c738, preservando a implementação parcial já examinada. command_sequence sem inferência: preflight→typecheck→lint. Sem mudanças funcionais exigidas: fonte já existe e deve permanecer com SHA256 4cc5ad3ac3a73a8389f548d4b94b35c8c845a088f74eac1c337d8ee2abe975cf. Sem testes/suíte completa ainda, sem commit pelo worker, sem instalação/alteração global/PATH persistente.
+
+Preflight lê AGENTS, authority e esta unidade antes de comandos, confere Node24.22.1 e hash. Cada wrapper adiciona somente o diretório de process.execPath ao PATH de env do processo filho; spawnSync usa esse mesmo Node absoluto e npm-cli absoluto já descobertos, argv exatos app:typecheck ou app:lint. Scripts oficiais preservados, windowsHide:true, mesma raiz. Conferir hash antes/depois mesmo em falha; propagar status/erro. Repetição desnecessária é proibida. Aceite: três comandos exit0 e hash preservado; metadados do runtime/saídas são a evidência. Se falhar, preservar efeitos/estágio sem fallback. Reavaliação comportamental depende dos testes futuros; compatibilidade temporal e FTglobal continuam pendentes.

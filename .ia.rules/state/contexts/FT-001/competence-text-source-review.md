@@ -1,0 +1,9 @@
+# Revisão da fonte parcial — 08c2c738
+
+Resultado consultado uma vez. FAILED/WORKER_INCOMPLETE por CONTRACT_UNFULFILLED: typecheck/lint sem exit0. Fonte criada em `src/domain/competence-text.ts`, SHA256 `4cc5ad3ac3a73a8389f548d4b94b35c8c845a088f74eac1c337d8ee2abe975cf`. Exame do arquivo confirma API tipada, três ramos conforme contrato, valores literais preservados, frozen/readonly e dois metadados not-evaluated. Fonte não integrada; testes e aceite final pendentes.
+
+Cronologia runtime: read_context exit0 antes de write_file exit0; depois ambos os comandos tentados, cada um exit3. Checkpoint c0001 preserva diagnóstico da guarda: Node22.21.0 em vez de faixa >=24.22.1 <25. `Get-Command node -All` confirma primeiro Node22 global e segundo Node24 do runtime Codex. Causa: npm foi iniciado por Node24 absoluto, mas scripts filhos resolveram `node` pelo PATH herdado. Não reclassificar o terminal persistido como outra categoria nem atribuir falha semântica ao código por esse diagnóstico. Nenhuma instalação ou manutenção do worker é necessária/autorizada.
+
+Git terminal e conferido coincidem: main ahead124, continue.ia modificado pelo supervisor e competence-text.ts novo. Q8S7/revisão1 registrada; recibo b9ea81e0015f6c31bb6c7e3ca5685986a3b6451b070b04876035da7fdaa8828e. Fonte útil, invocação de validação fornecida pelo supervisor incorreta; leituras extras não corrigiram o ambiente. RAM/contexto observados no log não substituem a causa comprovada do exit3.
+
+Próxima unidade determinística: somente validar fonte existente, sem implementação repetida ou inferência; wrappers Node24 fixam PATH apenas no processo filho e invocam scripts oficiais. Hash da fonte é precondição e pós-condição. Typecheck→lint, parar no primeiro erro; não repetir resultados aprovados sem nova mudança. Commit da fonte somente após revisão do recibo. Depois testes em nova unidade pequena.
