@@ -1,0 +1,7 @@
+# FT44.5.4e — consolidação aditiva sem novos testes
+
+Objetivo:baseline/check do diagnóstico literal aceito; nenhum produto/teste será editado. Origem canônica:baseline608/75/139hash5fc95487,fonte5b7b,testeed97c806/16testes aprovados d60ff85d/Q8S10rev1/commitd5365cd. Não duplicar seus resultados anteriores1/7. Novo agregado624/76/141, partições563+18+16dependentes+11helper+16comparador;fullSuiteRerun=false.
+
+Sequência determinística sem inferência: consolidar somente novos arquivos declared-link-competence-aggregate-baseline.json e -check.json neste diretório. Script examinado/pinado em authorized_command;ler AGENTS/authority/este contrato antes do efeito, conferir139pins+fonte/teste antes/depois, raizreal/ancestrais/nestedgit/link/hardlinks. Criação exclusiva ou bytes idênticos já aplicados, nunca sobrescrever conflito. Sem novas validações,sem escrever antigo baseline,normas,produto ou instalação. expect_changes=true/requiredambosartefatos/commit supervisor;R8Vv1max500.
+
+Limites:624conhecidos por versões/partições,não nova execução integral;source referência emprestada,objetos próprios frozen;readonce conferido estaticamente;sem reivindicar testes inexistentes de calcfailure/paramnull emLINK disponível,compatibilidade temporal/admissão factual ou integração UI/solver. Próximo checkpoint segue plano autorizado de proveniência/coerência e frentes pendentes,sem reabrir cálculos/provas já aceitos.
