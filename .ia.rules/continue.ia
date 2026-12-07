@@ -3,7 +3,7 @@
 Governança 0.1.16 verificada em 2026-12-07. Solicitação e complemento deste chat em .ia.rules/state/requests/FT-001/adendo-01.md e adendo-02.md.
 Plano em .ia.rules/state/contexts/FT-001/autocalc-evolution-plan.md. Histórico anterior íntegro em .ia.rules/state/continue.ia conforme .ia.rules/state/surfaces.json.
 FT-003.45.9 consolidada em .ia.rules/state/contexts/FT-001/cost-recognition-partition-aggregate-baseline.json. Foram conferidas as evidências históricas de 717 testes em 78 arquivos. A próxima unidade trata o vínculo entre pagamentos e reservas no plano 4.
-A FT-003.46 tem escopo e casos de referência em .ia.rules/state/contexts/FT-001/fts/FT-003.md. Executar pelo LocalWorker instalado com a raiz D:/trampo/jcem.pro-uber e o ID deste chat. A correção da rota de consumo está em .ia.rules/state/fix.md. Validação humana e aceite global pendentes.
+A FT-003.46 foi implementada em 9c848b0 e passou em cinco testes focais, tipagem e lint. A FT-003.47 trata do saldo acumulado e da parcela descoberta de um pagamento vinculado. Escopo em .ia.rules/state/contexts/FT-001/fts/FT-003.md. Usar o LocalWorker instalado com a raiz deste consumidor e o ID do chat atual. Validação humana e aceite global pendentes.
 
 FT-001|nome=Inicialização documental|criado_em=2026-10-25T19:43:03-03:00|status=pendente_validacao|objetivo=Validar o registro documental da solicitação.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-001.md
 FT-010|nome=Conciliação normativa|criado_em=2026-10-25T19:43:03-03:00|status=pendente_validacao|objetivo=Validar a conciliação do RCF e o vínculo com as fontes humanas.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-010.md
