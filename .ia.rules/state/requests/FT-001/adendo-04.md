@@ -1,0 +1,1 @@
+`C:\auto-local`   pertence a outro projeto e outro repositório. A vinculação não é permitida e infrige extamente as regras estabelecidas em agents.md e nas próprias regras de negócios de `C:\auto-local`   que estabelecem que o projeto é consumido de forma instaldado por repositório filhos que não o imlpementam.
