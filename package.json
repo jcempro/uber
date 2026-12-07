@@ -154,7 +154,6 @@
   },
   "agentsGovernance": {
     "schema": 1,
-    "repositoryProfile": "consumer",
     "managedScriptPrefixes": [
       "agent:",
       "agents:",
@@ -177,7 +176,9 @@
       "test"
     ],
     "dependencies": [],
-    "optionalDependencies": []
+    "optionalDependencies": [],
+    "installedScripts": {},
+    "repositoryProfile": "consumer"
   },
   "dependencies": {
     "decimal.js": "10.6.0",
