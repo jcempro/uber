@@ -1,10 +1,11 @@
 /** MPL-2.0 · RCF §§7, 8 e 10 · FT-007.1. */
 import { useState } from 'react';
 import { INITIAL_FINANCIAL_OBJECTIVES, INITIAL_FINANCIAL_PARAMETERS, INITIAL_WORK_SCHEDULES } from '../domain/defaults';
-import { INITIAL_EVALUATION_CONTEXTS, INITIAL_SCENARIOS } from '../domain/initial-scenarios';
+import { INITIAL_COST_REQUIREMENTS, INITIAL_EVALUATION_CONTEXTS, INITIAL_SCENARIOS } from '../domain/initial-scenarios';
 import { resolveMonthlyProfitGoal } from '../domain/monthly-profit-goal';
 import type { OperationalScenario } from '../domain/scenario';
 import { formatAmount } from './format-amount';
+import { ScenarioCostGaps } from './ScenarioCostGaps';
 
 const limits = { maxInputLength: 128, maxDigits: 256 };
 const scenarios = INITIAL_SCENARIOS.filter(scenario => scenario.enabled);
@@ -48,7 +49,12 @@ export function PlanningDashboard() {
         <option value="">Comparar todos os cenários</option>
       </select>
       <p>Metas mensais calculadas com a referência salarial de 2026. A apuração de lucro depende das receitas e da cobertura dos custos de cada contexto.</p>
-      {visible.map(scenario => <ScenarioGoals key={scenario.id} scenario={scenario} />)}
+      {visible.map(scenario => (
+        <div key={scenario.id}>
+          <ScenarioGoals scenario={scenario} />
+          <ScenarioCostGaps scenario={scenario} requirements={INITIAL_COST_REQUIREMENTS} />
+        </div>
+      ))}
     </section>
   );
 }
