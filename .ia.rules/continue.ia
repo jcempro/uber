@@ -1,0 +1,17 @@
+# Planejador UberX — retomada da FT-001
+
+Governança 0.1.16 verificada em 2026-12-07. Solicitação e complemento deste chat em .ia.rules/state/requests/FT-001/adendo-01.md e adendo-02.md.
+Plano em .ia.rules/state/contexts/FT-001/autocalc-evolution-plan.md. Histórico anterior íntegro em .ia.rules/state/continue.ia conforme .ia.rules/state/surfaces.json.
+FT-003.45.9 consolidada em .ia.rules/state/contexts/FT-001/cost-recognition-partition-aggregate-baseline.json. Foram conferidas as evidências históricas de 717 testes em 78 arquivos. A próxima unidade trata o vínculo entre pagamentos e reservas no plano 4.
+A execução supervisionada aguarda a atribuição do anfitrião para o chat 01a25250-bf26-7871-b5bd-a23ff4972612 e esta raiz. Validação humana e aceite global pendentes.
+
+FT-001|nome=Inicialização documental|criado_em=2026-10-25T19:43:03-03:00|status=pendente_validacao|objetivo=Validar o registro documental da solicitação.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-001.md
+FT-010|nome=Conciliação normativa|criado_em=2026-10-25T19:43:03-03:00|status=pendente_validacao|objetivo=Validar a conciliação do RCF e o vínculo com as fontes humanas.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-010.md
+FT-002|nome=Toolchain|criado_em=2026-10-25T19:43:03-03:00|status=em_andamento|objetivo=Completar as verificações da toolchain e da matriz de navegadores.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-002.md
+FT-003|nome=Modelo e edição de parâmetros|criado_em=2026-10-25T19:43:03-03:00|status=em_andamento|objetivo=Retomar o reconhecimento de custos e os vínculos de reservas do plano de autocálculo.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-003.md
+FT-004|nome=Economia, diagnósticos e sensibilidade|criado_em=2026-10-25T19:43:03-03:00|status=pendente|objetivo=Integrar custos, receitas, metas e diagnósticos por contexto.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-004.md
+FT-005|nome=Rota Pro e simulador|criado_em=2026-10-25T19:43:03-03:00|status=pendente|objetivo=Implementar recomendações e avaliação de ofertas no simulador.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-005.md
+FT-006|nome=Persistência, JSON e recálculo|criado_em=2026-10-25T19:43:03-03:00|status=pendente|objetivo=Persistir as entradas, validar o intercâmbio JSON e o recálculo.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-006.md
+FT-007|nome=Interface e acessibilidade|criado_em=2026-10-25T19:43:03-03:00|status=pendente|objetivo=Integrar editores, painel, acessibilidade e catálogo de ícones.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-007.md
+FT-008|nome=Referência histórica da planilha|criado_em=2026-10-25T19:43:03-03:00|status=pendente|objetivo=Verificar e documentar a referência histórica da planilha.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-008.md
+FT-009|nome=Integração e aceite global|criado_em=2026-10-25T19:43:03-03:00|status=pendente|objetivo=Comprovar a integração, a publicação de dist e os critérios do RCF.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-009.md

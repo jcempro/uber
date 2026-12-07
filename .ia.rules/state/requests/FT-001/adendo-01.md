@@ -1,0 +1,1 @@
+Utilizando localworker, continue e conclua todas as pendencias, TODO.IA.md e implementações necessárias para tornar o projeto funcional e aderente ao RCF.
