@@ -68,12 +68,19 @@ export function calculateReservePayment(input: ReservePaymentInput, limits: Exac
       openingBalance.contextId !== disbursement.contextId || openingBalance.competence !== disbursement.competence) {
     return unavailable('Saldo e pagamento exigem o mesmo contexto e a mesma competência.');
   }
-  if (openingBalance.value === null || disbursement.value === null) return unavailable('Saldo ou pagamento ainda não informado.');
+  return settleReserveAmounts(openingBalance.value, disbursement.value, limits);
+}
+
+/** Aplica um único saldo a um desembolso já identificado e totalizado no mesmo contexto. */
+export function settleReserveAmounts(
+  openingValue: ExactRational | null, disbursedValue: ExactRational | null, limits: ExactLimits,
+): ReservePaymentResult {
+  if (openingValue === null || disbursedValue === null) return unavailable('Saldo ou pagamento ainda não informado.');
 
   // A soma com zero usa o normalizador racional e devolve um snapshot próprio para a saída.
-  const balance = calculateExactSum('add', openingBalance.value, zero, limits);
+  const balance = calculateExactSum('add', openingValue, zero, limits);
   if (balance.status !== 'ready') return unavailable(balance.reason);
-  const paid = calculateExactSum('add', disbursement.value, zero, limits);
+  const paid = calculateExactSum('add', disbursedValue, zero, limits);
   if (paid.status !== 'ready') return unavailable(paid.reason);
   if (balance.value.numerator.startsWith('-') || paid.value.numerator.startsWith('-')) {
     return unavailable('Saldo e desembolso precisam ser não negativos.');
