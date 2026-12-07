@@ -6,24 +6,77 @@
  * @see RCF§2, RCF§10
  */
 
-import { useState, type JSX } from 'react';
+import { useRef, useState, type JSX } from 'react';
 import { AppShell } from './components/AppShell';
 import { maintenancePreview } from './components/maintenance-preview';
-import { INITIAL_PROFILE_REFERENCES, type InitialProfileId } from './domain/defaults';
+import { decodeMaintenanceDraft, encodeMaintenanceDraft, type MaintenanceDraft } from './components/maintenance-draft';
+import { INITIAL_PROFILE_REFERENCES } from './domain/defaults';
+
+const draftKey = 'jcem.pro-uber:maintenance-preview';
+const emptyDraft: MaintenanceDraft = { profile: 'balanced', adopted: false, reason: '', kilometers: '' };
+const sessionOnly = 'As alterações desta sessão ficam apenas nesta aba.';
+
+function loadMaintenanceEditor(): { draft: MaintenanceDraft; stored: string | null | undefined; notice: string } {
+  if (typeof window === 'undefined') return { draft: emptyDraft, stored: undefined, notice: '' };
+  try {
+    const stored = window.localStorage.getItem(draftKey);
+    const result = decodeMaintenanceDraft(stored);
+    if (result.status === 'unavailable') {
+      return { draft: emptyDraft, stored: undefined, notice: result.reason + ' ' + sessionOnly };
+    }
+    return { draft: result.status === 'ready' ? result.draft : emptyDraft, stored, notice: '' };
+  } catch {
+    return { draft: emptyDraft, stored: undefined, notice: 'Armazenamento local indisponível. ' + sessionOnly };
+  }
+}
 
 function MaintenancePreview(): JSX.Element {
-  const [adopted, setAdopted] = useState(false);
-  const [profile, setProfile] = useState<InitialProfileId>('balanced');
-  const [reason, setReason] = useState('');
-  const [kilometers, setKilometers] = useState('');
+  const [initial] = useState(loadMaintenanceEditor);
+  const [draft, setDraft] = useState(initial.draft);
+  const [notice, setNotice] = useState(initial.notice);
+  const lastStored = useRef(initial.stored);
+  const { adopted, profile, reason, kilometers } = draft;
   const preview = maintenancePreview(profile, adopted, reason, kilometers);
   const pendingField = preview.status === 'pending' ? preview.field : null;
+
+  function edit(change: Partial<MaintenanceDraft>) {
+    const next = { ...draft, ...change };
+    setDraft(next);
+    if (lastStored.current === undefined) return;
+
+    function save() {
+      if (lastStored.current === undefined) return;
+      const encoded = encodeMaintenanceDraft(next);
+      if (encoded.status === 'unavailable') {
+        setNotice(encoded.reason + ' ' + sessionOnly);
+        return;
+      }
+      const storage = window.localStorage;
+      if (storage.getItem(draftKey) !== lastStored.current) {
+        lastStored.current = undefined;
+        setNotice('O rascunho local mudou em outra aba ou foi removido. ' + sessionOnly);
+        return;
+      }
+      storage.setItem(draftKey, encoded.text);
+      lastStored.current = encoded.text;
+      setNotice('');
+    }
+
+    const failed = () => setNotice('Não foi possível salvar o rascunho neste navegador. ' + sessionOnly);
+    try {
+      // Serializa edições entre abas onde Web Locks está disponível.
+      if (window.navigator.locks) void window.navigator.locks.request(draftKey, save).catch(failed);
+      else save();
+    } catch {
+      failed();
+    }
+  }
 
   return (
     <section className="maintenance-preview" aria-labelledby="maintenance-title">
       <h2 id="maintenance-title">Provisão de manutenção</h2>
       <label>
-        <input type="checkbox" checked={adopted} onChange={event => setAdopted(event.target.checked)} />
+        <input type="checkbox" checked={adopted} onChange={event => edit({ adopted: event.target.checked })} />
         {' '}Simular a hipótese histórica de manutenção
       </label>
       {adopted && (
@@ -31,15 +84,15 @@ function MaintenancePreview(): JSX.Element {
           <label htmlFor="maintenance-profile">Perfil</label>
           <select id="maintenance-profile" value={profile} onChange={event => {
             const selected = INITIAL_PROFILE_REFERENCES.find(option => option.id === event.target.value);
-            if (selected) setProfile(selected.id);
+            if (selected) edit({ profile: selected.id });
           }}>
             {INITIAL_PROFILE_REFERENCES.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
           </select>
           <label htmlFor="maintenance-reason">Fundamento da hipótese</label>
-          <input id="maintenance-reason" value={reason} onChange={event => setReason(event.target.value)}
+          <input id="maintenance-reason" value={reason} onChange={event => edit({ reason: event.target.value })}
             required aria-invalid={pendingField === 'reason'} aria-describedby={pendingField === 'reason' ? 'maintenance-status' : undefined} />
           <label htmlFor="maintenance-km">Distância total (km)</label>
-          <input id="maintenance-km" inputMode="decimal" value={kilometers} onChange={event => setKilometers(event.target.value)}
+          <input id="maintenance-km" inputMode="decimal" value={kilometers} onChange={event => edit({ kilometers: event.target.value })}
             required aria-invalid={pendingField === 'kilometers'}
             aria-describedby={pendingField === 'kilometers' ? 'maintenance-km-hint maintenance-status' : 'maintenance-km-hint'} />
           <small id="maintenance-km-hint">Use vírgula para decimais, por exemplo 100,5.</small>
@@ -54,6 +107,8 @@ function MaintenancePreview(): JSX.Element {
           </dl>
         )}
       </div>
+      <small>O rascunho usa o armazenamento deste navegador. Limpar os dados do site apaga a cópia local.</small>
+      <div role="status" aria-atomic="true">{notice}</div>
     </section>
   );
 }

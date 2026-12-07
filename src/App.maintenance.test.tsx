@@ -1,7 +1,9 @@
 /** MPL-2.0 · RCF §§6.2 e 10 · FT-003.51. */
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import App from './App';
+
+afterEach(() => vi.unstubAllGlobals());
 
 it('oferece a simulação de manutenção a partir da tela inicial com adoção desmarcada', () => {
   const html = renderToStaticMarkup(<App />);
@@ -11,4 +13,25 @@ it('oferece a simulação de manutenção a partir da tela inicial com adoção 
   expect(checkbox).not.toBeNull();
   expect(checkbox?.[0]).not.toMatch(/\bchecked\b/iu);
   expect(html).not.toMatch(/R\$\s*\d/u);
+});
+
+it('reconstrói a prévia pelo rascunho existente sem gravar na montagem', () => {
+  const getItem = vi.fn(() => '{"schemaVersion":1,"profile":"balanced","adopted":true,"reason":"Revisão","kilometers":"100"}');
+  const setItem = vi.fn();
+  vi.stubGlobal('window', { localStorage: { getItem, setItem } });
+  const html = renderToStaticMarkup(<App />);
+  expect(getItem).toHaveBeenCalledWith('jcem.pro-uber:maintenance-preview');
+  expect(html).toContain('Revisão');
+  expect(html).toContain('R$ 29,50');
+  expect(setItem).not.toHaveBeenCalled();
+});
+
+it('mantém o editor disponível e a versão desconhecida intacta', () => {
+  const setItem = vi.fn();
+  vi.stubGlobal('window', { localStorage: { getItem: () => '{"schemaVersion":2}', setItem } });
+  const html = renderToStaticMarkup(<App />);
+  expect(html).toContain('Simular a hipótese histórica');
+  expect(html).toContain('incompatível');
+  expect(html).not.toMatch(/R\$\s*\d/u);
+  expect(setItem).not.toHaveBeenCalled();
 });
