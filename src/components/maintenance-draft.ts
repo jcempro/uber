@@ -14,10 +14,14 @@ const draftSchema = strictObject({
 
 export type MaintenanceDraft = Readonly<Omit<InferOutput<typeof draftSchema>, 'schemaVersion'>>;
 
-/** Seleciona e ordena somente as entradas editáveis, sem gravar resultados derivados. */
-export function encodeMaintenanceDraft(draft: MaintenanceDraft) {
-  const record = { schemaVersion: 1, profile: draft.profile, adopted: draft.adopted,
+/** Mantém a mesma seleção e ordem de campos no armazenamento local e no intercâmbio. */
+export function createMaintenanceDraftRecord(draft: MaintenanceDraft) {
+  return { schemaVersion: 1 as const, profile: draft.profile, adopted: draft.adopted,
     reason: draft.reason, kilometers: draft.kilometers };
+}
+
+export function encodeMaintenanceDraft(draft: MaintenanceDraft) {
+  const record = createMaintenanceDraftRecord(draft);
   if (!safeParse(draftSchema, record).success) {
     return { status: 'unavailable', reason: 'Confira o formato e o tamanho das entradas da prévia.' } as const;
   }
@@ -40,8 +44,16 @@ export function decodeMaintenanceDraft(text: string | null) {
   } catch {
     return { status: 'unavailable', reason: 'O rascunho local contém JSON inválido.' } as const;
   }
+  return inspectMaintenanceDraft(value);
+}
+
+/** Aplica o mesmo contrato à seção de rascunho já extraída de um arquivo de intercâmbio. */
+export function inspectMaintenanceDraft(value: unknown) {
   const parsed = safeParse(draftSchema, value);
   if (!parsed.success) return { status: 'unavailable', reason: 'Formato ou versão de rascunho incompatível.' } as const;
+  if (JSON.stringify(parsed.output).length > MAX_MAINTENANCE_DRAFT_LENGTH) {
+    return { status: 'unavailable', reason: 'O rascunho excede o limite de armazenamento da prévia.' } as const;
+  }
   const { profile, adopted, reason, kilometers } = parsed.output;
   return { status: 'ready', draft: Object.freeze({ profile, adopted, reason, kilometers }) } as const;
 }

@@ -1,6 +1,6 @@
 /** MPL-2.0 · FT-006.1 · rascunho local da prévia. */
 import { expect, it } from 'vitest';
-import { decodeMaintenanceDraft, encodeMaintenanceDraft, MAX_MAINTENANCE_DRAFT_LENGTH } from './maintenance-draft';
+import { decodeMaintenanceDraft, encodeMaintenanceDraft, inspectMaintenanceDraft, MAX_MAINTENANCE_DRAFT_LENGTH } from './maintenance-draft';
 
 it('grava somente as entradas, em ordem estável, e preserva a edição incompleta', () => {
   const draft = { kilometers: '0,', reason: '  teste  ', adopted: false, profile: 'balanced', total: 'R$ 99' } as const;
@@ -33,4 +33,13 @@ it('rejeita versões futuras, propriedades desconhecidas e valores de tipo ou pe
     { kilometers: 100 }, { reason: undefined }]) {
     expect(decodeMaintenanceDraft(JSON.stringify({ ...record, ...change })).status).toBe('unavailable');
   }
+});
+
+it('valida a seção estruturada com o mesmo limite do rascunho serializado', () => {
+  const draft = { profile: 'balanced', adopted: true, reason: '  Revisão  ', kilometers: '100,0' };
+  const record = { ...draft, schemaVersion: 1 };
+  expect(inspectMaintenanceDraft(record)).toEqual({ status: 'ready', draft });
+  expect(inspectMaintenanceDraft(JSON.stringify(record)).status).toBe('unavailable');
+  expect(inspectMaintenanceDraft({ ...record, total: '29,50' }).status).toBe('unavailable');
+  expect(inspectMaintenanceDraft({ ...record, reason: '\n'.repeat(MAX_MAINTENANCE_DRAFT_LENGTH / 2) }).status).toBe('unavailable');
 });
