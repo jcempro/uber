@@ -1,0 +1,26 @@
+{
+  "description": "FT-003.46. Catálogo sintético de metadados em um único contexto, sem quantias ou saldos.",
+  "columns": ["id", "recognition", "eventId", "reconcilesReserveId"],
+  "records": [
+    ["pagamento-a", "actual-payment", "evento-a", "reserva-a"],
+    ["pagamento-b", "actual-payment", "evento-b", "reserva-a"],
+    ["reserva-a", "planned-reserve", null, null],
+    ["sem-vinculo", "actual-payment", "evento-c", null],
+    ["referencia-ausente", "actual-payment", "evento-d", "desconhecida"],
+    ["reserva-duplicada", "planned-reserve", null, null],
+    ["referencia-ambigua", "actual-payment", "evento-e", "reserva-duplicada"],
+    ["reserva-duplicada", "planned-reserve", null, null],
+    ["rubrica-ordinaria", "planned-outflow", null, null],
+    ["alvo-incompativel", "actual-payment", "evento-f", "rubrica-ordinaria"],
+    ["sem-normalizacao", "actual-payment", "evento-g", " reserva-a "]
+  ],
+  "expected": [
+    {"paymentIndex": 0, "status": "linked", "targetIndices": [2]},
+    {"paymentIndex": 1, "status": "linked", "targetIndices": [2]},
+    {"paymentIndex": 3, "status": "not-declared", "targetIndices": []},
+    {"paymentIndex": 4, "status": "missing", "targetIndices": []},
+    {"paymentIndex": 6, "status": "ambiguous", "targetIndices": [5, 7]},
+    {"paymentIndex": 9, "status": "wrong-recognition", "targetIndices": [8]},
+    {"paymentIndex": 10, "status": "missing", "targetIndices": []}
+  ]
+}

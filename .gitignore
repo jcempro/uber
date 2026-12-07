@@ -235,3 +235,4 @@
 !/.ia.rules/state/contexts/
 !/.ia.rules/state/contexts/FT-001/
 !/.ia.rules/state/contexts/FT-001/cost-recognition-partition-aggregate-baseline.json
+!/.ia.rules/state/contexts/FT-001/payment-reserve-reference-cases.json
