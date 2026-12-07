@@ -47,6 +47,7 @@ export function estimateFuelBlend(inputs: FuelBlendInputs, limits: ExactLimits) 
     : calculateExactSum('add', first.value, second.value, limits);
   const efficiency = read(inputs.blendEfficiency, NUMERIC_RULES.positive, 'Eficiência da composição');
   const volume = read(inputs.usableLitres, NUMERIC_RULES.nonNegative, 'Volume utilizável');
-  return { status: 'composition', pricePerLitre, costPerKm: product('divide', pricePerLitre, efficiency),
+  const composition = ethanol.value.numerator === '0' ? 'gasoline' : gasoline.value.numerator === '0' ? 'ethanol' : 'blend';
+  return { status: 'composition', composition, pricePerLitre, costPerKm: product('divide', pricePerLitre, efficiency),
     rangeKm: product('multiply', efficiency, volume) } as const;
 }

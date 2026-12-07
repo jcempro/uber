@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { compareFuelDrafts, emptyFuelPair, type ComparisonCycle, type FuelPairDraft } from './fuel-comparison-draft';
 import { formatAmount } from './format-amount';
+import { FuelBlendPreview } from './FuelBlendPreview';
 
 const cycles = { urban: 'Urbano', highway: 'Rodoviário', mixed: 'Misto' } as const;
 const fuels = [{ id: 'ethanol', name: 'Etanol' }, { id: 'gasoline', name: 'Gasolina' }] as const;
@@ -51,6 +52,7 @@ export function FuelComparison() {
           </> : result?.reason}
         </div>
       </>}
+      <FuelBlendPreview cycle={cycle} pair={draft} pure={result} />
     </section>
   );
 }
