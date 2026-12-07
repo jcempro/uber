@@ -18,6 +18,7 @@ Validação compartilhada da seção do rascunho entregue em 52146a4. Passaram 1
 FT-006.3b aceita em 95b48a8. Job ebc430af-1523-4981-bda5-bc1f3083aae6 revisado, Q8S 10/10, revisão 1. Tipagem, lint e 11 testes passaram. FT-006.4: conectar exportação e importação de manutenção à toolbar, cada uma com validação real. TODO e aceite global do RCF seguem pendentes.
 
 FT-006.4a aceita em f58e66a. Chrome baixou o JSON das quatro entradas em memória com armazenamento incompatível preservado. Passaram 768 testes em 89 arquivos, tipagem, lint e build. FT-006.4b cobre seleção, prévia, confirmação, cancelamento e recuperação das entradas anteriores. F05 integral e aceite global pendentes.
+FT-006.4b aceita em 9594187. Job a2b49e85-c46d-4c19-9c67-01e8a6282bcc revisado, Q8S 10/10, revisão 1. Onze testes focais, tipagem, lint e fluxo real do Chrome validados. FT-004.1: resolver o valor mensal exato de cada objetivo cadastrado, pré-requisito da matriz do painel. F05 integral, TODO e aceite global continuam pendentes.
 
 FT-001|nome=Inicialização documental|criado_em=2026-10-25T19:43:03-03:00|status=pendente_validacao|objetivo=Validar o registro documental da solicitação.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-001.md
 FT-010|nome=Conciliação normativa|criado_em=2026-10-25T19:43:03-03:00|status=pendente_validacao|objetivo=Validar a conciliação do RCF e o vínculo com as fontes humanas.|detalhe=.ia.rules/state/contexts/FT-001/fts/FT-010.md
