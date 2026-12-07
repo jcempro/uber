@@ -125,7 +125,7 @@ function MaintenancePreview({ draft, edit, notice }: ReturnType<typeof useMainte
 function App(): JSX.Element {
   const editor = useMaintenanceEditor();
   return (
-    <AppShell actions={<MaintenanceFileActions draft={editor.draft} />}>
+    <AppShell actions={<MaintenanceFileActions draft={editor.draft} onImport={editor.edit} />}>
       <h1>Planejamento financeiro</h1>
       <p role="status">Nenhum cenário calculado.</p>
       <MaintenancePreview {...editor} />

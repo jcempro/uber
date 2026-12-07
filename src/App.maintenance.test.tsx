@@ -9,7 +9,9 @@ it('oferece a simulação de manutenção a partir da tela inicial com adoção 
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain('Planejamento financeiro');
   expect(html).toMatch(/<nav\b[^>]*role="toolbar"[^>]*>.*?<button\b[^>]*>Exportar manutenção \(\.json\)<\/button>.*?<\/nav>/u);
-  expect(html).toMatch(/manutenção/i);
+  expect(html).toMatch(/Importar manutenção \(\.json\).*?<input\b[^>]*type="file"[^>]*accept="\.json,application\/json"/u);
+  expect(html).not.toContain('Confirmar importação');
+  expect(html).not.toContain('Desfazer importação');
   const checkbox = html.match(/<input\b[^>]*\btype="checkbox"[^>]*>/iu);
   expect(checkbox).not.toBeNull();
   expect(checkbox?.[0]).not.toMatch(/\bchecked\b/iu);

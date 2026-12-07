@@ -1,5 +1,6 @@
 /** MPL-2.0 · RCF §§4.2 e 10 · FT-006.4. */
 import { useState } from 'react';
+import { MaintenanceFileImport } from './MaintenanceFileImport';
 import { createPlannerFileHeader } from '../domain/planner-file-header';
 import { writeMaintenanceFile } from '../maintenance-file';
 import { MAX_MAINTENANCE_DRAFT_LENGTH, type MaintenanceDraft } from './maintenance-draft';
@@ -7,7 +8,10 @@ import { MAX_MAINTENANCE_DRAFT_LENGTH, type MaintenanceDraft } from './maintenan
 // Até quatro bytes UTF-8 por unidade de texto, mais espaço para o envelope e seus metadados.
 const maxFileBytes = 4 * MAX_MAINTENANCE_DRAFT_LENGTH + 1024;
 
-export function MaintenanceFileActions({ draft }: Readonly<{ draft: MaintenanceDraft }>) {
+export function MaintenanceFileActions({ draft, onImport }: Readonly<{
+  draft: MaintenanceDraft;
+  onImport: (next: MaintenanceDraft) => void;
+}>) {
   const [message, setMessage] = useState('');
 
   function exportFile() {
@@ -38,6 +42,7 @@ export function MaintenanceFileActions({ draft }: Readonly<{ draft: MaintenanceD
     <>
       <button type="button" onClick={exportFile}>Exportar manutenção (.json)</button>
       <span role="status">{message}</span>
+      <MaintenanceFileImport draft={draft} onImport={onImport} maxBytes={maxFileBytes} />
     </>
   );
 }
