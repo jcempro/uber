@@ -28,6 +28,7 @@ body {
 #root {
   min-height: 100vh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
     "header"
@@ -52,6 +53,12 @@ body {
   padding: 0.5rem 1rem;
   background-color: $surface;
   border-bottom: 1px solid $border;
+
+  > div, input[type='file'] {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 #root > main {
@@ -199,4 +206,30 @@ p {
       }
     }
   }
+}
+
+.planning-dashboard {
+  max-inline-size: 52rem;
+  margin-block: 1.5rem;
+  overflow-wrap: anywhere;
+
+  label { display: block; font-weight: 600; }
+  select {
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-inline: 0.5rem;
+    margin-block: 0.25rem 1rem;
+    font: inherit;
+  }
+  select:focus-visible { outline: 2px solid $link; outline-offset: 2px; }
+  table {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-block-end: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  caption { padding-block: 0.5rem; text-align: start; font-weight: 700; }
+  th, td { padding: clamp(0.25rem, 1vw, 0.75rem); border-bottom: 1px solid $border; text-align: start; }
+  thead { background: $surface-muted; }
 }

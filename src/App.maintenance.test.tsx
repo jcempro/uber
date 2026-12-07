@@ -5,6 +5,21 @@ import App from './App';
 
 afterEach(() => vi.unstubAllGlobals());
 
+function maintenanceSection(html: string) {
+  const section = html.match(/<section\b[^>]*aria-labelledby="maintenance-title"[^>]*>[\s\S]*?<\/section>/u);
+  expect(section).not.toBeNull();
+  return section![0];
+}
+
+it('apresenta seis metas nominais no cenário equilibrado', () => {
+  const html = renderToStaticMarkup(<App />);
+  expect(html).toContain('Equilibrado · Metas mensais de lucro');
+  expect(html).toContain('Comparar todos os cenários');
+  expect(html.match(/<td\b[^>]*data-context=/gu)).toHaveLength(6);
+  expect(html.match(/R\$ 243,15/gu)).toHaveLength(3);
+  expect(html.match(/R\$ 1\.621,00/gu)).toHaveLength(3);
+});
+
 it('oferece a simulação de manutenção a partir da tela inicial com adoção desmarcada', () => {
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain('Planejamento financeiro');
@@ -15,7 +30,7 @@ it('oferece a simulação de manutenção a partir da tela inicial com adoção 
   const checkbox = html.match(/<input\b[^>]*\btype="checkbox"[^>]*>/iu);
   expect(checkbox).not.toBeNull();
   expect(checkbox?.[0]).not.toMatch(/\bchecked\b/iu);
-  expect(html).not.toMatch(/R\$\s*\d/u);
+  expect(maintenanceSection(html)).not.toMatch(/R\$\s*\d/u);
 });
 
 it('reconstrói a prévia pelo rascunho existente sem gravar na montagem', () => {
@@ -35,6 +50,6 @@ it('mantém o editor disponível e a versão desconhecida intacta', () => {
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain('Simular a hipótese histórica');
   expect(html).toContain('incompatível');
-  expect(html).not.toMatch(/R\$\s*\d/u);
+  expect(maintenanceSection(html)).not.toMatch(/R\$\s*\d/u);
   expect(setItem).not.toHaveBeenCalled();
 });

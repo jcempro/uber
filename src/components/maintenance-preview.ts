@@ -1,20 +1,11 @@
 /** MPL-2.0 · RCF §§4, 6.2, 8.1 e 10 · FT-003.51. */
 import type { InitialProfileId } from '../domain/defaults';
-import { parseExactDecimal, type ExactRational } from '../domain/exact';
+import { parseExactDecimal } from '../domain/exact';
+import { formatAmount } from './format-amount';
 import { projectHistoricalMaintenance } from '../domain/historical-maintenance-projection';
 import { NUMERIC_RULES } from '../domain/validation';
 
 const limits = Object.freeze({ maxInputLength: 128, maxDigits: 256 });
-const integerFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
-
-// Os valores projetados são não negativos. Somente a apresentação arredonda meio centavo para cima.
-function formatAmount(value: ExactRational, places: number): string {
-  const scale = 10n ** BigInt(places);
-  const numerator = BigInt(value.numerator) * scale;
-  const denominator = BigInt(value.denominator);
-  const rounded = (numerator * 2n + denominator) / (2n * denominator);
-  return integerFormat.format(rounded / scale) + ',' + (rounded % scale).toString().padStart(places, '0');
-}
 
 /** Os controles chamam esta função a cada alteração da prévia local. */
 export function maintenancePreview(profile: InitialProfileId, adopted: boolean, reason: string, kilometers: string) {

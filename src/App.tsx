@@ -8,6 +8,7 @@
 
 import { useRef, useState, type JSX } from 'react';
 import { AppShell } from './components/AppShell';
+import { PlanningDashboard } from './components/PlanningDashboard';
 import { MaintenanceFileActions } from './components/MaintenanceFileActions';
 import { maintenancePreview } from './components/maintenance-preview';
 import { decodeMaintenanceDraft, encodeMaintenanceDraft, type MaintenanceDraft } from './components/maintenance-draft';
@@ -127,7 +128,7 @@ function App(): JSX.Element {
   return (
     <AppShell actions={<MaintenanceFileActions draft={editor.draft} onImport={editor.edit} />}>
       <h1>Planejamento financeiro</h1>
-      <p role="status">Nenhum cenário calculado.</p>
+      <PlanningDashboard />
       <MaintenancePreview {...editor} />
     </AppShell>
   );
