@@ -1,0 +1,56 @@
+/** MPL-2.0 · RCF §§6.1 e 10 · FT-004.3b. */
+import { useState } from 'react';
+import { compareFuelDrafts, emptyFuelPair, type ComparisonCycle, type FuelPairDraft } from './fuel-comparison-draft';
+import { formatAmount } from './format-amount';
+
+const cycles = { urban: 'Urbano', highway: 'Rodoviário', mixed: 'Misto' } as const;
+const fuels = [{ id: 'ethanol', name: 'Etanol' }, { id: 'gasoline', name: 'Gasolina' }] as const;
+const fields = [{ id: 'price', name: 'Preço (R$/L)' }, { id: 'efficiency', name: 'Eficiência (km/L)' }] as const;
+const outcomes = { ethanol: 'Etanol tem o menor custo por quilômetro.', gasoline: 'Gasolina tem o menor custo por quilômetro.',
+  equal: 'Os dois combustíveis têm o mesmo custo por quilômetro.' } as const;
+
+export function FuelComparison() {
+  const [cycle, setCycle] = useState<ComparisonCycle | ''>('');
+  const [trials, setTrials] = useState<Partial<Record<ComparisonCycle, FuelPairDraft>>>({});
+  const draft = (cycle && trials[cycle]) || emptyFuelPair;
+  const result = cycle ? compareFuelDrafts(cycle, draft) : null;
+  return (
+    <section className="fuel-comparison" aria-labelledby="fuel-comparison-title">
+      <h2 id="fuel-comparison-title">Comparar etanol e gasolina no Yaris</h2>
+      <label>Ciclo de condução
+        <select value={cycle} onChange={event => {
+          const value = event.currentTarget.value;
+          if (value === '' || value === 'urban' || value === 'highway' || value === 'mixed') setCycle(value);
+        }}>
+          <option value="">Selecione o ciclo</option>
+          {Object.entries(cycles).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
+      {cycle && <>
+        <p>Informe o preço e a eficiência de cada combustível para o ciclo escolhido. As hipóteses ficam nesta aba.</p>
+        <div className="comparison-fields">
+          {fuels.map(fuel => <fieldset key={fuel.id}>
+            <legend>{fuel.name}</legend>
+            {fields.map(field => <label key={field.id}>{field.name}
+              <input id={'compare-' + fuel.id + '-' + field.id} inputMode="decimal" value={draft[fuel.id][field.id]}
+                onChange={event => {
+                  const value = event.currentTarget.value;
+                  setTrials(previous => {
+                    const pair = previous[cycle] ?? emptyFuelPair;
+                    return { ...previous, [cycle]: { ...pair, [fuel.id]: { ...pair[fuel.id], [field.id]: value } } };
+                  });
+                }} />
+            </label>)}
+          </fieldset>)}
+        </div>
+        <div role="status" aria-atomic="true">
+          {result?.status === 'compared' ? <>
+            <dl><dt>Etanol</dt><dd>R$ {formatAmount(result.ethanolCost, 3)}/km</dd>
+              <dt>Gasolina</dt><dd>R$ {formatAmount(result.gasolineCost, 3)}/km</dd></dl>
+            <p>{outcomes[result.lowerCost]} A comparação usa os valores antes do arredondamento.</p>
+          </> : result?.reason}
+        </div>
+      </>}
+    </section>
+  );
+}

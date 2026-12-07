@@ -1,14 +1,15 @@
 /** MPL-2.0 · RCF §§5 e 6.1 · FT-004.2. */
 import { INITIAL_FUEL_CONFIGURATIONS, INITIAL_VEHICLES, INITIAL_VEHICLE_PARAMETERS } from '../domain/defaults';
 import { resolvePureFuelMetrics, type FuelMetricResult } from '../domain/fuel-metrics';
-import type { NumericInput, NumericParameter } from '../domain/model';
+import type { NumericParameter } from '../domain/model';
 import { formatAmount } from './format-amount';
+import { parseFuelSimulationInput, maxFuelTextLength } from './fuel-simulation-input';
 
 const vehicle = INITIAL_VEHICLES[0];
 const fuel = INITIAL_FUEL_CONFIGURATIONS.find(item =>
   item.id === vehicle.defaultFuelConfigurationId && item.vehicleId === vehicle.id && item.kind === 'ethanol'
 );
-const limits = { maxInputLength: 128, maxDigits: 256 };
+const limits = { maxInputLength: maxFuelTextLength, maxDigits: 256 };
 const ids = { price: fuel?.pricePerLitreParameterId, efficiency: fuel?.efficiencyKmPerLitreParameterId,
   usableLitres: fuel?.usableLitresParameterId };
 export const ethanolFields = [
@@ -28,21 +29,13 @@ export const ethanolReference: EthanolDraft = Object.freeze({
   price: referenceText('price'), efficiency: referenceText('efficiency'), usableLitres: referenceText('usableLitres'),
 });
 
-function editedInput(text: string): NumericInput {
-  if (!text.trim()) return { status: 'not-provided', reason: 'Valor ainda não informado.' };
-  if (text.length > limits.maxInputLength || !/^\d+(?:,\d+)?$/u.test(text.trim())) {
-    return { status: 'invalid', reason: 'Use um número com vírgula decimal, sem separador de milhar.' };
-  }
-  return { status: 'provided', value: text.trim().replace(',', '.') };
-}
-
 /** As alterações existem apenas na simulação atual; a referência cadastrada é imutável. */
 export function previewEthanol(draft: EthanolDraft) {
   if (!fuel) return { status: 'unavailable', reason: 'Configuração de etanol do veículo ausente.' } as const;
   const parameters = INITIAL_VEHICLE_PARAMETERS.map((item): NumericParameter => {
     const field = ethanolFields.find(candidate => ids[candidate.key] === item.id);
     if (!field || draft[field.key] === ethanolReference[field.key]) return item;
-    return { ...item, input: editedInput(draft[field.key]), provenance: { ...item.provenance,
+    return { ...item, input: parseFuelSimulationInput(draft[field.key]), provenance: { ...item.provenance,
       kind: 'illustrative-hypothesis', source: 'Simulação de etanol nesta aba', date: null, competence: null, reliability: 'conditional' } };
   });
   const result = resolvePureFuelMetrics(fuel, parameters, limits);

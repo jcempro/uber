@@ -10,6 +10,7 @@ import { useRef, useState, type JSX } from 'react';
 import { AppShell } from './components/AppShell';
 import { PlanningDashboard } from './components/PlanningDashboard';
 import { EthanolPreview } from './components/EthanolPreview';
+import { FuelComparison } from './components/FuelComparison';
 import { MaintenanceFileActions } from './components/MaintenanceFileActions';
 import { maintenancePreview } from './components/maintenance-preview';
 import { decodeMaintenanceDraft, encodeMaintenanceDraft, type MaintenanceDraft } from './components/maintenance-draft';
@@ -131,6 +132,7 @@ function App(): JSX.Element {
       <h1>Planejamento financeiro</h1>
       <PlanningDashboard />
       <EthanolPreview />
+      <FuelComparison />
       <MaintenancePreview {...editor} />
     </AppShell>
   );
