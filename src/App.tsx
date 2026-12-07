@@ -8,6 +8,7 @@
 
 import { useRef, useState, type JSX } from 'react';
 import { AppShell } from './components/AppShell';
+import { MaintenanceFileActions } from './components/MaintenanceFileActions';
 import { maintenancePreview } from './components/maintenance-preview';
 import { decodeMaintenanceDraft, encodeMaintenanceDraft, type MaintenanceDraft } from './components/maintenance-draft';
 import { INITIAL_PROFILE_REFERENCES } from './domain/defaults';
@@ -30,14 +31,11 @@ function loadMaintenanceEditor(): { draft: MaintenanceDraft; stored: string | nu
   }
 }
 
-function MaintenancePreview(): JSX.Element {
+function useMaintenanceEditor() {
   const [initial] = useState(loadMaintenanceEditor);
   const [draft, setDraft] = useState(initial.draft);
   const [notice, setNotice] = useState(initial.notice);
   const lastStored = useRef(initial.stored);
-  const { adopted, profile, reason, kilometers } = draft;
-  const preview = maintenancePreview(profile, adopted, reason, kilometers);
-  const pendingField = preview.status === 'pending' ? preview.field : null;
 
   function edit(change: Partial<MaintenanceDraft>) {
     const next = { ...draft, ...change };
@@ -72,6 +70,13 @@ function MaintenancePreview(): JSX.Element {
     }
   }
 
+  return { draft, edit, notice };
+}
+
+function MaintenancePreview({ draft, edit, notice }: ReturnType<typeof useMaintenanceEditor>): JSX.Element {
+  const { adopted, profile, reason, kilometers } = draft;
+  const preview = maintenancePreview(profile, adopted, reason, kilometers);
+  const pendingField = preview.status === 'pending' ? preview.field : null;
   return (
     <section className="maintenance-preview" aria-labelledby="maintenance-title">
       <h2 id="maintenance-title">Provisão de manutenção</h2>
@@ -118,11 +123,12 @@ function MaintenancePreview(): JSX.Element {
  * sem apresentar valores financeiros fictícios.
  */
 function App(): JSX.Element {
+  const editor = useMaintenanceEditor();
   return (
-    <AppShell>
+    <AppShell actions={<MaintenanceFileActions draft={editor.draft} />}>
       <h1>Planejamento financeiro</h1>
       <p role="status">Nenhum cenário calculado.</p>
-      <MaintenancePreview />
+      <MaintenancePreview {...editor} />
     </AppShell>
   );
 }

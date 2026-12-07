@@ -8,6 +8,7 @@ afterEach(() => vi.unstubAllGlobals());
 it('oferece a simulação de manutenção a partir da tela inicial com adoção desmarcada', () => {
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain('Planejamento financeiro');
+  expect(html).toMatch(/<nav\b[^>]*role="toolbar"[^>]*>.*?<button\b[^>]*>Exportar manutenção \(\.json\)<\/button>.*?<\/nav>/u);
   expect(html).toMatch(/manutenção/i);
   const checkbox = html.match(/<input\b[^>]*\btype="checkbox"[^>]*>/iu);
   expect(checkbox).not.toBeNull();

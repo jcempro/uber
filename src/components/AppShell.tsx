@@ -14,7 +14,7 @@ import type { JSX, ReactNode } from 'react';
  * @param children — conteúdo recebido por propriedade imutável.
  * @returns Estrutura comum para qualquer módulo, inclusive conteúdo único ou vazio.
  */
-export function AppShell({ children }: Readonly<{ children: ReactNode }>): JSX.Element {
+export function AppShell({ children, actions }: Readonly<{ children: ReactNode; actions?: ReactNode }>): JSX.Element {
   return (
     <>
       <header>
@@ -22,6 +22,7 @@ export function AppShell({ children }: Readonly<{ children: ReactNode }>): JSX.E
       </header>
       <nav role="toolbar" aria-label="Ferramentas globais">
         <a href="#conteudo">Planejamento</a>
+        {actions}
       </nav>
       <main id="conteudo" tabIndex={-1}>
         {children}
