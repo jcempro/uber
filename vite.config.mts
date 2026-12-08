@@ -21,7 +21,7 @@ export default defineConfig({
     }
   },
   build: {
-    target: 'es2023',
+    target: 'es2024',
     outDir: fileURLToPath(new URL('./dist', import.meta.url)),
     emptyOutDir: true,
     manifest: true,
