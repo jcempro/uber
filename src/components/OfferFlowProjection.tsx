@@ -1,5 +1,6 @@
 /** MPL-2.0 · RCF §§7 e 10 · FT-004.5b. */
 import { useState } from 'react';
+import { previewScheduledFlow } from './scheduled-flow';
 import { formatAmount } from './format-amount';
 import { offerContexts } from './offer-context';
 import { emptyFlowDraft, previewOfferFlow, type FlowDraft } from './offer-flow-draft';
@@ -12,6 +13,7 @@ const cycleFields = [
   ['occupancy', 'Ocupação do tempo conectado (%)'], ['pickup', 'Coleta (min)'], ['trip', 'Viagem (min)'],
   ['reposition', 'Reposicionamento (min)'], ['other', 'Demais tempos do ciclo (min)'],
 ] as const;
+const periods = [['day', 'Dia trabalhado'], ['week', 'Semana orçamentária'], ['month', 'Mês orçamentário'], ['year', 'Ano orçamentário']] as const;
 const outputs = [
   ['offersPerHour', 'Ofertas recebidas por hora'], ['afterRatingPerHour', 'Ofertas por hora após verificar a nota'],
   ['afterZonePerHour', 'Ofertas por hora após verificar nota e zona'], ['greenPerHour', 'Ofertas verdes por hora'],
@@ -23,6 +25,7 @@ export function OfferFlowProjection({ contextId }: Readonly<{ contextId: string 
   const [drafts, setDrafts] = useState<Record<string, FlowDraft>>({});
   const draft = drafts[contextId] ?? emptyFlowDraft;
   const result = previewOfferFlow(draft);
+  const scheduled = previewScheduledFlow(contextId, result.executablePerHour, draft.monthlyLostDays);
   function edit(change: Partial<FlowDraft>) {
     setDrafts(previous => ({ ...previous, [contextId]: { ...(previous[contextId] ?? emptyFlowDraft), ...change } }));
   }
@@ -77,6 +80,21 @@ export function OfferFlowProjection({ contextId }: Readonly<{ contextId: string 
       {result.assumptions.length > 0 && <ul aria-label="Hipóteses sobre as taxas marginais">
         {result.assumptions.map(reason => <li key={reason}>{reason}</li>)}
       </ul>}
+      <h3>Projeção por jornada e período</h3>
+      {scheduled ? <>
+        <label>Dias de trabalho perdidos por mês (hipótese)
+          <input id="flow-monthlyLostDays" inputMode="decimal" value={draft.monthlyLostDays}
+            onChange={event => edit({ monthlyLostDays: event.currentTarget.value })} />
+        </label>
+        <p>As horas semanais, mensais e anuais são equivalentes do calendário orçamentário. As viagens fracionárias representam médias projetadas.</p>
+        <dl aria-live="polite">{periods.map(([key, label]) => {
+          const { hours, trips } = scheduled[key];
+          return <div key={key}><dt>{label}</dt>
+            <dd id={'flow-hours-' + key}>Horas conectadas: {hours.status === 'ready' ? formatAmount(hours.value, 2) : hours.reason}</dd>
+            <dd id={'flow-trips-' + key}>Viagens executáveis: {trips.status === 'ready' ? formatAmount(trips.value, 2) : trips.reason}</dd>
+          </div>;
+        })}</dl>
+      </> : <p><a href="#offer-context">Selecione um contexto com jornada</a> para projetar os períodos.</p>}
     </details>
   </section>;
 }

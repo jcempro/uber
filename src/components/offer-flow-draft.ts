@@ -5,7 +5,7 @@ import { maxSimulationTextLength, parseSimulationInput } from './simulation-inpu
 export const emptyFlowDraft = {
   offers: '', rating: '', zone: '', green: '', occupancy: '', pickup: '', trip: '', reposition: '', other: '',
   zoneBasis: 'conditional' as 'conditional' | 'marginal', greenBasis: 'conditional' as 'conditional' | 'marginal',
-  zoneAssumption: '', greenAssumption: '',
+  zoneAssumption: '', greenAssumption: '', monthlyLostDays: '',
 };
 export type FlowDraft = typeof emptyFlowDraft;
 
