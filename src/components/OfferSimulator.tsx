@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { calculateOfferCard, type OfferCardInputs } from '../domain/offer-card';
 import { classifyOfferGains } from '../domain/offer-gain-bands';
 import { checkOfferProfitFloor } from '../domain/offer-profit-floor';
-import { screenOffer, type TerritoryCheck } from '../domain/offer-screening';
+import { screenOfferWithRatingBand, type TerritoryCheck } from '../domain/offer-screening';
 import { formatAmount } from './format-amount';
 import { maxSimulationTextLength, parseSimulationInput } from './simulation-input';
 
@@ -45,6 +45,7 @@ export function OfferSimulator() {
   const [draft, setDraft] = useState(empty);
   const [bounds, setBounds] = useState(initialBounds);
   const [profitFloor, setProfitFloor] = useState('');
+  const [ratingBounds, setRatingBounds] = useState({ badBelow: '', goodFrom: '' });
   const [rating, setRating] = useState('');
   const [destination, setDestination] = useState('');
   const [territory, setTerritory] = useState<TerritoryCheck>('unchecked');
@@ -54,7 +55,7 @@ export function OfferSimulator() {
     pickupMinutes: parseSimulationInput(draft.pickupMinutes), tripMinutes: parseSimulationInput(draft.tripMinutes),
   };
   const card = calculateOfferCard(inputs, limits);
-  const screening = screenOffer(parseSimulationInput(rating), destination.trim() ? territory : 'unchecked', limits);
+  const screening = screenOfferWithRatingBand(parseSimulationInput(rating), destination.trim() ? territory : 'unchecked', parseBounds(ratingBounds), limits);
   const gains = classifyOfferGains(card, {
     payoutPerKm: parseBounds(bounds.payoutPerKm), payoutPerHour: parseBounds(bounds.payoutPerHour),
   }, limits);
@@ -66,10 +67,11 @@ export function OfferSimulator() {
   }
   let decision = 'Verificação pendente.';
   if (blockers.length) decision = 'Recusar na simulação.';
-  else if (floor.status === 'met' && gains.worst === 'yellow' && screening.status === 'continue-assessment') {
+  else if (floor.status === 'met' && screening.status === 'continue-assessment' && gains.worst !== 'unavailable'
+    && (gains.worst === 'yellow' || screening.band.status === 'yellow')) {
     decision = 'Atenção na simulação. A política para amarelos está pendente.';
-  } else if (floor.status === 'met' && gains.worst === 'green' && screening.status === 'continue-assessment') {
-    decision = 'Ganhos na faixa verde e piso de lucro atendido. Falta conferir a faixa de nota e os tetos de coleta e viagem.';
+  } else if (floor.status === 'met' && gains.worst === 'green' && screening.band.status === 'green' && screening.status === 'continue-assessment') {
+    decision = 'Ganhos e nota na faixa verde. Piso de lucro atendido. Falta conferir os tetos de coleta e viagem.';
   }
   return (
     <section className="offer-simulator" aria-labelledby="simulador-oferta">
@@ -123,6 +125,15 @@ export function OfferSimulator() {
         <label>Nota do passageiro (mínimo 4,80)
           <input id="offer-rating" inputMode="decimal" value={rating} onChange={event => setRating(event.currentTarget.value)} />
         </label>
+        {edges.map(edge => <label key={edge.key}>Nota — {edge.label}
+          <input id={'offer-rating-' + edge.key} inputMode="decimal" value={ratingBounds[edge.key]}
+            onChange={event => {
+              const value = event.currentTarget.value;
+              setRatingBounds(previous => ({ ...previous, [edge.key]: value }));
+            }} />
+        </label>)}
+        <p>Use limites entre 4,80 e 5. Confira no aplicativo se a versão instalada permite a precisão informada.</p>
+        <p aria-live="polite">{screening.band.status === 'unavailable' ? 'Faixa de nota pendente — ' + screening.band.reason : bandText[screening.band.status]}</p>
         <label>Região ou destino
           <input id="offer-destination" value={destination} onChange={event => {
             setDestination(event.currentTarget.value);
