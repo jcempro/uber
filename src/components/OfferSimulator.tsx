@@ -1,6 +1,7 @@
 /** MPL-2.0 · RCF §§9 e 10 · FT-005.2b. */
 import { useState } from 'react';
 import { calculateOfferCard, type OfferCardInputs } from '../domain/offer-card';
+import { classifyOfferGains } from '../domain/offer-gain-bands';
 import { screenOffer, type TerritoryCheck } from '../domain/offer-screening';
 import { formatAmount } from './format-amount';
 import { maxSimulationTextLength, parseSimulationInput } from './simulation-input';
@@ -18,11 +19,30 @@ function show(metric: Card['profit'], currency: boolean, unit = '') {
   if (metric.status === 'unavailable') return metric.reason;
   return (currency ? 'R$ ' : '') + formatAmount(metric.value, 2) + unit;
 }
-const decisions = { reject: 'Recusar na simulação.', pending: 'Verificação pendente.',
-  'continue-assessment': 'Nota e território conferidos. A decisão ainda depende dos limites econômicos e dos demais filtros.' } as const;
+const gainFields = [
+  { key: 'payoutPerKm', label: 'Ganho por quilômetro', unit: 'R$/km' },
+  { key: 'payoutPerHour', label: 'Ganho por hora', unit: 'R$/h' },
+] as const;
+const edges = [
+  { key: 'badBelow', label: 'Ruim abaixo de' },
+  { key: 'goodFrom', label: 'Bom a partir de' },
+] as const;
+const initialBounds = {
+  payoutPerKm: { badBelow: '', goodFrom: '' },
+  payoutPerHour: { badBelow: '', goodFrom: '' },
+};
+function parseBounds(bounds: typeof initialBounds.payoutPerKm) {
+  return { badBelow: parseSimulationInput(bounds.badBelow), goodFrom: parseSimulationInput(bounds.goodFrom) };
+}
+const bandText = {
+  red: 'Vermelho — abaixo do limite ruim.',
+  yellow: 'Amarelo — política de aceite pendente.',
+  green: 'Verde — atingiu o limite bom.',
+} as const;
 
 export function OfferSimulator() {
   const [draft, setDraft] = useState(empty);
+  const [bounds, setBounds] = useState(initialBounds);
   const [rating, setRating] = useState('');
   const [destination, setDestination] = useState('');
   const [territory, setTerritory] = useState<TerritoryCheck>('unchecked');
@@ -32,7 +52,21 @@ export function OfferSimulator() {
     pickupMinutes: parseSimulationInput(draft.pickupMinutes), tripMinutes: parseSimulationInput(draft.tripMinutes),
   };
   const card = calculateOfferCard(inputs, limits);
-  const screening = screenOffer(parseSimulationInput(rating), territory, limits);
+  const screening = screenOffer(parseSimulationInput(rating), destination.trim() ? territory : 'unchecked', limits);
+  const gains = classifyOfferGains(card, {
+    payoutPerKm: parseBounds(bounds.payoutPerKm), payoutPerHour: parseBounds(bounds.payoutPerHour),
+  }, limits);
+  const blockers = [...screening.blockers];
+  for (const { key, label } of gainFields) {
+    if (gains[key].status === 'red') blockers.push(label + ' abaixo do limite ruim.');
+  }
+  let decision = 'Verificação pendente.';
+  if (blockers.length) decision = 'Recusar na simulação.';
+  else if (gains.worst === 'yellow' && screening.status === 'continue-assessment') {
+    decision = 'Atenção na simulação. A política para amarelos está pendente.';
+  } else if (gains.worst === 'green' && screening.status === 'continue-assessment') {
+    decision = 'Ganhos na faixa verde. Falta conferir a faixa de nota, o lucro mínimo percentual e os tetos de coleta e viagem.';
+  }
   return (
     <section className="offer-simulator" aria-labelledby="simulador-oferta">
       <h2 id="simulador-oferta" tabIndex={-1}>Simulador de oferta</h2>
@@ -55,6 +89,23 @@ export function OfferSimulator() {
         <dt>Lucro simulado da oferta</dt><dd>{show(card.profit, true)}</dd>
         <dt>Percentual de lucro da oferta</dt><dd>{show(card.profitPercent, false, '%')}</dd>
       </dl>
+      <h3>Faixas de ganho da oferta</h3>
+      <div className="offer-fields">
+        {gainFields.map(({ key, label, unit }) => {
+          const band = gains[key];
+          return <fieldset key={key}>
+            <legend>{label} ({unit})</legend>
+            {edges.map(edge => <label key={edge.key}>{edge.label} ({unit})
+              <input id={'offer-' + key + '-' + edge.key} inputMode="decimal" value={bounds[key][edge.key]}
+                onChange={event => {
+                  const value = event.currentTarget.value;
+                  setBounds(previous => ({ ...previous, [key]: { ...previous[key], [edge.key]: value } }));
+                }} />
+            </label>)}
+            <p aria-live="polite">{band.status === 'unavailable' ? 'Pendente — ' + band.reason : bandText[band.status]}</p>
+          </fieldset>;
+        })}
+      </div>
       <fieldset>
         <legend>Conferência de nota e território</legend>
         <label>Nota do passageiro (mínimo 4,80)
@@ -67,7 +118,7 @@ export function OfferSimulator() {
           }} />
         </label>
         <label>Conferência manual do destino
-          <select id="offer-territory" value={territory} onChange={event => {
+          <select id="offer-territory" disabled={!destination.trim()} value={territory} onChange={event => {
             const value = event.currentTarget.value;
             if (value === 'unchecked' || value === 'inside' || value === 'outside') setTerritory(value);
           }}>
@@ -78,9 +129,9 @@ export function OfferSimulator() {
         </label>
       </fieldset>
       <div role="status" aria-atomic="true">
-        <p>{decisions[screening.status]}</p>
-        {(screening.blockers.length > 0 || screening.pending.length > 0) && <ul>
-          {[...screening.blockers, ...screening.pending].map(reason => <li key={reason}>{reason}</li>)}
+        <p>{decision}</p>
+        {(blockers.length > 0 || screening.pending.length > 0) && <ul>
+          {[...blockers, ...screening.pending].map(reason => <li key={reason}>{reason}</li>)}
         </ul>}
       </div>
     </section>
