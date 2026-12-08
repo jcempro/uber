@@ -1,9 +1,7 @@
 /** MPL-2.0 · RCF §9.1 · FT-005.1. */
-import type { ExactLimits, ExactRational } from './exact';
-import { calculateExactProduct } from './exact-product';
-import { calculateExactSum } from './exact-sum';
-import type { NumericConstraints, NumericInput } from './model';
-import { resolveNumericInput } from './numeric-input';
+import type { ExactLimits } from './exact';
+import type { NumericInput } from './model';
+import { planningArithmetic, type Metric } from './planning-arithmetic';
 import { NUMERIC_RULES } from './validation';
 
 export type OfferCardInputs = Readonly<{
@@ -14,32 +12,12 @@ export type OfferCardInputs = Readonly<{
   tripMinutes: NumericInput;
   rotaProCostPerKm: NumericInput;
 }>;
-type Metric = { readonly status: 'ready'; readonly value: ExactRational }
-  | { readonly status: 'unavailable'; readonly reason: string };
 const minutesPerHour: Metric = { status: 'ready', value: { numerator: '60', denominator: '1' } };
 const percent: Metric = { status: 'ready', value: { numerator: '100', denominator: '1' } };
 
-function offerArithmetic(limits: ExactLimits) {
-  function read(input: NumericInput, constraints: NumericConstraints, label: string): Metric {
-    const result = resolveNumericInput(input, constraints, limits);
-    if (result.status === 'ready') return result;
-    const reason = result.status === 'invalid' ? result.validation.message : result.reason;
-    return { status: 'unavailable', reason: label + ' — ' + reason };
-  }
-
-  function arithmetic(operation: 'multiply' | 'divide' | 'add' | 'subtract', left: Metric, right: Metric): Metric {
-    if (left.status === 'unavailable') return left;
-    if (right.status === 'unavailable') return right;
-    if (operation === 'add' || operation === 'subtract') return calculateExactSum(operation, left.value, right.value, limits);
-    return calculateExactProduct(operation, left.value, right.value, limits);
-  }
-
-  return { read, arithmetic };
-}
-
 /** Indicadores da oferta informada. A classificação e o orçamento mensal são calculados separadamente. */
 export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits) {
-  const { read, arithmetic } = offerArithmetic(limits);
+  const { read, arithmetic } = planningArithmetic(limits);
   function total(pickup: NumericInput, trip: NumericInput, unit: string): Metric {
     const sum = arithmetic('add', read(pickup, NUMERIC_RULES.nonNegative, 'Coleta (' + unit + ')'),
       read(trip, NUMERIC_RULES.nonNegative, 'Viagem (' + unit + ')'));
@@ -62,7 +40,7 @@ export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits)
 
 /** Referência econômica do limiar bom por km, usando o custo cadastrado no veículo. */
 export function calculateGreenMargin(goodFrom: NumericInput, vehicleCost: NumericInput, limits: ExactLimits): Metric {
-  const { read, arithmetic } = offerArithmetic(limits);
+  const { read, arithmetic } = planningArithmetic(limits);
   const revenue = read(goodFrom, NUMERIC_RULES.positive, 'Limite bom de ganho por km');
   const cost = read(vehicleCost, NUMERIC_RULES.nonNegative, 'Custo por km do veículo');
   const one: Metric = { status: 'ready', value: { numerator: '1', denominator: '1' } };
@@ -74,7 +52,7 @@ export type ReturnInputs = Readonly<{ distanceKm: NumericInput; durationMinutes:
 /** Projeção dos três trechos e do gasto variável adicional depois do desembarque. */
 export function calculateOfferReturn(card: Pick<ReturnType<typeof calculateOfferCard>, 'distanceKm' | 'durationMinutes'>,
   inputs: ReturnInputs, limits: ExactLimits) {
-  const { read, arithmetic } = offerArithmetic(limits);
+  const { read, arithmetic } = planningArithmetic(limits);
   const distance = read(inputs.distanceKm, NUMERIC_RULES.nonNegative, 'Distância do retorno (km)');
   const duration = read(inputs.durationMinutes, NUMERIC_RULES.nonNegative, 'Tempo do retorno (min)');
   const rate = read(inputs.variableCostPerKm, NUMERIC_RULES.nonNegative, 'Custo variável do retorno (R$/km)');
