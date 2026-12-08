@@ -8,6 +8,10 @@ it('liga a ferramenta manual à página inicial com critérios e entradas penden
   expect(html).toContain('href="#simulador-oferta"');
   const section = html.match(/<section class="offer-simulator"[\s\S]*?<\/section>/u)?.[0] ?? '';
   expect(section).toContain('Simulador de oferta');
+  const contextOptions = section.match(/<select id="offer-context"[\s\S]*?<\/select>/u)?.[0] ?? '';
+  expect(contextOptions.match(/<option\b/gu)).toHaveLength(19);
+  expect(contextOptions).toContain('Simulação avulsa');
+  expect(html.match(/aria-label="Simular oferta ·/gu)).toHaveLength(6);
   expect(section).toContain('Repasse anunciado ao motorista');
   expect(section).toContain('Custo por km do veículo no Rota Pro');
   expect(section.match(/<input\b/gu)).toHaveLength(26);

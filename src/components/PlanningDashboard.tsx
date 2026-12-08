@@ -10,7 +10,9 @@ import { ScenarioCostGaps } from './ScenarioCostGaps';
 const limits = { maxInputLength: 128, maxDigits: 256 };
 const scenarios = INITIAL_SCENARIOS.filter(scenario => scenario.enabled);
 
-function ScenarioGoals({ scenario }: Readonly<{ scenario: OperationalScenario }>) {
+type DashboardProps = Readonly<{ onSelectOfferContext: (id: string) => void }>;
+
+function ScenarioGoals({ scenario, onSelectOfferContext }: DashboardProps & Readonly<{ scenario: OperationalScenario }>) {
   const contexts = INITIAL_EVALUATION_CONTEXTS.filter(context => context.scenarioId === scenario.id);
   const scope = { scenarioId: scenario.id, vehicleId: scenario.vehicleId };
   const columns = INITIAL_FINANCIAL_OBJECTIVES.map(objective => {
@@ -28,7 +30,11 @@ function ScenarioGoals({ scenario }: Readonly<{ scenario: OperationalScenario }>
           <th scope="row">{schedule.name}</th>
           {columns.map(({ objective, amount }) => {
             const context = contexts.find(item => item.scheduleId === schedule.id && item.objectiveId === objective.id);
-            return <td key={objective.id} data-context={context?.id}>{context ? amount : 'Contexto indisponível'}</td>;
+            return <td key={objective.id} data-context={context?.id}>{context ? <>
+              {amount}<br />
+              <a href="#simulador-oferta" aria-label={['Simular oferta', scenario.name, schedule.name, objective.name].join(' · ')}
+                onClick={() => onSelectOfferContext(context.id)}>Simular oferta</a>
+            </> : 'Contexto indisponível'}</td>;
           })}
         </tr>
       ))}</tbody>
@@ -37,7 +43,7 @@ function ScenarioGoals({ scenario }: Readonly<{ scenario: OperationalScenario }>
 }
 
 /** Primeira visão da matriz, com as metas dos cadastros de referência. */
-export function PlanningDashboard() {
+export function PlanningDashboard({ onSelectOfferContext }: DashboardProps) {
   const [selected, setSelected] = useState(scenarios.find(s => s.referenceProfileId === 'balanced')?.id ?? scenarios[0]?.id ?? '');
   const visible = selected === '' ? scenarios : scenarios.filter(s => s.id === selected);
   return (
@@ -51,7 +57,7 @@ export function PlanningDashboard() {
       <p>Metas mensais calculadas com a referência salarial de 2026. A apuração de lucro depende das receitas e da cobertura dos custos de cada contexto.</p>
       {visible.map(scenario => (
         <div key={scenario.id}>
-          <ScenarioGoals scenario={scenario} />
+          <ScenarioGoals scenario={scenario} onSelectOfferContext={onSelectOfferContext} />
           <ScenarioCostGaps scenario={scenario} requirements={INITIAL_COST_REQUIREMENTS} />
         </div>
       ))}

@@ -5,6 +5,7 @@ import { classifyOfferGains } from '../domain/offer-gain-bands';
 import { checkOfferProfitFloor } from '../domain/offer-profit-floor';
 import { checkLegCaps, legCaps, type LegCapKey, type LegCaps } from '../domain/offer-leg-caps';
 import { screenOfferWithRatingBand, type TerritoryCheck } from '../domain/offer-screening';
+import { offerContexts, useOfferPolicy } from './offer-context';
 import { formatAmount } from './format-amount';
 import { maxSimulationTextLength, parseSimulationInput } from './simulation-input';
 
@@ -29,11 +30,7 @@ const edges = [
   { key: 'badBelow', label: 'Ruim abaixo de' },
   { key: 'goodFrom', label: 'Bom a partir de' },
 ] as const;
-const initialBounds = {
-  payoutPerKm: { badBelow: '', goodFrom: '' },
-  payoutPerHour: { badBelow: '', goodFrom: '' },
-};
-function parseBounds(bounds: typeof initialBounds.payoutPerKm) {
+function parseBounds(bounds: Readonly<{ badBelow: string; goodFrom: string }>) {
   return { badBelow: parseSimulationInput(bounds.badBelow), goodFrom: parseSimulationInput(bounds.goodFrom) };
 }
 const bandText = {
@@ -42,17 +39,15 @@ const bandText = {
   green: 'Verde — atingiu o limite bom.',
 } as const;
 
-export function OfferSimulator() {
+export function OfferSimulator({ contextId, onSelectContext }: Readonly<{ contextId: string; onSelectContext: (id: string) => void }>) {
   const [draft, setDraft] = useState(empty);
-  const [bounds, setBounds] = useState(initialBounds);
+  const { policy, editPolicy } = useOfferPolicy(contextId);
+  const { bounds, caps, disabledCaps, profitFloor, ratingBounds } = policy;
   const [returnDraft, setReturnDraft] = useState({ distanceKm: '', durationMinutes: '', variableCostPerKm: '' });
-  const [caps, setCaps] = useState({ pickupKm: '', pickupMinutes: '', tripKm: '', tripMinutes: '' });
-  const [disabledCaps, setDisabledCaps] = useState({ pickupKm: false, pickupMinutes: false, tripKm: false, tripMinutes: false });
-  const [profitFloor, setProfitFloor] = useState('');
-  const [ratingBounds, setRatingBounds] = useState({ badBelow: '', goodFrom: '' });
   const [rating, setRating] = useState('');
   const [destination, setDestination] = useState('');
-  const [territory, setTerritory] = useState<TerritoryCheck>('unchecked');
+  const [territories, setTerritories] = useState<Record<string, TerritoryCheck>>({});
+  const territory = territories[contextId] ?? 'unchecked';
   const inputs: OfferCardInputs = {
     driverPayout: parseSimulationInput(draft.driverPayout), rotaProCostPerKm: parseSimulationInput(draft.rotaProCostPerKm),
     pickupKm: parseSimulationInput(draft.pickupKm), tripKm: parseSimulationInput(draft.tripKm),
@@ -93,6 +88,12 @@ export function OfferSimulator() {
   return (
     <section className="offer-simulator" aria-labelledby="simulador-oferta">
       <h2 id="simulador-oferta" tabIndex={-1}>Simulador de oferta</h2>
+      <label htmlFor="offer-context">Contexto da simulação</label>
+      <select id="offer-context" value={contextId} onChange={event => onSelectContext(event.currentTarget.value)}>
+        <option value="">Simulação avulsa</option>
+        {offerContexts.map(context => <option key={context.id} value={context.id}>{context.label}</option>)}
+      </select>
+      <p>Os limites informados ficam em cada contexto durante esta sessão. Alterne o contexto para comparar a mesma oferta.</p>
       <p>Transcreva o cartão manualmente. O lucro simulado usa o custo por quilômetro informado para o veículo ativo no Rota Pro.</p>
       <div className="offer-fields">
         {groups.map(group => <fieldset key={group.name}>
@@ -122,7 +123,7 @@ export function OfferSimulator() {
               <input id={'offer-' + key + '-' + edge.key} inputMode="decimal" value={bounds[key][edge.key]}
                 onChange={event => {
                   const value = event.currentTarget.value;
-                  setBounds(previous => ({ ...previous, [key]: { ...previous[key], [edge.key]: value } }));
+                  editPolicy(p => ({ ...p, bounds: { ...p.bounds, [key]: { ...p.bounds[key], [edge.key]: value } } }));
                 }} />
             </label>)}
             <p aria-live="polite">{band.status === 'unavailable' ? 'Pendente — ' + band.reason : bandText[band.status]}</p>
@@ -138,13 +139,13 @@ export function OfferSimulator() {
             <input id={'offer-max-' + key} inputMode="decimal" value={caps[key]} disabled={disabledCaps[key]}
               onChange={event => {
                 const value = event.currentTarget.value;
-                setCaps(previous => ({ ...previous, [key]: value }));
+                editPolicy(p => ({ ...p, caps: { ...p.caps, [key]: value } }));
               }} />
           </label>
           <label><input id={'offer-no-max-' + key} type="checkbox" checked={disabledCaps[key]}
             onChange={event => {
               const checked = event.currentTarget.checked;
-              setDisabledCaps(previous => ({ ...previous, [key]: checked }));
+              editPolicy(p => ({ ...p, disabledCaps: { ...p.disabledCaps, [key]: checked } }));
             }} /> Sem teto para este trecho ({unit})</label>
         </fieldset>)}
       </div>
@@ -152,7 +153,10 @@ export function OfferSimulator() {
         <legend>Lucro mínimo da oferta</legend>
         <label>Piso de lucro do veículo no Rota Pro (%)
           <input id="offer-profitFloor" inputMode="decimal" value={profitFloor}
-            onChange={event => setProfitFloor(event.currentTarget.value)} />
+            onChange={event => {
+              const value = event.currentTarget.value;
+              editPolicy(p => ({ ...p, profitFloor: value }));
+            }} />
         </label>
         <p aria-live="polite">{floor.status === 'pending' ? 'Piso pendente — ' + floor.reason : floor.reason}</p>
       </fieldset>
@@ -165,7 +169,7 @@ export function OfferSimulator() {
           <input id={'offer-rating-' + edge.key} inputMode="decimal" value={ratingBounds[edge.key]}
             onChange={event => {
               const value = event.currentTarget.value;
-              setRatingBounds(previous => ({ ...previous, [edge.key]: value }));
+              editPolicy(p => ({ ...p, ratingBounds: { ...p.ratingBounds, [edge.key]: value } }));
             }} />
         </label>)}
         <p>Use limites entre 4,80 e 5. Confira no aplicativo se a versão instalada permite a precisão informada.</p>
@@ -173,13 +177,13 @@ export function OfferSimulator() {
         <label>Região ou destino
           <input id="offer-destination" value={destination} onChange={event => {
             setDestination(event.currentTarget.value);
-            setTerritory('unchecked');
+            setTerritories({});
           }} />
         </label>
         <label>Conferência manual do destino
           <select id="offer-territory" disabled={!destination.trim()} value={territory} onChange={event => {
             const value = event.currentTarget.value;
-            if (value === 'unchecked' || value === 'inside' || value === 'outside') setTerritory(value);
+            if (value === 'unchecked' || value === 'inside' || value === 'outside') setTerritories(previous => ({ ...previous, [contextId]: value }));
           }}>
             <option value="unchecked">Ainda não conferido</option>
             <option value="inside">Dentro da área de operação</option>

@@ -128,14 +128,15 @@ function MaintenancePreview({ draft, edit, notice }: ReturnType<typeof useMainte
  */
 function App(): JSX.Element {
   const editor = useMaintenanceEditor();
+  const [offerContext, setOfferContext] = useState('');
   return (
     <AppShell actions={<>
       <a href="#simulador-oferta">Simular oferta</a>
       <MaintenanceFileActions draft={editor.draft} onImport={editor.edit} />
     </>}>
       <h1>Planejamento financeiro</h1>
-      <PlanningDashboard />
-      <OfferSimulator />
+      <PlanningDashboard onSelectOfferContext={setOfferContext} />
+      <OfferSimulator contextId={offerContext} onSelectContext={setOfferContext} />
       <EthanolPreview />
       <FuelComparison />
       <MaintenancePreview {...editor} />
