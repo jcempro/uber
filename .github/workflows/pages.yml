@@ -96,7 +96,12 @@ jobs:
           id=$(jq -er '.id | tostring' "$RUNNER_TEMP/deployment.json")
           for i in {1..100}; do
             state=$(gh api "$base/deployments/$id" --jq .status)
-            case "$state" in succeed) break;; queued|in_progress|deployment_in_progress|deploying) sleep 5;; *) echo "Pages: $state"; exit 1;; esac
+            case "$state" in
+              succeed) break ;;
+              deployment_failed|deployment_content_failed|deployment_cancelled|deployment_lost)
+                echo "Pages: $state"; exit 1 ;;
+              *) echo "Pages: $state"; sleep 5 ;;
+            esac
           done
           test "$state" = succeed
           for i in {1..12}; do

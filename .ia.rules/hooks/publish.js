@@ -18,8 +18,13 @@ exports.execute = async function ({ args, rootDir }) {
     const run = runs.find(item => item.displayTitle === 'Publicação do Planejador ' + id);
     if (run) {
       if (run.headSha !== sha) throw new Error('A revisão remota mudou durante o despacho.');
-      cmd('gh', ['run', 'watch', String(run.databaseId), '--repo', repo, '--exit-status', '--compact', '--interval', '8']);
-      console.log('Publicação verificada em https://github.com/' + repo + '/actions/runs/' + run.databaseId);
+      const url = 'https://github.com/' + repo + '/actions/runs/' + run.databaseId;
+      try {
+        cmd('gh', ['run', 'watch', String(run.databaseId), '--repo', repo, '--exit-status', '--compact', '--interval', '8']);
+      } catch {
+        throw new Error('Publicação ainda sem confirmação de sucesso. Consulte ' + url);
+      }
+      console.log('Publicação verificada em ' + url);
       return;
     }
     await wait(2000);
