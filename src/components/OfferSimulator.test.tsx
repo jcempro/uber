@@ -10,7 +10,13 @@ it('liga a ferramenta manual à página inicial com critérios e entradas penden
   expect(section).toContain('Simulador de oferta');
   expect(section).toContain('Repasse anunciado ao motorista');
   expect(section).toContain('Custo por km do veículo no Rota Pro');
-  expect(section.match(/<input\b/gu)).toHaveLength(15);
+  expect(section.match(/<input\b/gu)).toHaveLength(23);
+  for (const key of ['pickupKm', 'pickupMinutes', 'tripKm', 'tripMinutes']) {
+    expect(section).toContain('id="offer-max-' + key + '"');
+    expect(section).toContain('id="offer-no-max-' + key + '"');
+  }
+  expect(section).toContain('Teto de distância da coleta');
+  expect(section).not.toContain('Verde — aceitar');
   expect(section).toContain('id="offer-rating-badBelow"');
   expect(section).toContain('id="offer-rating-goodFrom"');
   expect(section).toContain('Faixa de nota pendente');
@@ -23,7 +29,6 @@ it('liga a ferramenta manual à página inicial com critérios e entradas penden
   }
   expect(section).toContain('Faixas de ganho da oferta');
   expect(section).toMatch(/id="offer-territory"[^>]*disabled/u);
-  expect(section).not.toContain('Ganhos e nota na faixa verde');
   expect(section).toContain('Verificação pendente.');
   expect(section).toContain('Confira manualmente o território');
   expect(section).not.toContain('Recusar na simulação.');

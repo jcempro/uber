@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { calculateOfferCard, type OfferCardInputs } from '../domain/offer-card';
 import { classifyOfferGains } from '../domain/offer-gain-bands';
 import { checkOfferProfitFloor } from '../domain/offer-profit-floor';
+import { checkLegCaps, legCaps, type LegCapKey, type LegCaps } from '../domain/offer-leg-caps';
 import { screenOfferWithRatingBand, type TerritoryCheck } from '../domain/offer-screening';
 import { formatAmount } from './format-amount';
 import { maxSimulationTextLength, parseSimulationInput } from './simulation-input';
@@ -44,6 +45,8 @@ const bandText = {
 export function OfferSimulator() {
   const [draft, setDraft] = useState(empty);
   const [bounds, setBounds] = useState(initialBounds);
+  const [caps, setCaps] = useState({ pickupKm: '', pickupMinutes: '', tripKm: '', tripMinutes: '' });
+  const [disabledCaps, setDisabledCaps] = useState({ pickupKm: false, pickupMinutes: false, tripKm: false, tripMinutes: false });
   const [profitFloor, setProfitFloor] = useState('');
   const [ratingBounds, setRatingBounds] = useState({ badBelow: '', goodFrom: '' });
   const [rating, setRating] = useState('');
@@ -60,18 +63,26 @@ export function OfferSimulator() {
     payoutPerKm: parseBounds(bounds.payoutPerKm), payoutPerHour: parseBounds(bounds.payoutPerHour),
   }, limits);
   const floor = checkOfferProfitFloor(card.profitPercent, parseSimulationInput(profitFloor), limits);
-  const blockers = [...screening.blockers];
+  function capFor(key: LegCapKey): LegCaps[LegCapKey] {
+    return disabledCaps[key] ? 'disabled' : parseSimulationInput(caps[key]);
+  }
+  const legs = checkLegCaps(inputs, {
+    pickupKm: capFor('pickupKm'), pickupMinutes: capFor('pickupMinutes'),
+    tripKm: capFor('tripKm'), tripMinutes: capFor('tripMinutes'),
+  }, limits);
+  const blockers = [...screening.blockers, ...legs.blockers];
+  const pending = [...screening.pending, ...legs.pending];
   if (floor.status === 'reject') blockers.push(floor.reason);
   for (const { key, label } of gainFields) {
     if (gains[key].status === 'red') blockers.push(label + ' abaixo do limite ruim.');
   }
   let decision = 'Verificação pendente.';
   if (blockers.length) decision = 'Recusar na simulação.';
-  else if (floor.status === 'met' && screening.status === 'continue-assessment' && gains.worst !== 'unavailable'
+  else if (legs.pending.length === 0 && floor.status === 'met' && screening.status === 'continue-assessment' && gains.worst !== 'unavailable'
     && (gains.worst === 'yellow' || screening.band.status === 'yellow')) {
     decision = 'Atenção na simulação. A política para amarelos está pendente.';
-  } else if (floor.status === 'met' && gains.worst === 'green' && screening.band.status === 'green' && screening.status === 'continue-assessment') {
-    decision = 'Ganhos e nota na faixa verde. Piso de lucro atendido. Falta conferir os tetos de coleta e viagem.';
+  } else if (legs.pending.length === 0 && floor.status === 'met' && gains.worst === 'green' && screening.band.status === 'green' && screening.status === 'continue-assessment') {
+    decision = 'Verde — aceitar na simulação com os limites informados.';
   }
   return (
     <section className="offer-simulator" aria-labelledby="simulador-oferta">
@@ -111,6 +122,25 @@ export function OfferSimulator() {
             <p aria-live="polite">{band.status === 'unavailable' ? 'Pendente — ' + band.reason : bandText[band.status]}</p>
           </fieldset>;
         })}
+      </div>
+      <h3>Tetos por trecho</h3>
+      <p>Informe o máximo de cada trecho ou marque a opção sem teto. Zero limita o trecho a zero nesta simulação.</p>
+      <div className="offer-fields">
+        {legCaps.map(({ key, label, unit }) => <fieldset key={key}>
+          <legend>{label}</legend>
+          <label>Máximo ({unit})
+            <input id={'offer-max-' + key} inputMode="decimal" value={caps[key]} disabled={disabledCaps[key]}
+              onChange={event => {
+                const value = event.currentTarget.value;
+                setCaps(previous => ({ ...previous, [key]: value }));
+              }} />
+          </label>
+          <label><input id={'offer-no-max-' + key} type="checkbox" checked={disabledCaps[key]}
+            onChange={event => {
+              const checked = event.currentTarget.checked;
+              setDisabledCaps(previous => ({ ...previous, [key]: checked }));
+            }} /> Sem teto para este trecho ({unit})</label>
+        </fieldset>)}
       </div>
       <fieldset>
         <legend>Lucro mínimo da oferta</legend>
@@ -153,8 +183,9 @@ export function OfferSimulator() {
       </fieldset>
       <div role="status" aria-atomic="true">
         <p>{decision}</p>
-        {(blockers.length > 0 || screening.pending.length > 0) && <ul>
-          {[...blockers, ...screening.pending].map(reason => <li key={reason}>{reason}</li>)}
+        <p>A indicação do Rota Pro pode variar conforme a versão e as configurações do aparelho.</p>
+        {(blockers.length > 0 || pending.length > 0) && <ul>
+          {[...blockers, ...pending].map(reason => <li key={reason}>{reason}</li>)}
         </ul>}
       </div>
     </section>
