@@ -5,3 +5,7 @@ Aplicativo web em desenvolvimento para planejar custos, receitas e metas do moto
 Com a versão de Node indicada em `.node-version`, execute `npm ci` e `npm run dev` para abrir o servidor de desenvolvimento. Use `npm run check`, `npm run lint` e `npm test` para verificar o projeto. O comando `npm run build` gera o site estático em `dist/`.
 
 Autoria de JeanCarloEM. [Repositório do projeto](https://github.com/jcempro/uber) · [Licença MPL-2.0](https://www.mozilla.org/MPL/2.0/).
+
+Com o Node de `.node-version` ativo no PATH, `npm run dev-live` serve o Planejador em `http://127.0.0.1:4000/` com recarga por alteração. Use Ctrl+C no terminal para encerrar. A porta ocupada produz erro. `npm run clean` limpa a saída gerada em `dist/`.
+
+Para publicar a revisão de `main`, use `npm run publish` em uma árvore limpa e sincronizada, com a CLI `gh` autenticada no repositório. O comando acompanha a execução do workflow até o resultado da verificação pública. O runner instala o Node fixado, executa os testes e empacota exclusivamente `dist/` para o GitHub Pages.

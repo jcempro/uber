@@ -20,7 +20,7 @@
   },
   "scripts": {
     "build": "npm run app:build",
-    "clean": "npm run agent:clean",
+    "clean": "node scripts/clean-dist.mjs",
     "check": "npm run app:typecheck",
     "lint": "npm run app:lint",
     "prepare": "npm run agent:setup",
