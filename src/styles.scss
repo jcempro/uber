@@ -234,7 +234,7 @@ p {
   thead { background: $surface-muted; }
 }
 
-.ethanol-preview, .fuel-comparison, .offer-simulator {
+.ethanol-preview, .fuel-comparison, .offer-simulator, .offer-flow {
   margin-block: 1.5rem;
   padding-block: 1rem;
   border-block-start: 1px solid $border;
@@ -253,9 +253,11 @@ p {
   dd { margin: 0 0 0.75rem; font-variant-numeric: tabular-nums; }
 }
 
-.fuel-comparison, .offer-simulator {
+.fuel-comparison, .offer-simulator, .offer-flow {
   fieldset { min-inline-size: 0; margin: 0; padding: 0.75rem; border: 1px solid $border; }
   legend { font-weight: 700; }
   label { margin-block-end: 0.75rem; }
   select { max-inline-size: 100%; min-block-size: 2.75rem; padding-inline: 0.5rem; font: inherit; }
 }
+
+.offer-flow label { grid-template-columns: minmax(0, 1fr); }

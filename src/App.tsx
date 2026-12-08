@@ -9,6 +9,7 @@
 import { useRef, useState, type JSX } from 'react';
 import { AppShell } from './components/AppShell';
 import { PlanningDashboard } from './components/PlanningDashboard';
+import { OfferFlowProjection } from './components/OfferFlowProjection';
 import { OfferSimulator } from './components/OfferSimulator';
 import { EthanolPreview } from './components/EthanolPreview';
 import { FuelComparison } from './components/FuelComparison';
@@ -137,6 +138,7 @@ function App(): JSX.Element {
       <h1>Planejamento financeiro</h1>
       <PlanningDashboard onSelectOfferContext={setOfferContext} />
       <OfferSimulator contextId={offerContext} onSelectContext={setOfferContext} />
+      <OfferFlowProjection contextId={offerContext} />
       <EthanolPreview />
       <FuelComparison />
       <MaintenancePreview {...editor} />
