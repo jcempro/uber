@@ -12,7 +12,7 @@
 | `release` | shared:lifecycle:release | Release de versão requer gatilho e autorização próprios. O deploy Pages não cria release. |
 | `publish` | shared:lifecycle:publish | Reproduzido PUBLISH_NAO_APLICAVEL antes do hook. Execução remota registrada na FT-009. |
 | `update:agents` | shared:update:agents | Entrada presente. Execução com efeitos depende do cenário e de sua entrada. |
-| `dev-live` | shared:dev-live | Verificação direta: HTTP 200 em /, /main.tsx e /@vite/client; Node 22 rejeitado. |
+| `dev-live` | scripts/dev-live.mjs → shared:dev-live | PowerShell com Node 22.21.0 iniciou o servidor com Node 24.22.1 do cache npm. HTTP 200 e conteúdo conferido em /, /main.tsx e /@vite/client. Com o cache aquecido e a rede desativada no npm, uma segunda instância informou a porta ocupada e retornou 1. |
 | `release:trigger` | agent:release:trigger | Release de versão requer gatilho e autorização próprios. O deploy Pages não cria release. |
 | `release:publish` | agent:release:publish | Release de versão requer gatilho e autorização próprios. O deploy Pages não cria release. |
 | `test` | app:test | Verificação direta: 826 testes em 109 arquivos. |

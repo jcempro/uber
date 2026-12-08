@@ -6,6 +6,6 @@ Com a versão de Node indicada em `.node-version`, execute `npm ci` e `npm run d
 
 Autoria de JeanCarloEM. [Repositório do projeto](https://github.com/jcempro/uber) · [Licença MPL-2.0](https://www.mozilla.org/MPL/2.0/).
 
-Com o Node de `.node-version` ativo no PATH, `npm run dev-live` serve o Planejador em `http://127.0.0.1:4000/` com recarga por alteração. Use Ctrl+C no terminal para encerrar. A porta ocupada produz erro. `npm run clean` limpa a saída gerada em `dist/`.
+Com as dependências instaladas, execute `npm run dev-live` e abra `http://127.0.0.1:4000/`. O servidor recarrega a página quando os arquivos mudam. Se o terminal usar Node 22, o comando obtém a versão de `.node-version` pelo npm e a usa apenas para o servidor. A primeira obtenção exige rede. As seguintes aproveitam o cache npm do projeto. Use Ctrl+C para encerrar e liberar a porta. `npm run clean` limpa a saída gerada em `dist/`.
 
 Para publicar a revisão de `main`, use `npm run publish` em uma árvore limpa e sincronizada, com a CLI `gh` autenticada no repositório. O comando acompanha a execução do workflow até o resultado da verificação pública. O runner instala o Node fixado, executa os testes e empacota exclusivamente `dist/` para o GitHub Pages.
