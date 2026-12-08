@@ -10,7 +10,9 @@ it('liga a ferramenta manual à página inicial com critérios e entradas penden
   expect(section).toContain('Simulador de oferta');
   expect(section).toContain('Repasse anunciado ao motorista');
   expect(section).toContain('Custo por km do veículo no Rota Pro');
-  expect(section.match(/<input\b/gu)).toHaveLength(12);
+  expect(section.match(/<input\b/gu)).toHaveLength(13);
+  expect(section).toContain('id="offer-profitFloor" inputMode="decimal" value=""');
+  expect(section).toContain('Piso pendente');
   for (const metric of ['payoutPerKm', 'payoutPerHour']) {
     for (const edge of ['badBelow', 'goodFrom']) {
       expect(section).toContain('id="offer-' + metric + '-' + edge + '" inputMode="decimal" value=""');
@@ -18,7 +20,7 @@ it('liga a ferramenta manual à página inicial com critérios e entradas penden
   }
   expect(section).toContain('Faixas de ganho da oferta');
   expect(section).toMatch(/id="offer-territory"[^>]*disabled/u);
-  expect(section).not.toContain('Ganhos na faixa verde.');
+  expect(section).not.toContain('Ganhos na faixa verde');
   expect(section).toContain('Verificação pendente.');
   expect(section).toContain('Confira manualmente o território');
   expect(section).not.toContain('Recusar na simulação.');

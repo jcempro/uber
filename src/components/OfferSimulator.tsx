@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { calculateOfferCard, type OfferCardInputs } from '../domain/offer-card';
 import { classifyOfferGains } from '../domain/offer-gain-bands';
+import { checkOfferProfitFloor } from '../domain/offer-profit-floor';
 import { screenOffer, type TerritoryCheck } from '../domain/offer-screening';
 import { formatAmount } from './format-amount';
 import { maxSimulationTextLength, parseSimulationInput } from './simulation-input';
@@ -43,6 +44,7 @@ const bandText = {
 export function OfferSimulator() {
   const [draft, setDraft] = useState(empty);
   const [bounds, setBounds] = useState(initialBounds);
+  const [profitFloor, setProfitFloor] = useState('');
   const [rating, setRating] = useState('');
   const [destination, setDestination] = useState('');
   const [territory, setTerritory] = useState<TerritoryCheck>('unchecked');
@@ -56,16 +58,18 @@ export function OfferSimulator() {
   const gains = classifyOfferGains(card, {
     payoutPerKm: parseBounds(bounds.payoutPerKm), payoutPerHour: parseBounds(bounds.payoutPerHour),
   }, limits);
+  const floor = checkOfferProfitFloor(card.profitPercent, parseSimulationInput(profitFloor), limits);
   const blockers = [...screening.blockers];
+  if (floor.status === 'reject') blockers.push(floor.reason);
   for (const { key, label } of gainFields) {
     if (gains[key].status === 'red') blockers.push(label + ' abaixo do limite ruim.');
   }
   let decision = 'Verificação pendente.';
   if (blockers.length) decision = 'Recusar na simulação.';
-  else if (gains.worst === 'yellow' && screening.status === 'continue-assessment') {
+  else if (floor.status === 'met' && gains.worst === 'yellow' && screening.status === 'continue-assessment') {
     decision = 'Atenção na simulação. A política para amarelos está pendente.';
-  } else if (gains.worst === 'green' && screening.status === 'continue-assessment') {
-    decision = 'Ganhos na faixa verde. Falta conferir a faixa de nota, o lucro mínimo percentual e os tetos de coleta e viagem.';
+  } else if (floor.status === 'met' && gains.worst === 'green' && screening.status === 'continue-assessment') {
+    decision = 'Ganhos na faixa verde e piso de lucro atendido. Falta conferir a faixa de nota e os tetos de coleta e viagem.';
   }
   return (
     <section className="offer-simulator" aria-labelledby="simulador-oferta">
@@ -106,6 +110,14 @@ export function OfferSimulator() {
           </fieldset>;
         })}
       </div>
+      <fieldset>
+        <legend>Lucro mínimo da oferta</legend>
+        <label>Piso de lucro do veículo no Rota Pro (%)
+          <input id="offer-profitFloor" inputMode="decimal" value={profitFloor}
+            onChange={event => setProfitFloor(event.currentTarget.value)} />
+        </label>
+        <p aria-live="polite">{floor.status === 'pending' ? 'Piso pendente — ' + floor.reason : floor.reason}</p>
+      </fieldset>
       <fieldset>
         <legend>Conferência de nota e território</legend>
         <label>Nota do passageiro (mínimo 4,80)
