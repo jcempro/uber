@@ -1,0 +1,18 @@
+/** MPL-2.0 · RCF §§9 e 10 · FT-005.2b. */
+import { renderToStaticMarkup } from 'react-dom/server';
+import { expect, it } from 'vitest';
+import App from '../App';
+
+it('liga a ferramenta manual à página inicial com critérios e entradas pendentes', () => {
+  const html = renderToStaticMarkup(<App />);
+  expect(html).toContain('href="#simulador-oferta"');
+  const section = html.match(/<section class="offer-simulator"[\s\S]*?<\/section>/u)?.[0] ?? '';
+  expect(section).toContain('Simulador de oferta');
+  expect(section).toContain('Repasse anunciado ao motorista');
+  expect(section).toContain('Custo por km do veículo no Rota Pro');
+  expect(section.match(/<input\b/gu)).toHaveLength(8);
+  expect(section).toContain('Verificação pendente.');
+  expect(section).toContain('Confira manualmente o território');
+  expect(section).not.toContain('Recusar na simulação.');
+  expect(section).not.toMatch(/R\$\s*-?\d/u);
+});

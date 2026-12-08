@@ -1,0 +1,88 @@
+/** MPL-2.0 · RCF §§9 e 10 · FT-005.2b. */
+import { useState } from 'react';
+import { calculateOfferCard, type OfferCardInputs } from '../domain/offer-card';
+import { screenOffer, type TerritoryCheck } from '../domain/offer-screening';
+import { formatAmount } from './format-amount';
+import { maxSimulationTextLength, parseSimulationInput } from './simulation-input';
+
+const empty = { driverPayout: '', rotaProCostPerKm: '', pickupKm: '', pickupMinutes: '', tripKm: '', tripMinutes: '' };
+const groups = [
+  { name: 'Valores da oferta', fields: [['driverPayout', 'Repasse anunciado ao motorista (R$)'], ['rotaProCostPerKm', 'Custo por km do veículo no Rota Pro (R$/km)']] },
+  { name: 'Coleta até o embarque', fields: [['pickupKm', 'Distância da coleta (km)'], ['pickupMinutes', 'Tempo da coleta (min)']] },
+  { name: 'Viagem com o passageiro', fields: [['tripKm', 'Distância da viagem (km)'], ['tripMinutes', 'Tempo da viagem (min)']] },
+] as const;
+const limits = { maxDigits: 256, maxInputLength: maxSimulationTextLength };
+
+type Card = ReturnType<typeof calculateOfferCard>;
+function show(metric: Card['profit'], currency: boolean, unit = '') {
+  if (metric.status === 'unavailable') return metric.reason;
+  return (currency ? 'R$ ' : '') + formatAmount(metric.value, 2) + unit;
+}
+const decisions = { reject: 'Recusar na simulação.', pending: 'Verificação pendente.',
+  'continue-assessment': 'Nota e território conferidos. A decisão ainda depende dos limites econômicos e dos demais filtros.' } as const;
+
+export function OfferSimulator() {
+  const [draft, setDraft] = useState(empty);
+  const [rating, setRating] = useState('');
+  const [destination, setDestination] = useState('');
+  const [territory, setTerritory] = useState<TerritoryCheck>('unchecked');
+  const inputs: OfferCardInputs = {
+    driverPayout: parseSimulationInput(draft.driverPayout), rotaProCostPerKm: parseSimulationInput(draft.rotaProCostPerKm),
+    pickupKm: parseSimulationInput(draft.pickupKm), tripKm: parseSimulationInput(draft.tripKm),
+    pickupMinutes: parseSimulationInput(draft.pickupMinutes), tripMinutes: parseSimulationInput(draft.tripMinutes),
+  };
+  const card = calculateOfferCard(inputs, limits);
+  const screening = screenOffer(parseSimulationInput(rating), territory, limits);
+  return (
+    <section className="offer-simulator" aria-labelledby="simulador-oferta">
+      <h2 id="simulador-oferta" tabIndex={-1}>Simulador de oferta</h2>
+      <p>Transcreva o cartão manualmente. O lucro simulado usa o custo por quilômetro informado para o veículo ativo no Rota Pro.</p>
+      <div className="offer-fields">
+        {groups.map(group => <fieldset key={group.name}>
+          <legend>{group.name}</legend>
+          {group.fields.map(([key, label]) => <label key={key}>{label}
+            <input id={'offer-' + key} inputMode="decimal" value={draft[key]} onChange={event => {
+              const value = event.currentTarget.value;
+              setDraft(previous => ({ ...previous, [key]: value }));
+            }} />
+          </label>)}
+        </fieldset>)}
+      </div>
+      <h3>Indicadores do cartão</h3>
+      <dl className="offer-results" aria-live="polite">
+        <dt>Repasse por quilômetro</dt><dd>{show(card.payoutPerKm, true, '/km')}</dd>
+        <dt>Repasse por hora</dt><dd>{show(card.payoutPerHour, true, '/h')}</dd>
+        <dt>Lucro simulado da oferta</dt><dd>{show(card.profit, true)}</dd>
+        <dt>Percentual de lucro da oferta</dt><dd>{show(card.profitPercent, false, '%')}</dd>
+      </dl>
+      <fieldset>
+        <legend>Conferência de nota e território</legend>
+        <label>Nota do passageiro (mínimo 4,80)
+          <input id="offer-rating" inputMode="decimal" value={rating} onChange={event => setRating(event.currentTarget.value)} />
+        </label>
+        <label>Região ou destino
+          <input id="offer-destination" value={destination} onChange={event => {
+            setDestination(event.currentTarget.value);
+            setTerritory('unchecked');
+          }} />
+        </label>
+        <label>Conferência manual do destino
+          <select id="offer-territory" value={territory} onChange={event => {
+            const value = event.currentTarget.value;
+            if (value === 'unchecked' || value === 'inside' || value === 'outside') setTerritory(value);
+          }}>
+            <option value="unchecked">Ainda não conferido</option>
+            <option value="inside">Dentro da área de operação</option>
+            <option value="outside">Fora da área de operação</option>
+          </select>
+        </label>
+      </fieldset>
+      <div role="status" aria-atomic="true">
+        <p>{decisions[screening.status]}</p>
+        {(screening.blockers.length > 0 || screening.pending.length > 0) && <ul>
+          {[...screening.blockers, ...screening.pending].map(reason => <li key={reason}>{reason}</li>)}
+        </ul>}
+      </div>
+    </section>
+  );
+}

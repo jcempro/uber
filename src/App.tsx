@@ -9,6 +9,7 @@
 import { useRef, useState, type JSX } from 'react';
 import { AppShell } from './components/AppShell';
 import { PlanningDashboard } from './components/PlanningDashboard';
+import { OfferSimulator } from './components/OfferSimulator';
 import { EthanolPreview } from './components/EthanolPreview';
 import { FuelComparison } from './components/FuelComparison';
 import { MaintenanceFileActions } from './components/MaintenanceFileActions';
@@ -128,9 +129,13 @@ function MaintenancePreview({ draft, edit, notice }: ReturnType<typeof useMainte
 function App(): JSX.Element {
   const editor = useMaintenanceEditor();
   return (
-    <AppShell actions={<MaintenanceFileActions draft={editor.draft} onImport={editor.edit} />}>
+    <AppShell actions={<>
+      <a href="#simulador-oferta">Simular oferta</a>
+      <MaintenanceFileActions draft={editor.draft} onImport={editor.edit} />
+    </>}>
       <h1>Planejamento financeiro</h1>
       <PlanningDashboard />
+      <OfferSimulator />
       <EthanolPreview />
       <FuelComparison />
       <MaintenancePreview {...editor} />
