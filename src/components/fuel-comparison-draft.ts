@@ -4,7 +4,7 @@ import { resolvePureFuelMetrics } from '../domain/fuel-metrics';
 import type { DrivingCycle, FuelConfiguration, NumericParameter, Provenance } from '../domain/model';
 import { comparePureFuelCosts } from '../domain/pure-fuel-comparison';
 import { NUMERIC_RULES } from '../domain/validation';
-import { parseFuelSimulationInput, maxFuelTextLength } from './fuel-simulation-input';
+import { parseSimulationInput, maxSimulationTextLength } from './simulation-input';
 
 export type ComparisonCycle = Exclude<DrivingCycle, 'unspecified'>;
 export type PureFuel = 'ethanol' | 'gasoline';
@@ -12,7 +12,7 @@ export type TrialInputs = Readonly<{ price: string; efficiency: string }>;
 export type FuelPairDraft = Readonly<Record<PureFuel, TrialInputs>>;
 export const emptyFuelPair: FuelPairDraft = { ethanol: { price: '', efficiency: '' }, gasoline: { price: '', efficiency: '' } };
 const vehicle = INITIAL_VEHICLES[0];
-const limits = { maxInputLength: maxFuelTextLength, maxDigits: 256 };
+const limits = { maxInputLength: maxSimulationTextLength, maxDigits: 256 };
 
 function trial(kind: PureFuel, cycle: ComparisonCycle, inputs: TrialInputs) {
   const id = 'sim-' + vehicle.id + '-' + cycle + '-' + kind;
@@ -22,7 +22,7 @@ function trial(kind: PureFuel, cycle: ComparisonCycle, inputs: TrialInputs) {
     vehicleId: vehicle.id, cycle, enabled: true, provenance, pricePerLitreParameterId: id + '-price',
     efficiencyKmPerLitreParameterId: id + '-efficiency', usableLitresParameterId: id + '-volume' };
   function parameter(key: string, name: string, unit: string, category: string, value: string): NumericParameter {
-    return { id: key, name, unit, category, input: parseFuelSimulationInput(value), provenance, required: true,
+    return { id: key, name, unit, category, input: parseSimulationInput(value), provenance, required: true,
       constraints: NUMERIC_RULES.positive, dependencies: [] };
   }
   return resolvePureFuelMetrics(fuel, [

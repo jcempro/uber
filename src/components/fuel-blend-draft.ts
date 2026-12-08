@@ -3,12 +3,12 @@ import { estimateFuelBlend } from '../domain/fuel-blend';
 import { compareExactRationals } from '../domain/exact-compare';
 import type { ExactRational } from '../domain/exact';
 import type { ComparisonCycle, FuelPairDraft, compareFuelDrafts } from './fuel-comparison-draft';
-import { parseFuelSimulationInput, maxFuelTextLength } from './fuel-simulation-input';
+import { parseSimulationInput, maxSimulationTextLength } from './simulation-input';
 
 export type BlendDraft = Readonly<{ percent: string; efficiency: string; volume: string }>;
 export const initialBlendDraft: BlendDraft = { percent: '50', efficiency: '', volume: '' };
 type PureComparison = ReturnType<typeof compareFuelDrafts>;
-const limits = { maxInputLength: maxFuelTextLength, maxDigits: 256 };
+const limits = { maxInputLength: maxSimulationTextLength, maxDigits: 256 };
 
 export function editBlendDraft(draft: BlendDraft, field: keyof BlendDraft, value: string): BlendDraft {
   if (field === 'percent' && draft.percent !== value) return { ...draft, percent: value, efficiency: '' };
@@ -29,9 +29,9 @@ function compareBlend(cost: ExactRational, pure: Extract<PureComparison, { statu
 }
 
 export function previewBlend(cycle: ComparisonCycle, pair: FuelPairDraft, draft: BlendDraft, pure: PureComparison | null) {
-  const result = estimateFuelBlend({ ethanolPercent: parseFuelSimulationInput(draft.percent),
-    ethanolPrice: parseFuelSimulationInput(pair.ethanol.price), gasolinePrice: parseFuelSimulationInput(pair.gasoline.price),
-    blendEfficiency: parseFuelSimulationInput(draft.efficiency), usableLitres: parseFuelSimulationInput(draft.volume) }, limits);
+  const result = estimateFuelBlend({ ethanolPercent: parseSimulationInput(draft.percent),
+    ethanolPrice: parseSimulationInput(pair.ethanol.price), gasolinePrice: parseSimulationInput(pair.gasoline.price),
+    blendEfficiency: parseSimulationInput(draft.efficiency), usableLitres: parseSimulationInput(draft.volume) }, limits);
   if (result.status !== 'composition') return result;
   const ranking = result.composition === 'blend' && result.costPerKm.status === 'ready' && pure?.status === 'compared' && pure.cycle === cycle
     ? compareBlend(result.costPerKm.value, pure) : null;

@@ -3,13 +3,13 @@ import { INITIAL_FUEL_CONFIGURATIONS, INITIAL_VEHICLES, INITIAL_VEHICLE_PARAMETE
 import { resolvePureFuelMetrics, type FuelMetricResult } from '../domain/fuel-metrics';
 import type { NumericParameter } from '../domain/model';
 import { formatAmount } from './format-amount';
-import { parseFuelSimulationInput, maxFuelTextLength } from './fuel-simulation-input';
+import { parseSimulationInput, maxSimulationTextLength } from './simulation-input';
 
 const vehicle = INITIAL_VEHICLES[0];
 const fuel = INITIAL_FUEL_CONFIGURATIONS.find(item =>
   item.id === vehicle.defaultFuelConfigurationId && item.vehicleId === vehicle.id && item.kind === 'ethanol'
 );
-const limits = { maxInputLength: maxFuelTextLength, maxDigits: 256 };
+const limits = { maxInputLength: maxSimulationTextLength, maxDigits: 256 };
 const ids = { price: fuel?.pricePerLitreParameterId, efficiency: fuel?.efficiencyKmPerLitreParameterId,
   usableLitres: fuel?.usableLitresParameterId };
 export const ethanolFields = [
@@ -35,7 +35,7 @@ export function previewEthanol(draft: EthanolDraft) {
   const parameters = INITIAL_VEHICLE_PARAMETERS.map((item): NumericParameter => {
     const field = ethanolFields.find(candidate => ids[candidate.key] === item.id);
     if (!field || draft[field.key] === ethanolReference[field.key]) return item;
-    return { ...item, input: parseFuelSimulationInput(draft[field.key]), provenance: { ...item.provenance,
+    return { ...item, input: parseSimulationInput(draft[field.key]), provenance: { ...item.provenance,
       kind: 'illustrative-hypothesis', source: 'Simulação de etanol nesta aba', date: null, competence: null, reliability: 'conditional' } };
   });
   const result = resolvePureFuelMetrics(fuel, parameters, limits);
