@@ -17,7 +17,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -29,6 +28,7 @@ jobs:
       - name: Obter a revisão exata do repositório público
         run: |
           set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
           test -z "$EXPECTED_SHA" || test "$EXPECTED_SHA" = "$GITHUB_SHA"
           git init -q .
           git fetch --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
@@ -52,15 +52,12 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          npm run check
-          npm run lint
-          npm test
-          npm run build
+          npm run agent:verify
+          npm run app:verify
       - name: Conferir somente a saída desta compilação
         id: site
         run: |
           set -euo pipefail
-          node scripts/verify-dist.mjs
           echo "hash=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           tar --sort=name --mtime=@0 --owner=0 --group=0 -cf "$RUNNER_TEMP/artifact.tar" -C dist .
           cd "$RUNNER_TEMP"

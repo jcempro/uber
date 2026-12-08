@@ -1,16 +1,9 @@
 {
-  "name": "agents-governance",
+  "name": "planejador-uberx",
   "version": "0.1.14-rc5",
-  "private": false,
-  "files": [
-    ".ia.rules/",
-    "AGENTS.md",
-    "INIT-REPO.md",
-    "release.json"
-  ],
+  "private": true,
   "license": "MPL-2.0",
-  "description": "Governanca operacional portavel para agentes IA.",
-  "main": "AGENTS.md",
+  "description": "Planejador financeiro UberX para o motorista.",
   "agentsUpstream": {
     "schema": 1,
     "upstreamRepository": "jcempro/agents.md",
@@ -150,6 +143,7 @@
     "app:lint": "node scripts/check-runtime.mts && eslint src vite.config.mts scripts/check-runtime.mts",
     "app:test": "node scripts/check-runtime.mts && vitest run",
     "app:build": "node scripts/check-runtime.mts && vite build",
+    "app:verify": "npm run check && npm run lint && npm test && npm run build && node scripts/verify-dist.mjs",
     "dev": "npm run app:dev"
   },
   "agentsGovernance": {
@@ -178,7 +172,8 @@
     "dependencies": [],
     "optionalDependencies": [],
     "installedScripts": {},
-    "repositoryProfile": "consumer"
+    "repositoryProfile": "consumer",
+    "productVerifyScript": "app:verify"
   },
   "dependencies": {
     "decimal.js": "10.6.0",
