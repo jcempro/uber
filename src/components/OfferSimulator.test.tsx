@@ -28,6 +28,8 @@ it('liga a ferramenta manual à página inicial com critérios e entradas penden
   expect(section).toContain('Faixa de nota pendente');
   expect(section).toContain('id="offer-profitFloor" inputMode="decimal" value=""');
   expect(section).toContain('Piso pendente');
+  expect(section).toContain('Margem na fronteira verde por km');
+  expect(section).not.toContain('Referência calculada (aprox.)');
   for (const metric of ['payoutPerKm', 'payoutPerHour']) {
     for (const edge of ['badBelow', 'goodFrom']) {
       expect(section).toContain('id="offer-' + metric + '-' + edge + '" inputMode="decimal" value=""');

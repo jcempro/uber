@@ -1,8 +1,8 @@
 /** MPL-2.0 · RCF §§9 e 10 · FT-005.2b. */
 import { useState } from 'react';
-import { calculateOfferCard, calculateOfferReturn, type OfferCardInputs } from '../domain/offer-card';
+import { calculateGreenMargin, calculateOfferCard, calculateOfferReturn, type OfferCardInputs } from '../domain/offer-card';
 import { classifyOfferGains } from '../domain/offer-gain-bands';
-import { checkOfferProfitFloor } from '../domain/offer-profit-floor';
+import { checkOfferProfitFloor, describeGreenMargin } from '../domain/offer-profit-floor';
 import { checkLegCaps, legCaps, type LegCapKey, type LegCaps } from '../domain/offer-leg-caps';
 import { screenOfferWithRatingBand, type TerritoryCheck } from '../domain/offer-screening';
 import { offerContexts, useOfferPolicy } from './offer-context';
@@ -63,7 +63,9 @@ export function OfferSimulator({ contextId, onSelectContext }: Readonly<{ contex
   const gains = classifyOfferGains(card, {
     payoutPerKm: parseBounds(bounds.payoutPerKm), payoutPerHour: parseBounds(bounds.payoutPerHour),
   }, limits);
-  const floor = checkOfferProfitFloor(card.profitPercent, parseSimulationInput(profitFloor), limits);
+  const configuredFloor = parseSimulationInput(profitFloor);
+  const floor = checkOfferProfitFloor(card.profitPercent, configuredFloor, limits);
+  const greenMargin = calculateGreenMargin(parseSimulationInput(bounds.payoutPerKm.goodFrom), inputs.rotaProCostPerKm, limits);
   function capFor(key: LegCapKey): LegCaps[LegCapKey] {
     return disabledCaps[key] ? 'disabled' : parseSimulationInput(caps[key]);
   }
@@ -151,6 +153,11 @@ export function OfferSimulator({ contextId, onSelectContext }: Readonly<{ contex
       </div>
       <fieldset>
         <legend>Lucro mínimo da oferta</legend>
+        <p>Margem na fronteira verde por km = 100 × (1 − custo por km do veículo / limite bom de ganho por km).</p>
+        <div className="green-margin-reference" aria-live="polite">
+          {greenMargin.status === 'ready' && <p>Referência calculada (aprox.) <strong>{formatAmount(greenMargin.value, 4)}%</strong></p>}
+          <p>{describeGreenMargin(greenMargin, configuredFloor, limits)}</p>
+        </div>
         <label>Piso de lucro do veículo no Rota Pro (%)
           <input id="offer-profitFloor" inputMode="decimal" value={profitFloor}
             onChange={event => {

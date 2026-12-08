@@ -60,6 +60,15 @@ export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits)
     profit, profitPercent: arithmetic('multiply', arithmetic('divide', profit, payout), percent) } as const;
 }
 
+/** Referência econômica do limiar bom por km, usando o custo cadastrado no veículo. */
+export function calculateGreenMargin(goodFrom: NumericInput, vehicleCost: NumericInput, limits: ExactLimits): Metric {
+  const { read, arithmetic } = offerArithmetic(limits);
+  const revenue = read(goodFrom, NUMERIC_RULES.positive, 'Limite bom de ganho por km');
+  const cost = read(vehicleCost, NUMERIC_RULES.nonNegative, 'Custo por km do veículo');
+  const one: Metric = { status: 'ready', value: { numerator: '1', denominator: '1' } };
+  return arithmetic('multiply', percent, arithmetic('subtract', one, arithmetic('divide', cost, revenue)));
+}
+
 export type ReturnInputs = Readonly<{ distanceKm: NumericInput; durationMinutes: NumericInput; variableCostPerKm: NumericInput }>;
 
 /** Projeção dos três trechos e do gasto variável adicional depois do desembarque. */
