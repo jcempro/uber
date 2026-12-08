@@ -19,8 +19,7 @@ type Metric = { readonly status: 'ready'; readonly value: ExactRational }
 const minutesPerHour: Metric = { status: 'ready', value: { numerator: '60', denominator: '1' } };
 const percent: Metric = { status: 'ready', value: { numerator: '100', denominator: '1' } };
 
-/** Indicadores da oferta informada. A classificação e o orçamento mensal são calculados separadamente. */
-export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits) {
+function offerArithmetic(limits: ExactLimits) {
   function read(input: NumericInput, constraints: NumericConstraints, label: string): Metric {
     const result = resolveNumericInput(input, constraints, limits);
     if (result.status === 'ready') return result;
@@ -35,6 +34,12 @@ export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits)
     return calculateExactProduct(operation, left.value, right.value, limits);
   }
 
+  return { read, arithmetic };
+}
+
+/** Indicadores da oferta informada. A classificação e o orçamento mensal são calculados separadamente. */
+export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits) {
+  const { read, arithmetic } = offerArithmetic(limits);
   function total(pickup: NumericInput, trip: NumericInput, unit: string): Metric {
     const sum = arithmetic('add', read(pickup, NUMERIC_RULES.nonNegative, 'Coleta (' + unit + ')'),
       read(trip, NUMERIC_RULES.nonNegative, 'Viagem (' + unit + ')'));
@@ -53,4 +58,26 @@ export function calculateOfferCard(inputs: OfferCardInputs, limits: ExactLimits)
     payoutPerKm: arithmetic('divide', payout, distanceKm),
     payoutPerHour: arithmetic('multiply', arithmetic('divide', payout, durationMinutes), minutesPerHour),
     profit, profitPercent: arithmetic('multiply', arithmetic('divide', profit, payout), percent) } as const;
+}
+
+export type ReturnInputs = Readonly<{ distanceKm: NumericInput; durationMinutes: NumericInput; variableCostPerKm: NumericInput }>;
+
+/** Projeção dos três trechos e do gasto variável adicional depois do desembarque. */
+export function calculateOfferReturn(card: Pick<ReturnType<typeof calculateOfferCard>, 'distanceKm' | 'durationMinutes'>,
+  inputs: ReturnInputs, limits: ExactLimits) {
+  const { read, arithmetic } = offerArithmetic(limits);
+  const distance = read(inputs.distanceKm, NUMERIC_RULES.nonNegative, 'Distância do retorno (km)');
+  const duration = read(inputs.durationMinutes, NUMERIC_RULES.nonNegative, 'Tempo do retorno (min)');
+  const rate = read(inputs.variableCostPerKm, NUMERIC_RULES.nonNegative, 'Custo variável do retorno (R$/km)');
+  const zeroDistance = distance.status === 'ready' && distance.value.numerator === '0';
+  let minutes = duration;
+  if (duration.status === 'ready' && duration.value.numerator === '0' && !zeroDistance) {
+    minutes = { status: 'unavailable', reason: 'Para um retorno de zero minutos, confirme distância zero.' };
+  }
+  const additionalCost = zeroDistance ? distance : arithmetic('multiply', distance, rate);
+  return {
+    totalDistanceKm: arithmetic('add', card.distanceKm, distance),
+    totalMinutes: arithmetic('add', card.durationMinutes, minutes),
+    additionalCost,
+  };
 }

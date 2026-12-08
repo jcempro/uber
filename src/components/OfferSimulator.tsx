@@ -1,6 +1,6 @@
 /** MPL-2.0 · RCF §§9 e 10 · FT-005.2b. */
 import { useState } from 'react';
-import { calculateOfferCard, type OfferCardInputs } from '../domain/offer-card';
+import { calculateOfferCard, calculateOfferReturn, type OfferCardInputs } from '../domain/offer-card';
 import { classifyOfferGains } from '../domain/offer-gain-bands';
 import { checkOfferProfitFloor } from '../domain/offer-profit-floor';
 import { checkLegCaps, legCaps, type LegCapKey, type LegCaps } from '../domain/offer-leg-caps';
@@ -45,6 +45,7 @@ const bandText = {
 export function OfferSimulator() {
   const [draft, setDraft] = useState(empty);
   const [bounds, setBounds] = useState(initialBounds);
+  const [returnDraft, setReturnDraft] = useState({ distanceKm: '', durationMinutes: '', variableCostPerKm: '' });
   const [caps, setCaps] = useState({ pickupKm: '', pickupMinutes: '', tripKm: '', tripMinutes: '' });
   const [disabledCaps, setDisabledCaps] = useState({ pickupKm: false, pickupMinutes: false, tripKm: false, tripMinutes: false });
   const [profitFloor, setProfitFloor] = useState('');
@@ -58,6 +59,11 @@ export function OfferSimulator() {
     pickupMinutes: parseSimulationInput(draft.pickupMinutes), tripMinutes: parseSimulationInput(draft.tripMinutes),
   };
   const card = calculateOfferCard(inputs, limits);
+  const reposition = calculateOfferReturn(card, {
+    distanceKm: parseSimulationInput(returnDraft.distanceKm),
+    durationMinutes: parseSimulationInput(returnDraft.durationMinutes),
+    variableCostPerKm: parseSimulationInput(returnDraft.variableCostPerKm),
+  }, limits);
   const screening = screenOfferWithRatingBand(parseSimulationInput(rating), destination.trim() ? territory : 'unchecked', parseBounds(ratingBounds), limits);
   const gains = classifyOfferGains(card, {
     payoutPerKm: parseBounds(bounds.payoutPerKm), payoutPerHour: parseBounds(bounds.payoutPerHour),
@@ -188,6 +194,28 @@ export function OfferSimulator() {
           {[...blockers, ...pending].map(reason => <li key={reason}>{reason}</li>)}
         </ul>}
       </div>
+      <details>
+        <summary>Impacto do retorno sem passageiro</summary>
+        <p>Estime o reposicionamento após o desembarque. O cartão e o semáforo usam a coleta e a viagem. Para simular a ausência de retorno, informe zero km e zero minutos.</p>
+        <fieldset>
+          <legend>Retorno previsto</legend>
+          {([
+            ['distanceKm', 'Distância do retorno (km)'],
+            ['durationMinutes', 'Tempo do retorno (min)'],
+            ['variableCostPerKm', 'Custo operacional variável do retorno (R$/km)'],
+          ] as const).map(([key, label]) => <label key={key}>{label}
+            <input id={'offer-return-' + key} inputMode="decimal" value={returnDraft[key]} onChange={event => {
+              const value = event.currentTarget.value;
+              setReturnDraft(previous => ({ ...previous, [key]: value }));
+            }} />
+          </label>)}
+        </fieldset>
+        <dl className="return-results" aria-live="polite">
+          <dt>Distância de coleta, viagem e retorno</dt><dd>{show(reposition.totalDistanceKm, false, ' km')}</dd>
+          <dt>Tempo de coleta, viagem e retorno</dt><dd>{show(reposition.totalMinutes, false, ' min')}</dd>
+          <dt>Gasto variável adicional do retorno</dt><dd>{show(reposition.additionalCost, true)}</dd>
+        </dl>
+      </details>
     </section>
   );
 }
